@@ -32,7 +32,7 @@
   --laser-g:#138a4a; --laser-r:#cc3636; --meas:#1d54c0; --meas-soft:#eef2fb; --height:#c02d29;
   --derived:#0c7b80; --warn:#a85c00; --warn-soft:#fbf0e0; --err:#c02d29; --err-soft:#fbe7e6; --ok:#1F5E2E; --ok-soft:#E8F1EA;
   --accent:#E22309; --accent-btn:#E22309; --accent-ink:#FFFFFF;
-  --c-grigio:#8C8C8A; --c-rosso:#C42B1C; --c-blu:#1D54C0; --c-verde:#138A4A; --c-arancio:#C76A00;
+  --foro:#636466; --magenta:#C2188E; --c-grigio:#8C8C8A; --c-rosso:#C42B1C; --c-blu:#1D54C0; --c-verde:#138A4A; --c-arancio:#C76A00;
   --font-ui:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
   --radius:4px; --r-sm:3px;
@@ -43,14 +43,14 @@
   --laser-g:#3cc47a; --laser-r:#ff6d6a; --meas:#78a2ff; --meas-soft:#25324a; --height:#ff6d6a;
   --derived:#3cc4c4; --warn:#f0a43a; --warn-soft:#3a2e1c; --err:#ff6d6a; --err-soft:#3d2224; --ok:#A6DDB2; --ok-soft:#1C3322;
   --accent:#FF5236; --accent-btn:#E22309; --accent-ink:#FFFFFF;
-  --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; color-scheme:dark}}
+  --foro:#B4B5B8; --magenta:#FF5FD0; --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#181818; --sheet:#222222; --panel:#222222; --ink:#ECECEC; --ink-2:#A9A9A9; --ink-3:#787878;
   --rule:#383838; --grid:#2A2A2A; --chip:#2E2E2E; --anthracite:#CFCFCF; --on-anthracite:#181818;
   --laser-g:#3cc47a; --laser-r:#ff6d6a; --meas:#78a2ff; --meas-soft:#25324a; --height:#ff6d6a;
   --derived:#3cc4c4; --warn:#f0a43a; --warn-soft:#3a2e1c; --err:#ff6d6a; --err-soft:#3d2224; --ok:#A6DDB2; --ok-soft:#1C3322;
   --accent:#FF5236; --accent-btn:#E22309; --accent-ink:#FFFFFF;
-  --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; color-scheme:dark}
+  --foro:#B4B5B8; --magenta:#FF5FD0; --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; color-scheme:dark}
 
 html{height:100%;box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
@@ -98,7 +98,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 /* ---------- barra strumenti ---------- */
 .rail{grid-area:rail;display:flex;flex-direction:column;gap:6px;background:var(--panel);border:1px solid var(--rule);
   border-radius:var(--radius);padding:6px;overflow-y:auto}
-.tool{width:64px;min-height:54px;border:0;border-radius:var(--radius);background:none;display:flex;flex-direction:column;align-items:center;
+.tool{width:64px;min-height:50px;border:0;border-radius:var(--radius);background:none;display:flex;flex-direction:column;align-items:center;
   justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--ink-2)}
 .tool svg{width:26px;height:26px}
 .tool[aria-pressed="true"]{background:var(--anthracite);color:var(--on-anthracite);box-shadow:inset 3px 0 0 var(--accent-btn)}
@@ -171,6 +171,21 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .circ-l{stroke:var(--c-arancio);stroke-width:1.3;stroke-dasharray:5 4;fill:none}
 .circ-a{stroke:var(--c-arancio);stroke-width:2;fill:none}
 .pt.ref{stroke-width:2}
+.lx-mark{stroke:var(--laser-g);stroke-width:1.6}
+.foro{fill:var(--sheet);fill-opacity:.8;stroke:var(--foro);stroke-width:2.2}
+.foro.none,.foro.partial,.foro.est{stroke-dasharray:4 3}
+.foro-c{stroke:var(--foro);stroke-width:1.4}
+.foro-n{fill:var(--foro);font:600 12px var(--font-num)}
+.hchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hchips button{border:1.5px solid var(--rule);background:var(--panel);border-radius:var(--r-sm);padding:4px 10px;min-height:34px;font-weight:600;color:var(--ink-2)}
+.hchips button[aria-pressed="true"]{border-color:var(--foro);color:var(--ink)}
+.salita{stroke:var(--magenta);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.salita.sel{stroke-width:4.5}
+.salita.draft{stroke-dasharray:7 5}
+.salita-head,.salita-dot{fill:var(--magenta)}
+.salita-badge circle{fill:var(--sheet);stroke:var(--magenta);stroke-width:2}
+.salita-badge text{fill:var(--magenta);font:700 14px var(--font-num)}
+.salita-note{fill:var(--magenta);font:600 12px var(--font-ui);paint-order:stroke;stroke:var(--sheet);stroke-width:3px}
 .mrow.circ .ax{color:var(--c-arancio)}
 .ld.g{stroke:var(--meas)} .ld.r{stroke:var(--laser-r)}
 .hbox rect{fill:var(--sheet);stroke:var(--height);stroke-width:1.5}
@@ -278,7 +293,19 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .tab-n{font:600 12px var(--font-num);background:var(--chip);color:var(--ink-2);border-radius:var(--r-sm);padding:0 5px}
 .tabs button[aria-selected="true"] .tab-n{background:var(--accent-btn);color:#fff}
 .rail-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:center}
-.tool.view{min-height:48px}
+.tool.view,#osnapBtn{min-height:48px}
+#osnapBtn[aria-pressed="true"]{color:var(--accent);background:var(--chip)}
+@media (max-height:900px) and (min-width:621px){.tool{min-height:46px}.tool.view,#osnapBtn{min-height:44px}.rail{gap:4px}}
+@media (max-height:800px) and (min-width:621px){
+  .rail{gap:2px;padding:4px}
+  .tool,.tool.view,#osnapBtn{min-height:40px;gap:1px;font-size:11px}
+  .tool svg{width:21px;height:21px}
+  .rail hr{margin:2px}
+}
+.snap,.snap *{fill:none;stroke:var(--accent);stroke-width:2.5}
+.snap-halo,.snap-halo *{fill:none;stroke:var(--sheet);stroke-width:6}
+.snap-tag rect{fill:var(--anthracite)}
+.snap-tag text{fill:var(--on-anthracite);font:600 13px var(--font-ui)}
 #app:not([data-tab="disegno"]) .rail,#app:not([data-tab="disegno"]) .stage,#app:not([data-tab="disegno"]) .panel,#app:not([data-tab="disegno"]) .chips{display:none!important}
 .sheet{grid-column:1 / -1;grid-row:2 / -1;overflow-y:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius);min-height:0;-webkit-user-select:text;user-select:text}
 .sheet-in{max-width:1120px;margin:0 auto;padding:24px clamp(16px,3vw,36px) 56px;display:flex;flex-direction:column;gap:24px}
@@ -364,19 +391,22 @@ html.standalone body::before{content:"";position:fixed;inset:0 0 auto;height:cal
     <button class="tool" data-tool="misura" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10.5 8v4.5M14.5 8v3M18.5 8v4.5"/></svg>Misura</button>
     <button class="tool" data-tool="quota" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M8 15V9l2.5 3L13 9v6M16 9v6" stroke-linecap="round" stroke-linejoin="round"/></svg>Punto quota</button>
     <button class="tool" data-tool="nota" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M12 6v13"/></svg>Testo</button>
+    <button class="tool" data-tool="foro" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" style="stroke:var(--foro)"><circle cx="8.5" cy="8.5" r="5"/><rect x="13" y="13" width="8" height="8"/><path d="M8.5 6.5v4M6.5 8.5h4" stroke-width="1.3"/></svg>Foro</button>
+    <button class="tool" data-tool="salita" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--magenta)"><circle cx="5" cy="19" r="2" style="fill:var(--magenta)"/><path d="M5 19h6V12h6V6"/><path d="M14 8l3-3 3 3"/></svg>Salita</button>
     <button class="tool" data-tool="select" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>Seleziona</button>
     <button class="tool" data-tool="cancella" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Cancella</button>
+    <button class="tool" id="osnapBtn" type="button" aria-pressed="true" aria-label="Osnap: aggancio preciso ai punti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Osnap</button>
     <hr>
     <span class="rail-lbl">Vista</span>
     <button class="tool view" data-view="sketch" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Schizzo</button>
     <button class="tool view" data-view="scale" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 18h16M4 18V6M8 18v-3M12 18v-5M16 18v-3M20 18v-5"/></svg>In scala</button>
-    <button class="tool" id="fitBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Adatta</button>
   </nav>
 
   <main class="stage" id="stage" data-view="sketch">
     <section class="pane sketch" aria-label="Schizzo">
       <svg id="sk" role="img" aria-label="Schizzo del vano"></svg>
       <div class="pane-tag">Schizzo</div>
+      <div class="pane-tools"><button class="btn" id="fitBtn" type="button">Adatta</button></div>
       <div class="hint" id="hint"></div>
     </section>
     <section class="pane scale" aria-label="Disegno in scala">
@@ -431,7 +461,7 @@ const store = {
 };
 const IDX = 'btsr.index', LAST = 'btsr.last', SETK = 'btsr.settings', SK = id => 'btsr.s.' + id;
 
-let settings = Object.assign({ units: 'cm', tol: 0.5, sysKeyboard: false, withMeasures: true, view: 'sketch' }, store.get(SETK) || {});
+let settings = Object.assign({ units: 'cm', tol: 0.5, sysKeyboard: false, withMeasures: true, view: 'sketch', osnap: true }, store.get(SETK) || {});
 if (settings.view !== 'scale') settings.view = 'sketch';
 const saveSettings = () => store.set(SETK, settings);
 
@@ -447,7 +477,7 @@ const undoStack = [], redoStack = [];
 
 function blankSurvey(name) {
   const s = { v: 1, id: uid(), name, client: '', notes: '', example: false, created: Date.now(), updated: Date.now(),
-    lasers: [], points: [], segs: [], heights: [], labels: [], info: { data: todayISO() }, details: [], seq: 1, pn: 1 };
+    lasers: [], points: [], segs: [], heights: [], labels: [], stairs: [], info: { data: todayISO() }, details: [], seq: 1, pn: 1 };
   s.lasers.push({ id: 'l' + s.seq++, dir: 'v', pos: 0, name: 'V', color: 'g', ref: null });
   s.lasers.push({ id: 'l' + s.seq++, dir: 'h', pos: 0, name: 'H1', color: 'g', ref: null });
   return s;
@@ -490,6 +520,10 @@ function exampleSurvey() {
   s.heights.push({ id: 'h' + s.seq++, x: 170, y: 170, v: 102.5 });
   s.heights.push({ id: 'h' + s.seq++, x: 150, y: 395, v: 100 });
   s.labels.push({ id: 't' + s.seq++, x: -100, y: 490, t: 'PORTA' });
+  s.stairs.push({ id: 'st' + s.seq++, pts: [{ x: 40, y: 410 }, { x: 40, y: 280 }], n: 2, note: '' });
+  P(240, -40, { n: 1, hole: { s: 'c', d: 3.5, w: null, h: null, note: 'Rubinetto' }, mx: m(V.id, 280), my: m(H1.id, 65) });
+  P(-230, 210, { n: 2, hole: { s: 'r', d: null, w: 12, h: 8, note: 'Presa' }, mx: m(V.id, 365), my: m(H1.id, 160) });
+  s.pn -= 2; s.fn = 3;
   s.labels.push({ id: 't' + s.seq++, x: -150, y: 362, t: 'FILO GRADINO' });
   return s;
 }
@@ -500,6 +534,7 @@ function rebuildMaps() {
   M.H = new Map(S.heights.map(h => [h.id, h]));
   M.T = new Map(S.labels.map(t => [t.id, t]));
   M.G = new Map(S.segs.map(g => [g.id, g]));
+  M.ST = new Map((S.stairs || []).map(t => [t.id, t]));
 }
 
 /* =================================================================== calcolo */
@@ -650,10 +685,10 @@ function solve() {
               let t = Math.abs(t1 - ts) <= Math.abs(t2 - ts) ? t1 : t2; if (flip < 0) t = t === t1 ? t2 : t1;
               sol = { X: A.X + t * ux, Y: A.Y + t * uy }; r.host = host;
             }
-          } else if (final) circErr.push({ p, text: `Punto ${p.n}: la misura inclinata da sola non basta. Aggiungi un secondo cerchio, una distanza da una linea laser oppure mettilo su un muro.` });
+          } else if (final) circErr.push({ p, text: `${ptLabel(p)}: la misura inclinata da sola non basta. Aggiungi un secondo cerchio, una distanza da una linea laser oppure mettilo su un muro.` });
         }
       }
-      if (fail && final) circErr.push({ p, text: `Punto ${p.n}: il cerchio non raggiunge l'altra misura. Controlla i raggi.` });
+      if (fail && final) circErr.push({ p, text: `${ptLabel(p)}: il cerchio non raggiunge l'altra misura. Controlla i raggi.` });
       if (sol) { r.X = sol.X; r.Y = sol.Y; r.st = 'derived'; r.tri = true; r.circDone = true; }
     }
   };
@@ -701,10 +736,10 @@ function solve() {
   let toMeasure = 0;
   for (const p of S.points) {
     const r = res.get(p.id);
-    if (r.dX != null && Math.abs(r.dX) > tol) warns.push({ lvl: 'err', type: 'point', id: p.id, text: `Punto ${p.n}: la verifica in X non torna di ${fmt(Math.abs(r.dX))} cm.` });
-    if (r.dY != null && Math.abs(r.dY) > tol) warns.push({ lvl: 'err', type: 'point', id: p.id, text: `Punto ${p.n}: la verifica in Y non torna di ${fmt(Math.abs(r.dY))} cm.` });
-    if (r.st === 'check' && r.dev != null && Math.abs(r.dev) >= 1) warns.push({ lvl: 'info', type: 'point', id: p.id, text: `Punto ${p.n}: il muro è fuori dritto di ${fmt(Math.abs(r.dev))} cm.` });
-    for (const c of (r.dC || [])) if (Math.abs(c.d) > tol) warns.push({ lvl: 'err', type: 'point', id: p.id, text: `Punto ${p.n}: la misura inclinata da ${pName(c.from)} non torna di ${fmt(Math.abs(c.d))} cm.` });
+    if (r.dX != null && Math.abs(r.dX) > tol) warns.push({ lvl: 'err', type: 'point', id: p.id, text: `${ptLabel(p)}: la verifica in X non torna di ${fmt(Math.abs(r.dX))} cm.` });
+    if (r.dY != null && Math.abs(r.dY) > tol) warns.push({ lvl: 'err', type: 'point', id: p.id, text: `${ptLabel(p)}: la verifica in Y non torna di ${fmt(Math.abs(r.dY))} cm.` });
+    if (r.st === 'check' && r.dev != null && Math.abs(r.dev) >= 1) warns.push({ lvl: 'info', type: 'point', id: p.id, text: `${ptLabel(p)}: il muro è fuori dritto di ${fmt(Math.abs(r.dev))} cm.` });
+    for (const c of (r.dC || [])) if (Math.abs(c.d) > tol) warns.push({ lvl: 'err', type: 'point', id: p.id, text: `${ptLabel(p)}: la misura inclinata da ${pName(c.from)} non torna di ${fmt(Math.abs(c.d))} cm.` });
     if (r.st === 'none' || r.st === 'est' || (r.st === 'partial' && !r.host)) toMeasure++;
   }
   for (const e of circErr) warns.push({ lvl: 'err', type: 'point', id: e.p.id, text: e.text });
@@ -712,7 +747,13 @@ function solve() {
   return { res, off, aff, hpos, warns, toMeasure, measured };
 }
 
-const pName = p => (p.ref ? 'R' : 'P') + p.n;
+const pName = p => (p.hole ? 'F' : p.ref ? 'R' : 'P') + p.n;
+const ptLabel = p => p.hole ? 'Foro F' + p.n : 'Punto ' + p.n;
+// fori per rubinetti, prese, scarichi: cerchio (diametro) o rettangolo (lati lungo X e lungo Y), posizione del centro dalle linee laser
+const holeSize = (h, sup) => { const f = sup ? fmtSup : fmt; return h.s === 'r' ? (h.w != null && h.h != null ? f(h.w) + '×' + f(h.h) : '') : (h.d != null ? 'Ø' + f(h.d) : ''); };
+const holeLabel = p => [pName(p), holeSize(p.hole), p.hole.note || ''].filter(Boolean).join(' ');
+const HOLE_F = { fd: 'd', fw: 'w', fh: 'h' };
+const onWall = r => r && r.X != null && !r.estimated && (['ok', 'derived', 'check'].includes(r.st) || (r.st === 'est' && r.host));
 function fitAffine(pairs) {
   if (pairs.length < 3) return null;
   const A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], bx = [0, 0, 0], by = [0, 0, 0];
@@ -758,7 +799,7 @@ function undo() { if (!undoStack.length) return; redoStack.push(snapshot()); res
 function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); restore(redoStack.pop()); }
 function selValid(sel) {
   if (!sel) return false;
-  return { point: M.P, laser: M.L, height: M.H, label: M.T, seg: M.G }[sel.type]?.has(sel.id) ?? true;
+  return { point: M.P, laser: M.L, height: M.H, label: M.T, seg: M.G, stair: M.ST }[sel.type]?.has(sel.id) ?? true;
 }
 function recompute() { R = solve(); }
 
@@ -793,7 +834,7 @@ function segExists(a, b) { return S.segs.some(g => (g.a === a && g.b === b) || (
 function insertOnSeg(segId, w) {
   const g = M.G.get(segId); const A = P(g.a), B = P(g.b);
   const dx = B.x - A.x, dy = B.y - A.y, L2 = dx * dx + dy * dy || 1;
-  const t = clamp(((w.x - A.x) * dx + (w.y - A.y) * dy) / L2, 0.05, 0.95);
+  const t = clamp(((w.x - A.x) * dx + (w.y - A.y) * dy) / L2, 0.002, 0.998);
   const p = addPoint({ x: A.x + t * dx, y: A.y + t * dy });
   // il nuovo punto prende il posto giusto nell'ordine (dopo l'estremo con indice più alto della coppia)
   S.points.pop();
@@ -813,6 +854,24 @@ function straighten(a, w) {
 }
 
 /* =================================================================== hit test (schermo) */
+// freccia di salita: pallino all'inizio, freccia all'arrivo, numero dei gradini a metà linea
+function polyMid(pts) {
+  let tot = 0; const L = []; for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(l); tot += l; }
+  let h = tot / 2; for (let i = 1; i < pts.length; i++) { if (h <= L[i - 1] || i === pts.length - 1) { const t = L[i - 1] ? Math.min(1, h / L[i - 1]) : 0; return [pts[i - 1][0] + t * (pts[i][0] - pts[i - 1][0]), pts[i - 1][1] + t * (pts[i][1] - pts[i - 1][1])]; } h -= L[i - 1]; }
+  return pts[0];
+}
+function stairSVG(pts, n, cls, note) {
+  if (pts.length < 1) return '';
+  let o = `<polyline class="salita${cls}" points="${pts.map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ')}"/>`;
+  o += `<circle class="salita-dot" cx="${pts[0][0]}" cy="${pts[0][1]}" r="4.5"/>`;
+  if (note) o += `<text class="salita-note" x="${pts[0][0] + 9}" y="${pts[0][1] + 16}">${esc(note)}</text>`;
+  if (pts.length >= 2) {
+    const [x1, y1] = pts[pts.length - 2], [x2, y2] = pts[pts.length - 1], a = Math.atan2(y2 - y1, x2 - x1), L = 15;
+    o += `<path class="salita-head" d="M ${x2} ${y2} L ${x2 - L * Math.cos(a - 0.42)} ${y2 - L * Math.sin(a - 0.42)} L ${x2 - L * Math.cos(a + 0.42)} ${y2 - L * Math.sin(a + 0.42)} Z"/>`;
+    if (n != null) { const [mx, my] = polyMid(pts); o += `<g class="salita-badge"><circle cx="${mx}" cy="${my}" r="${String(n).length > 2 ? 17 : 13}"/><text x="${mx}" y="${my + 5}" text-anchor="middle">${esc(String(n))}</text></g>`; }
+  }
+  return o;
+}
 function hitSketch(sx, sy) {
   let best = null;
   const consider = (d, lim, hit) => { if (d <= lim && (!best || d < best.d)) best = Object.assign({ d }, hit); };
@@ -820,6 +879,7 @@ function hitSketch(sx, sy) {
   if (best) return best;
   for (const h of S.heights) { const [x, y] = skToScreen(h.x, h.y); const w = boxW(fmt(h.v)) / 2 + 6; if (Math.abs(sx - x) <= w && Math.abs(sy - y) <= 18) consider(0, 1, { type: 'height', id: h.id }); }
   for (const t of S.labels) { const [x, y] = skToScreen(t.x, t.y); const w = Math.max(30, (t.t || '').length * 4.6 + 10); if (Math.abs(sx - x) <= w && Math.abs(sy - y) <= 16) consider(0, 1, { type: 'label', id: t.id }); }
+  for (const st of (S.stairs || [])) { const q = st.pts.map(v => skToScreen(v.x, v.y)); for (let i = 1; i < q.length; i++) consider(distToSeg(sx, sy, q[i - 1][0], q[i - 1][1], q[i][0], q[i][1]), 14, { type: 'stair', id: st.id }); }
   if (best) return best;
   for (const g of S.segs) {
     const [ax, ay] = skToScreen(P(g.a).x, P(g.a).y), [bx, by] = skToScreen(P(g.b).x, P(g.b).y);
@@ -871,6 +931,26 @@ function renderSketch() {
     const sel = ui.sel?.type === 'seg' && ui.sel.id === g.id ? ' sel' : '';
     o += `<line class="${g.kind === 'muro' ? 'wall' : 'edge'}${segCls(g)}${sel}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
   }
+  if (ui.aim) {
+    const a = ui.aim, sn = a.snap; const [tx, ty] = sn ? skToScreen(sn.x, sn.y) : [a.sx, a.sy];
+    if ((ui.tool === 'muro' || ui.tool === 'linea') && ui.chain && P(ui.chain)) {
+      let ex = tx, ey = ty;
+      if (!sn) { const st = straighten(P(ui.chain), screenToSk(a.sx, a.sy)); [ex, ey] = skToScreen(st.x, st.y); }
+      const [cx, cy] = skToScreen(P(ui.chain).x, P(ui.chain).y);
+      o += `<line class="preview" x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}"/>`;
+    }
+    if (sn) {
+      const m = 9; let shape;
+      if (sn.type === 'point') shape = `<rect x="${tx - m}" y="${ty - m}" width="${2 * m}" height="${2 * m}"/>`;
+      else if (sn.type.startsWith('x')) shape = `<path d="M ${tx - m} ${ty - m} L ${tx + m} ${ty + m} M ${tx - m} ${ty + m} L ${tx + m} ${ty - m}"/>`;
+      else if (sn.type === 'mid') shape = `<path d="M ${tx} ${ty - m - 2} L ${tx + m + 1} ${ty + m - 2} L ${tx - m - 1} ${ty + m - 2} Z"/>`;
+      else if (sn.type === 'seg') shape = `<path d="M ${tx - m} ${ty - m} L ${tx + m} ${ty + m} M ${tx - m} ${ty + m} L ${tx + m} ${ty - m}" transform="rotate(45 ${tx} ${ty})"/><circle cx="${tx}" cy="${ty}" r="3"/>`;
+      else shape = `<circle cx="${tx}" cy="${ty}" r="${m}"/>`;
+      o += `<g class="snap-halo">${shape}</g><g class="snap">${shape}</g>`;
+      const lw = sn.label.length * 7.2 + 16, lx = Math.max(4, tx - lw - 18), ly = Math.max(4, ty - 44);
+      o += `<g class="snap-tag"><rect x="${lx}" y="${ly}" width="${lw}" height="24" rx="3"/><text x="${lx + 8}" y="${ly + 16}">${esc(sn.label)}</text></g>`;
+    } else o += `<path class="snap" d="M ${tx - 12} ${ty} H ${tx + 12} M ${tx} ${ty - 12} V ${ty + 12}"/>`;
+  }
   if (ui.preview) {
     const [ax, ay] = skToScreen(ui.preview.x0, ui.preview.y0), [bx, by] = skToScreen(ui.preview.x1, ui.preview.y1);
     o += `<line class="preview" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
@@ -886,6 +966,9 @@ function renderSketch() {
     const sel = ui.sel?.type === 'label' && ui.sel.id === t.id ? ' sel' : '';
     o += `<text class="note${sel}" x="${x}" y="${y + 4}" text-anchor="middle">${esc(t.t || 'testo')}</text>`;
   }
+  // senso di salita (magenta)
+  for (const st of (S.stairs || [])) o += stairSVG(st.pts.map(q => skToScreen(q.x, q.y)), st.n, ui.sel?.type === 'stair' && ui.sel.id === st.id ? ' sel' : '', st.note);
+  if (ui.stairDraft && ui.stairDraft.length) o += stairSVG(ui.stairDraft.map(q => skToScreen(q.x, q.y)), null, ' draft');
   // misure inclinate: linea dal centro, arco come col compasso, raggio scritto lungo la linea
   for (const p of S.points) {
     for (const c of (p.cr || [])) {
@@ -904,9 +987,19 @@ function renderSketch() {
   for (const p of S.points) {
     const [x, y] = skToScreen(p.x, p.y); const r = R.res.get(p.id);
     if (v.k >= 0.62 || (ui.sel?.type === 'point' && ui.sel.id === p.id)) o += measureLabels(p, x, y);
-    if (ui.sel?.type === 'point' && ui.sel.id === p.id) o += `<circle class="selring" cx="${x}" cy="${y}" r="14"/>`;
+    if (ui.sel?.type === 'point' && ui.sel.id === p.id) o += `<circle class="selring" cx="${x}" cy="${y}" r="${p.hole ? 18 : 14}"/>`;
     if (ui.chain === p.id) o += `<circle class="chainring" cx="${x}" cy="${y}" r="13"/>`;
+    if (p.hole) {
+      const hs = p.hole, tall = hs.s === 'r' && hs.w != null && hs.h != null && hs.h > hs.w, ww = tall ? 16 : 24, hh = tall ? 24 : 16;
+      o += hs.s === 'r' ? `<rect class="foro ${r.st}" x="${x - ww / 2}" y="${y - hh / 2}" width="${ww}" height="${hh}"/>` : `<circle class="foro ${r.st}" cx="${x}" cy="${y}" r="10"/>`;
+      o += `<path class="foro-c" d="M ${x - 4} ${y} H ${x + 4} M ${x} ${y - 4} V ${y + 4}"/>`;
+      if (isErrPoint(p.id)) o += `<circle class="pt-err" cx="${x}" cy="${y}" r="15"/>`;
+      const np = numberPos(p, x, y, 16);
+      o += `<text class="foro-n" x="${np.x}" y="${np.y}" text-anchor="${np.anchor}">${esc(['F' + p.n, holeSize(hs, true)].filter(Boolean).join(' '))}</text>`;
+      continue;
+    }
     o += p.ref ? `<rect class="pt ref ${r.st}" x="${x - 6}" y="${y - 6}" width="12" height="12" transform="rotate(45 ${x} ${y})"/>` : `<circle class="pt ${r.st}" cx="${x}" cy="${y}" r="6.5"/>`;
+    if (p.lx) o += `<path class="lx-mark" d="M ${x - 10} ${y} H ${x + 10} M ${x} ${y - 10} V ${y + 10}"/>`;
     if (isErrPoint(p.id)) o += `<circle class="pt-err" cx="${x}" cy="${y}" r="10"/>`;
     const np = numberPos(p, x, y);
     o += `<text class="pt-n" x="${np.x}" y="${np.y}" text-anchor="${np.anchor}">${p.ref ? 'R' + p.n : p.n}</text>`;
@@ -941,7 +1034,7 @@ function measureLabels(p, x, y) {
   if (lx && ly && lx === offX && ly === offY) offY = -offY;
   const L = 34;
   const xl = (m, chk) => {
-    if (p.ref && m && m.d === 0) return;
+    if ((p.ref || p.lx) && m && m.d === 0) return;
     const s = lineSide(p, m, 'v', x, y); if (!s) return;
     const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g';
     const oy = (chk ? -offY : offY) * 11;
@@ -950,7 +1043,7 @@ function measureLabels(p, x, y) {
     o += `<text class="mv ${c}" x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + 15}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   const yl = (m, chk) => {
-    if (p.ref && m && m.d === 0) return;
+    if ((p.ref || p.lx) && m && m.d === 0) return;
     const s = lineSide(p, m, 'h', x, y); if (!s) return;
     const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g';
     const ox = (chk ? -offX : offX) * 11;
@@ -970,10 +1063,10 @@ function measureLabels(p, x, y) {
   }
   return o;
 }
-function numberPos(p, x, y) {
+function numberPos(p, x, y, d = 11) {
   const sX = lineSide(p, p.mx, 'v', x, y), sY = lineSide(p, p.my, 'h', x, y);
   const nx = sX ? -sX : 1, ny = sY ? -sY : -1;
-  return { x: x + nx * 11, y: y + ny * 11 + (ny > 0 ? 9 : 0), anchor: nx > 0 ? 'start' : 'end' };
+  return { x: x + nx * d, y: y + ny * d + (ny > 0 ? 9 : 0), anchor: nx > 0 ? 'start' : 'end' };
 }
 
 /* =================================================================== render: in scala */
@@ -1017,8 +1110,8 @@ function renderScale() {
     const ra = R.res.get(g.a), rb = R.res.get(g.b);
     if (!knownXY(ra) || !knownXY(rb)) continue;
     const [ax, ay] = scToScreen(ra.X, ra.Y), [bx, by] = scToScreen(rb.X, rb.Y);
-    const ok = solid(ra) && solid(rb);
-    o += `<line class="${ok ? (g.kind === 'muro' ? 'wall-sc' : 'edge-sc') + segCls(g) : 'est-sc'}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
+    const ok = solid(ra) && solid(rb), drawn = onWall(ra) && onWall(rb);
+    o += `<line class="${drawn ? (g.kind === 'muro' ? 'wall-sc' : 'edge-sc') + segCls(g) : 'est-sc'}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
     if (ok) {
       const L = Math.hypot(rb.X - ra.X, rb.Y - ra.Y);
       const sl = Math.hypot(bx - ax, by - ay);
@@ -1031,6 +1124,8 @@ function renderScale() {
       }
     }
   }
+  // senso di salita (posizione stimata dallo schizzo)
+  if (R.aff) for (const st of (S.stairs || [])) o += stairSVG(st.pts.map(q => { const r = R.aff(q.x, q.y); return scToScreen(r.X, r.Y); }), st.n, '');
   // quote e testi (posizione stimata)
   for (const h of S.heights) { const q = R.hpos.get(h.id); if (!q) continue; const [x, y] = scToScreen(q.X, q.Y); const s = h.v == null ? '?' : fmt(h.v); const w = boxW(s) - 8; o += `<g class="hbox est"><rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="font-size:12.5px">${esc(s)}</text></g>`; }
   if (v.k >= 0.5) for (const t of S.labels) { const q = R.hpos.get(t.id); if (!q) continue; const [x, y] = scToScreen(q.X, q.Y); o += `<text class="note" x="${x}" y="${y + 4}" text-anchor="middle">${esc(t.t)}</text>`; }
@@ -1039,6 +1134,14 @@ function renderScale() {
     const r = R.res.get(p.id); if (!knownXY(r)) continue;
     const [x, y] = scToScreen(r.X, r.Y);
     if (ui.sel?.type === 'point' && ui.sel.id === p.id) o += `<circle class="selring" cx="${x}" cy="${y}" r="10"/>`;
+    if (p.hole) {
+      const hs = p.hole, k = ui.sc.k, cls = `foro ${r.estimated ? 'est' : r.st}`;
+      if (hs.s === 'r' && hs.w != null && hs.h != null) { const ww = Math.max(4, hs.w * k), hh = Math.max(4, hs.h * k); o += `<rect class="${cls}" x="${x - ww / 2}" y="${y - hh / 2}" width="${ww}" height="${hh}"/>`; }
+      else if (hs.s !== 'r' && hs.d != null) o += `<circle class="${cls}" cx="${x}" cy="${y}" r="${Math.max(2.5, hs.d * k / 2)}"/>`;
+      o += `<path class="foro-c" d="M ${x - 4} ${y} H ${x + 4} M ${x} ${y - 4} V ${y + 4}"/>`;
+      if (v.k >= 0.5) o += `<text class="foro-n" x="${x + 9}" y="${y - 9}">${esc(['F' + p.n, holeSize(hs)].filter(Boolean).join(' '))}</text>`;
+      continue;
+    }
     o += `<circle class="pt ${r.estimated ? 'est' : r.st}" cx="${x}" cy="${y}" r="${r.estimated ? 4 : 4.5}"/>`;
     if (isErrPoint(p.id)) o += `<circle class="pt-err" cx="${x}" cy="${y}" r="8"/>`;
     if (r.st === 'check' && r.dev != null && Math.abs(r.dev) >= 0.5) o += `<text class="dev" x="${x + 8}" y="${y - 8}">↔ ${fmt(Math.abs(r.dev))}</text>`;
@@ -1074,11 +1177,13 @@ function renderTop() {
 }
 const HINTS = {
   laser: 'Trascina in orizzontale o in verticale per tracciare una linea laser. La prima di ogni verso è l’origine (0).',
-  muro: 'Tocca per mettere gli spigoli: il muro segue. Tocca il primo punto per chiudere il vano.',
+  muro: 'Appoggia il dito o la Pencil: l’osnap mostra l’aggancio, stacca per mettere lo spigolo. Tocca il primo punto per chiudere il vano. Due dita per spostare il disegno.',
   linea: 'Come il muro, ma per gradini, copertine, soglie e bordi.',
-  misura: 'Tocca uno spigolo e scrivi le distanze dalle linee laser. Tocca un muro per un punto intermedio, una linea laser per un riferimento da cui misurare in inclinato.',
+  misura: 'Tocca uno spigolo e scrivi le distanze. Sull’intersezione laser/muro scrivi solo la misura lungo il laser. Su una linea laser crei un riferimento per le misure inclinate.',
   quota: 'Tocca dove hai letto la quota dal piano laser: compare il riquadro del punto quota.',
+  foro: 'Tocca dove c’è il foro (rubinetto, presa, scarico). Misura il centro dalle linee laser, poi scrivi il diametro o i lati.',
   nota: 'Tocca per scrivere un’annotazione sullo schizzo.',
+  salita: 'Tocca i punti della linea di salita, dal primo gradino all’arrivo (anche con le curve della rampa). Poi scrivi il numero di gradini.',
   select: 'Tocca un muro per cambiarne stato (finito o grezzo), tratto e colore. Trascina punti, punti quota e testi per riordinare lo schizzo.',
   cancella: 'Tocca un punto, un muro, un punto quota o un testo per cancellarlo. Se sbagli, tocca Annulla.'
 };
@@ -1086,6 +1191,7 @@ function renderHint() {
   const h = $('#hint');
   let s = `<span>${esc(HINTS[ui.tool] || '')}</span>`;
   if ((ui.tool === 'muro' || ui.tool === 'linea') && ui.chain) s = `<span><b>Catena aperta dal punto ${P(ui.chain)?.n ?? ''}.</b> Continua a toccare o chiudi.</span><button class="btn" type="button" data-act="endchain">Fine</button>`;
+  if (ui.tool === 'salita' && ui.stairDraft && ui.stairDraft.length) s = `<span><b>Linea di salita: ${ui.stairDraft.length} ${ui.stairDraft.length === 1 ? 'punto' : 'punti'}.</b> Continua fino all’arrivo, poi Fine.</span><button class="btn primary" type="button" data-act="endstair">Fine</button><button class="btn" type="button" data-act="cancelstair">Annulla</button>`;
   if (ui.tool === 'muro' || ui.tool === 'linea') s += `<div class="seg" role="group" aria-label="Stato dei tratti nuovi"><button type="button" data-act="drawgrezzo" data-v="0" aria-pressed="${!ui.drawGrezzo}">Finito</button><button type="button" data-act="drawgrezzo" data-v="1" aria-pressed="${!!ui.drawGrezzo}">Grezzo</button></div>`;
   h.innerHTML = s;
 }
@@ -1096,6 +1202,7 @@ function select(type, id, opts = {}) {
   ui.sel = type ? { type, id } : null; ui.confirm = null;
   if (type === 'point') ui.field = opts.field || firstEmptyField(P(id));
   else if (type === 'height') ui.field = 'h';
+  else if (type === 'stair') ui.field = 'sn';
   else if (type === 'laser') ui.field = M.L.get(id)?.ref ? 'll' : null;
   else ui.field = null;
   ui.editKey = null;
@@ -1162,30 +1269,36 @@ function renderPanel() {
   if (!sel) { panel.hidden = true; body.innerHTML = ''; return; }
   panel.hidden = false;
   let h = '';
-  const canTrash = ['point', 'seg', 'height', 'label'].includes(sel.type);
+  const canTrash = ['point', 'seg', 'height', 'label', 'stair'].includes(sel.type);
   const head = (eyebrow, title) => `<div class="p-head full"><div class="ttl"><span class="eyebrow">${esc(eyebrow)}</span><h2>${esc(title)}</h2></div>${canTrash ? `<button type="button" class="x-btn trash" data-act="trash" aria-label="Cancella"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>` : ''}<button type="button" class="x-btn" data-act="close" aria-label="Chiudi">×</button></div>`;
   if (sel.type === 'point') {
     const p = P(sel.id); if (!p) { closePanel(); return; }
-    h += head(p.ref ? 'Riferimento sul laser' : 'Punto', p.ref ? 'R' + p.n : 'Spigolo ' + p.n);
+    h += head(p.hole ? 'Foro' : p.ref ? 'Riferimento sul laser' : 'Punto', p.hole ? 'F' + p.n + (p.hole.note ? ' · ' + p.hole.note : '') : p.ref ? 'R' + p.n : 'Spigolo ' + p.n);
+    if (p.hole) h += `<div class="field full"><label>Forma</label><div class="toggle"><button type="button" data-act="hshape" data-s="c" aria-pressed="${p.hole.s !== 'r'}">Cerchio</button><button type="button" data-act="hshape" data-s="r" aria-pressed="${p.hole.s === 'r'}">Rettangolo</button></div></div>`;
     h += `<div class="full" style="display:flex;flex-direction:column;gap:8px">`;
     h += mrow(p, 'mx', 'X', 'cm');
     h += mrow(p, 'my', 'Y', 'cm');
+    if (p.hole) {
+      const hrow = (f, ax, txt) => `<div class="mrow${ui.field === f ? ' active' : ''}" data-row="${f}"><div class="ax">${ax}</div><div class="refs"><span class="unit">${txt}</span></div><span></span><div>${numInput(f, p.hole[HOLE_F[f]])}</div><span></span></div>`;
+      h += p.hole.s === 'r' ? hrow('fw', 'L', 'lato lungo X') + hrow('fh', 'H', 'lato lungo Y') : hrow('fd', 'Ø', 'diametro');
+    }
     if (p.cx) h += mrow(p, 'cx', 'X✓', 'cm');
     if (p.cy) h += mrow(p, 'cy', 'Y✓', 'cm');
     if (p.ma) {
-      const opts = S.points.filter(q => q.id !== p.id).map(q => `<option value="${q.id}"${q.id === p.ma.from ? ' selected' : ''}>Punto ${q.n}</option>`).join('');
+      const opts = S.points.filter(q => q.id !== p.id && !q.hole).map(q => `<option value="${q.id}"${q.id === p.ma.from ? ' selected' : ''}>Punto ${q.n}</option>`).join('');
       h += `<div class="mrow${ui.field === 'ma' ? ' active' : ''}" data-row="ma"><div class="ax">↤</div><div class="refs"><select id="f-mafrom" aria-label="Punto di partenza" style="min-height:34px;border-radius:var(--r-sm);border:1.5px solid var(--rule);background:var(--panel);padding:2px 6px">${opts}</select></div><button type="button" class="x-btn" data-act="rmalong" aria-label="Togli la distanza lungo il muro" style="width:32px;height:32px;font-size:16px">×</button><div>${numInput('ma', p.ma.d)}</div><button type="button" class="side" data-act="flipalong">inverti verso</button></div>`;
     }
     (p.cr || []).forEach((c, i) => {
-      const opts = S.points.filter(q => q.id !== p.id).map(q => `<option value="${q.id}"${q.id === c.from ? ' selected' : ''}>${q.ref ? 'Rif. sul laser R' + q.n : 'Punto ' + q.n}</option>`).join('');
+      const opts = S.points.filter(q => q.id !== p.id && !q.hole).map(q => `<option value="${q.id}"${q.id === c.from ? ' selected' : ''}>${q.ref ? 'Rif. sul laser R' + q.n : 'Punto ' + q.n}</option>`).join('');
       h += `<div class="mrow circ${ui.field === 'cr' + i ? ' active' : ''}" data-row="cr${i}"><div class="ax">◠</div><div class="refs"><select id="f-crfrom${i}" data-i="${i}" aria-label="Centro del cerchio" style="min-height:34px;border-radius:var(--r-sm);border:1.5px solid var(--rule);background:var(--panel);padding:2px 6px">${opts}</select></div><button type="button" class="x-btn" data-act="rmcirc" data-i="${i}" aria-label="Togli la misura inclinata" style="width:32px;height:32px;font-size:16px">×</button><div>${numInput('cr' + i, c.d, 'raggio')}</div>${i === 0 ? '<button type="button" class="side" data-act="flipcirc">altra soluzione</button>' : '<span></span>'}</div>`;
     });
     h += `</div>`;
     h += keypadHTML();
-    h += `<div class="p-foot full"><button type="button" class="btn" data-act="prev">‹ Precedente</button><button type="button" class="btn primary" data-act="next">Successivo ›</button></div>`;
+    if (p.hole) h += `<div class="field full"><label for="f-hnote">Che foro è</label><input type="text" id="f-hnote" value="${esc(p.hole.note || '')}" placeholder="Es. rubinetto, presa" autocomplete="off"><div class="hchips">${['Rubinetto', 'Presa', 'Scarico', 'Interruttore'].map(t => `<button type="button" data-act="hnote" data-t="${t}" aria-pressed="${p.hole.note === t}">${t}</button>`).join('')}</div></div>`;
+    if (!p.hole) h += `<div class="p-foot full"><button type="button" class="btn" data-act="prev">‹ Precedente</button><button type="button" class="btn primary" data-act="next">Successivo ›</button></div>`;
     h += `<div class="result full" id="ptResult"></div>`;
-    h += `<div class="row-actions full" style="flex-direction:column;align-items:flex-start;gap:0">${p.cx ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cx">+ Verifica X da un’altra linea</button>'}${p.cy ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cy">+ Verifica Y da un’altra linea</button>'}${p.ma ? '' : '<button type="button" class="linkbtn" data-act="addalong">+ Distanza lungo il muro da un punto</button>'}${(p.cr || []).length < 2 && !p.ref ? '<button type="button" class="linkbtn" data-act="addcirc">+ Misura inclinata (cerchio)</button>' : ''}</div>`;
-    h += confirmBtn('delpoint', 'Elimina punto');
+    h += `<div class="row-actions full" style="flex-direction:column;align-items:flex-start;gap:0">${p.cx ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cx">+ Verifica X da un’altra linea</button>'}${p.cy ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cy">+ Verifica Y da un’altra linea</button>'}${p.ma || p.hole ? '' : '<button type="button" class="linkbtn" data-act="addalong">+ Distanza lungo il muro da un punto</button>'}${(p.cr || []).length < 2 && !p.ref ? '<button type="button" class="linkbtn" data-act="addcirc">+ Misura inclinata (cerchio)</button>' : ''}</div>`;
+    h += confirmBtn('delpoint', p.hole ? 'Elimina foro' : 'Elimina punto');
   } else if (sel.type === 'laser') {
     const l = M.L.get(sel.id); if (!l) { closePanel(); return; }
     h += head('Linea laser', l.name + (l.dir === 'v' ? ' · verticale' : ' · orizzontale'));
@@ -1212,6 +1325,14 @@ function renderPanel() {
     h += `<div class="mrow full active" data-row="h"><div class="ax">h</div><div class="refs"><span class="unit">dal piano laser</span></div><span></span><div>${numInput('h', q.v)}</div><span></span></div>`;
     h += keypadHTML();
     h += confirmBtn('delheight', 'Elimina punto quota');
+  } else if (sel.type === 'stair') {
+    const st = M.ST.get(sel.id); if (!st) { closePanel(); return; }
+    h += head('Senso di salita', st.n == null ? 'Nuova salita' : st.n + (st.n === 1 ? ' gradino' : ' gradini'));
+    h += `<p class="note-p full">La freccia va dal primo gradino all’arrivo. Il numero compare nel cerchio a metà linea.</p>`;
+    h += `<div class="mrow full active" data-row="sn"><div class="ax">n</div><div class="refs"><span class="unit">numero di gradini</span></div><span></span><div>${numInput('sn', st.n, 'gradini')}</div><span></span></div>`;
+    h += keypadHTML();
+    h += `<div class="field full"><label for="f-snote">Nota</label><input type="text" id="f-snote" value="${esc(st.note || '')}" placeholder="Es. rampa 1, arrivo al primo piano" autocomplete="off"></div>`;
+    h += `<button type="button" class="btn full" data-act="flipstair">Inverti il verso di salita</button>`;
   } else if (sel.type === 'label') {
     const t = M.T.get(sel.id); if (!t) { closePanel(); return; }
     h += head('Testo', t.t || 'Nuovo testo');
@@ -1269,7 +1390,9 @@ function updatePointLive() {
   if (r.tri) s += `<span>Posizionato con la misura inclinata. Se è dalla parte sbagliata, tocca “altra soluzione”.</span>`;
   if (r.dC && r.dC.length) s += `<span>Verifica con la misura inclinata: ${r.dC.map(c => `da ${pName(c.from)} Δ ${fmt(c.d)}`).join(', ')}</span>`;
   if (p.ref) s += `<span>Sta sulla linea laser: scrivi solo la distanza lungo la linea dall’incrocio.</span>`;
-  if (r.st === 'partial' && !r.host && !p.ref) s += `<span>Serve anche l’altra distanza, oppure una misura inclinata, oppure mettilo su un muro con gli estremi misurati.</span>`;
+  if (p.lx && M.L.get(p.lx)) s += `<span>Sta sull’intersezione tra ${M.L.get(p.lx).name} e il muro: la distanza da ${M.L.get(p.lx).name} è 0, scrivi la misura presa lungo la linea.</span>`;
+  if (r.st === 'partial' && p.hole) s += `<span>Serve anche l’altra distanza del centro dalle linee laser.</span>`;
+  else if (r.st === 'partial' && !r.host && !p.ref) s += `<span>Serve anche l’altra distanza, oppure una misura inclinata, oppure mettilo su un muro con gli estremi misurati.</span>`;
   el.innerHTML = s;
   for (const f of ['cx', 'cy']) {
     const d = $('#d-' + f); if (!d) continue;
@@ -1296,7 +1419,9 @@ function commitField(f, raw) {
         if (v == null && (f === 'mx' || f === 'my')) p[f] = null;
       } else if (f === 'ma') { p.ma.d = v; }
       else if (/^cr\d$/.test(f)) { const c = p.cr && p.cr[+f[2]]; if (c) c.d = v; }
+      else if (HOLE_F[f] && p.hole) p.hole[HOLE_F[f]] = v == null ? null : Math.abs(v);
     } else if (sel.type === 'height') { M.H.get(sel.id).v = v; }
+    else if (sel.type === 'stair') { M.ST.get(sel.id).n = v == null ? null : Math.max(0, Math.round(v)); const t = document.querySelector('#panel .p-head h2'), n = M.ST.get(sel.id).n; if (t) t.textContent = n == null ? 'Nuova salita' : n + (n === 1 ? ' gradino' : ' gradini'); }
     else if (sel.type === 'laser') { const l = M.L.get(sel.id); if (l.ref) l.ref.d = v; }
   }, 'f:' + sel.id + ':' + f);
   if (sel.type === 'point') updatePointLive();
@@ -1313,6 +1438,12 @@ function keypress(k) {
 }
 function advance() {
   const sel = ui.sel; if (!sel) return;
+  if (sel.type === 'point' && P(sel.id)?.hole) {
+    const p = P(sel.id), order = ['mx', 'my'].concat(p.hole.s === 'r' ? ['fw', 'fh'] : ['fd']);
+    const i = order.indexOf(ui.field);
+    for (let j = i + 1; j < order.length; j++) { const f = order[j]; const v = HOLE_F[f] ? p.hole[HOLE_F[f]] : p[f]?.d; if (v == null) { focusField(f); return; } }
+    closePanel(); return;
+  }
   if (sel.type === 'point') {
     const p = P(sel.id);
     const order = ['mx', 'my', 'cx', 'cy', 'ma'].filter(f => f === 'mx' || f === 'my' || p[f]).concat((p.cr || []).map((c, i) => 'cr' + i));
@@ -1347,11 +1478,105 @@ function addLaser(dir, pos) {
   });
   renderPanel();
 }
+// ---- osnap: aggancio preciso a spigoli, intersezioni (anche laser/muro), punti medi, muri e linee laser
+function segIntersect(a, b, c, d) {
+  const rx = b.x - a.x, ry = b.y - a.y, sx = d.x - c.x, sy = d.y - c.y, den = rx * sy - ry * sx;
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((c.x - a.x) * sy - (c.y - a.y) * sx) / den, u = ((c.x - a.x) * ry - (c.y - a.y) * rx) / den;
+  if (t <= 0.002 || t >= 0.998 || u <= 0.002 || u >= 0.998) return null;
+  return { x: a.x + t * rx, y: a.y + t * ry };
+}
+function findSnap(sx, sy) {
+  const near = (x, y) => { const [px, py] = skToScreen(x, y); return Math.hypot(px - sx, py - sy); };
+  const C = [];
+  for (const p of S.points) { if (p.hole && ui.tool !== 'misura') continue; const d = near(p.x, p.y); if (d <= 26) C.push({ pr: 0, d, type: 'point', x: p.x, y: p.y, pointId: p.id, label: p.ref ? 'Riferimento R' + p.n : 'Spigolo ' + p.n }); }
+  if (settings.osnap) {
+    for (const g of S.segs) {
+      const A = P(g.a), B = P(g.b);
+      for (const l of S.lasers) {
+        let x, y, t;
+        if (l.dir === 'v') { if (A.x === B.x || (A.x - l.pos) * (B.x - l.pos) > 0) continue; t = (l.pos - A.x) / (B.x - A.x); x = l.pos; y = A.y + t * (B.y - A.y); }
+        else { if (A.y === B.y || (A.y - l.pos) * (B.y - l.pos) > 0) continue; t = (l.pos - A.y) / (B.y - A.y); y = l.pos; x = A.x + t * (B.x - A.x); }
+        if (t <= 0.002 || t >= 0.998) continue;
+        const d = near(x, y); if (d <= 24) C.push({ pr: 1, d, type: 'xlaser', x, y, segId: g.id, laserId: l.id, label: `Intersezione ${l.name} / ${g.kind === 'muro' ? 'muro' : 'linea'}` });
+      }
+    }
+    for (let i = 0; i < S.segs.length; i++) for (let j = i + 1; j < S.segs.length; j++) {
+      const g1 = S.segs[i], g2 = S.segs[j]; if (g1.a === g2.a || g1.a === g2.b || g1.b === g2.a || g1.b === g2.b) continue;
+      const X = segIntersect(P(g1.a), P(g1.b), P(g2.a), P(g2.b)); if (!X) continue;
+      const d = near(X.x, X.y); if (d <= 24) C.push({ pr: 1, d, type: 'xseg', x: X.x, y: X.y, segId: g1.id, segId2: g2.id, label: 'Intersezione' });
+    }
+    for (const lv of S.lasers) if (lv.dir === 'v') for (const lh of S.lasers) if (lh.dir === 'h') { const d = near(lv.pos, lh.pos); if (d <= 24) C.push({ pr: 1, d, type: 'xlasers', x: lv.pos, y: lh.pos, laserId: lh.id, laserId2: lv.id, label: `Incrocio ${lv.name} / ${lh.name}` }); }
+    for (const g of S.segs) { const A = P(g.a), B = P(g.b), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, d = near(mx, my); if (d <= 18) C.push({ pr: 2, d, type: 'mid', x: mx, y: my, segId: g.id, label: 'Punto medio' }); }
+  }
+  for (const g of S.segs) {
+    const A = P(g.a), B = P(g.b), [ax, ay] = skToScreen(A.x, A.y), [bx, by] = skToScreen(B.x, B.y), d = distToSeg(sx, sy, ax, ay, bx, by);
+    if (d <= 15) { const w = screenToSk(sx, sy), dx = B.x - A.x, dy = B.y - A.y, L2 = dx * dx + dy * dy || 1, t = clamp(((w.x - A.x) * dx + (w.y - A.y) * dy) / L2, 0.002, 0.998); C.push({ pr: 3, d, type: 'seg', x: A.x + t * dx, y: A.y + t * dy, segId: g.id, label: g.kind === 'muro' ? 'Sul muro' : 'Sulla linea' }); }
+  }
+  for (const l of S.lasers) {
+    const d = l.dir === 'v' ? Math.abs(skToScreen(l.pos, 0)[0] - sx) : Math.abs(skToScreen(0, l.pos)[1] - sy);
+    if (d <= 13) { const w = screenToSk(sx, sy); C.push({ pr: 4, d, type: 'laser', x: l.dir === 'v' ? l.pos : w.x, y: l.dir === 'h' ? l.pos : w.y, laserId: l.id, label: 'Sulla linea ' + l.name }); }
+  }
+  if (!C.length) return null;
+  C.sort((a, b) => a.pr - b.pr || a.d - b.d);
+  return C[0];
+}
+function splitSegWith(segId, pid) {
+  const g = M.G.get(segId); if (!g || g.a === pid || g.b === pid) return;
+  S.segs = S.segs.filter(x => x !== g);
+  S.segs.push(Object.assign({ id: newId('s'), a: g.a, b: pid, kind: g.kind }, segStyle(g)), Object.assign({ id: newId('s'), a: pid, b: g.b, kind: g.kind }, segStyle(g)));
+  rebuildMaps();
+}
+function presetLaserZero(p, lid) {
+  const l = M.L.get(lid); if (!l || !p) return;
+  if (l.dir === 'h') p.my = { ref: l.id, d: 0, flip: false }; else p.mx = { ref: l.id, d: 0, flip: false };
+  p.lx = l.id;
+}
+// crea (o trova) il punto per un aggancio; da chiamare dentro mutate
+function pointFromSnap(sn, w) {
+  if (!sn) return null;
+  if (sn.type === 'point') return sn.pointId;
+  if (sn.type === 'xlaser') { const id = insertOnSeg(sn.segId, sn); presetLaserZero(P(id), sn.laserId); return id; }
+  if (sn.type === 'xseg') { const id = insertOnSeg(sn.segId, sn); splitSegWith(sn.segId2, id); return id; }
+  if (sn.type === 'mid' || sn.type === 'seg') return insertOnSeg(sn.segId, sn);
+  return null;
+}
+function drawAt(sn, w) {
+  const kind = ui.tool;
+  mutate(() => {
+    let pid = pointFromSnap(sn, w);
+    if (!pid) {
+      let pos = sn && (sn.type === 'laser' || sn.type === 'xlasers') ? { x: sn.x, y: sn.y } : w;
+      if (!sn && ui.chain) pos = straighten(P(ui.chain), w);
+      pid = addPoint(pos).id;
+    }
+    if (!ui.chain) { ui.chain = pid; ui.chainStart = pid; return; }
+    if (ui.chain === pid) { ui.chain = null; ui.chainStart = null; return; }
+    if (!segExists(ui.chain, pid)) S.segs.push(Object.assign({ id: newId('s'), a: ui.chain, b: pid, kind }, ui.drawGrezzo ? { grezzo: true } : {}));
+    if (pid === ui.chainStart) { ui.chain = null; ui.chainStart = null; toast('Vano chiuso. Ora passa a Misura.'); }
+    else ui.chain = pid;
+  });
+}
+function measureAt(sn, w, sx, sy) {
+  if (!sn) { const hit = hitSketch(sx, sy); if (hit && (hit.type === 'height' || hit.type === 'label' || hit.type === 'stair')) select(hit.type, hit.id); else closePanel(); return; }
+  if (sn.type === 'point') { select('point', sn.pointId); return; }
+  if (sn.type === 'laser') { addLaserRef(sn.laserId, sn); return; }
+  if (sn.type === 'xlasers') {
+    let id; mutate(() => { const q = addPoint({ x: sn.x, y: sn.y }); q.ref = true; q.mx = { ref: sn.laserId2, d: 0, flip: false }; q.my = { ref: sn.laserId, d: 0, flip: false }; renumber(); id = q.id; });
+    select('point', id); toast('Riferimento sull’incrocio delle linee laser (0, 0).'); return;
+  }
+  let id; mutate(() => { id = pointFromSnap(sn, w); });
+  if (sn.type === 'xlaser') {
+    const l = M.L.get(sn.laserId);
+    select('point', id, { field: l.dir === 'h' ? 'mx' : 'my' });
+    toast(`Punto sull’intersezione ${l.name}/muro: scrivi la misura presa lungo ${l.name}.`);
+  } else select('point', id);
+}
 function drawTap(w, hit) {
   const kind = ui.tool;
   mutate(() => {
     let pid;
-    if (hit?.type === 'point') pid = hit.id;
+    if (hit?.type === 'point' && !P(hit.id)?.hole) pid = hit.id;
     else if (hit?.type === 'seg') pid = insertOnSeg(hit.id, w);
     else { const pos = ui.chain ? straighten(P(ui.chain), w) : w; pid = addPoint(pos).id; }
     if (!ui.chain) { ui.chain = pid; ui.chainStart = pid; return; }
@@ -1371,7 +1596,8 @@ function deletePoint(id) {
     }
     S.segs = S.segs.filter(g => g.a !== id && g.b !== id);
     S.points = S.points.filter(p => p.id !== id);
-    for (const p of S.points) if (p.ma && p.ma.from === id) p.ma = null;
+    for (const p of S.points) { if (p.ma && p.ma.from === id) p.ma = null; if (p.cr) { p.cr = p.cr.filter(c => c.from !== id); if (!p.cr.length) delete p.cr; } }
+    renumber();
     if (ui.chain === id) { ui.chain = null; ui.chainStart = null; }
     ui.sel = null;
   });
@@ -1381,22 +1607,43 @@ function addLaserRef(lid, w) {
   const l = M.L.get(lid); if (!l) return; let id;
   mutate(() => {
     const q = addPoint(l.dir === 'v' ? { x: l.pos, y: w.y } : { x: w.x, y: l.pos });
-    q.ref = true;
+    q.ref = true; renumber();
     if (l.dir === 'h') q.my = { ref: l.id, d: 0, flip: false }; else q.mx = { ref: l.id, d: 0, flip: false };
     id = q.id;
   });
   select('point', id, { field: l.dir === 'h' ? 'mx' : 'my' });
   toast(`Riferimento sul laser ${l.name}: scrivi la distanza lungo la linea.`);
 }
+function addHole(w) {
+  let id; mutate(() => { const q = addPoint({ x: w.x, y: w.y }); q.hole = { s: ui.holeShape || 'c', d: null, w: null, h: null, note: '' }; renumber(); id = q.id; });
+  select('point', id, { field: 'mx' });
+}
+function stairTap(w, sx, sy, hit) {
+  const d = ui.stairDraft;
+  if (!d || !d.length) {
+    if (hit && hit.type === 'stair') { select('stair', hit.id); return; }
+    ui.stairDraft = [w]; render(); return;
+  }
+  const last = d[d.length - 1], [lx, ly] = skToScreen(last.x, last.y);
+  if (Math.hypot(lx - sx, ly - sy) < 20) { finishStair(); return; }
+  d.push(straighten(last, w)); render();
+}
+function finishStair() {
+  const d = ui.stairDraft; ui.stairDraft = null;
+  if (!d || d.length < 2) { render(); toast('Servono almeno due punti: dal primo gradino all’arrivo.'); return; }
+  let id; mutate(() => { const st = { id: newId('st'), pts: d.map(q => ({ x: q.x, y: q.y })), n: null, note: '' }; S.stairs.push(st); M.ST.set(st.id, st); id = st.id; });
+  select('stair', id);
+}
 function laserUsed(l) {
   return S.points.some(p => ['mx', 'my', 'cx', 'cy'].some(f => p[f] && p[f].ref === l.id)) || S.lasers.some(o => o.ref && o.ref.id === l.id);
 }
 function eraseHit(hit) {
   const clearSel = () => { if (ui.sel && ui.sel.id === hit.id) ui.sel = null; };
-  if (hit.type === 'point') { const n = P(hit.id).n; deletePoint(hit.id); toastUndo(`Punto ${n} cancellato`); return; }
+  if (hit.type === 'point') { const t = ptLabel(P(hit.id)); deletePoint(hit.id); toastUndo(`${t} cancellato`); return; }
   if (hit.type === 'seg') { mutate(() => { S.segs = S.segs.filter(g => g.id !== hit.id); clearSel(); }); renderPanel(); toastUndo('Tratto cancellato'); return; }
   if (hit.type === 'height') { mutate(() => { S.heights = S.heights.filter(h => h.id !== hit.id); clearSel(); }); renderPanel(); toastUndo('Punto quota cancellato'); return; }
   if (hit.type === 'label') { mutate(() => { S.labels = S.labels.filter(t => t.id !== hit.id); clearSel(); }); renderPanel(); toastUndo('Testo cancellato'); return; }
+  if (hit.type === 'stair') { mutate(() => { S.stairs = S.stairs.filter(t => t.id !== hit.id); clearSel(); }); renderPanel(); toastUndo('Senso di salita cancellato'); return; }
   if (hit.type === 'laser') {
     const l = M.L.get(hit.id);
     if (laserUsed(l)) { toast(`La linea ${l.name} è usata da alcune misure: prima cambia o togli quelle misure.`); return; }
@@ -1415,6 +1662,7 @@ function onPanelClick(e) {
   switch (act) {
     case 'close': closePanel(); break;
     case 'trash': eraseHit({ type: sel.type, id: sel.id }); break;
+    case 'flipstair': mutate(() => { M.ST.get(sel.id).pts.reverse(); }); renderPanel(); break;
     case 'ask': ui.confirm = b.dataset.what; renderPanel(); break;
     case 'noconfirm': ui.confirm = null; renderPanel(); break;
     case 'ref': {
@@ -1445,6 +1693,8 @@ function onPanelClick(e) {
     case 'next': gotoPoint(+1); break;
     case 'delpoint': deletePoint(sel.id); break;
     case 'lcolor': mutate(() => { M.L.get(sel.id).color = b.dataset.c; }); renderPanel(); break;
+    case 'hshape': { const sh = b.dataset.s; ui.holeShape = sh; mutate(() => { P(sel.id).hole.s = sh; }); if (HOLE_F[ui.field]) ui.field = sh === 'r' ? 'fw' : 'fd'; renderPanel(); break; }
+    case 'hnote': mutate(() => { const q = P(sel.id).hole; q.note = q.note === b.dataset.t ? '' : b.dataset.t; }); renderPanel(); break;
     case 'lref': mutate(() => { const l = M.L.get(sel.id); l.ref.id = b.dataset.id; l.ref.flip = false; }); renderPanel(); break;
     case 'lflip': mutate(() => { const l = M.L.get(sel.id); l.ref.flip = !l.ref.flip; }); renderPanel(); break;
     case 'dellaser': mutate(() => { S.lasers = S.lasers.filter(l => l.id !== sel.id); ui.sel = null; }); renderPanel(); break;
@@ -1500,6 +1750,8 @@ function onPanelInput(e) {
   const sel = ui.sel;
   if (t.id === 'f-lname') mutate(() => { M.L.get(sel.id).name = t.value.trim().slice(0, 8) || '?'; }, 'lname:' + sel.id);
   else if (t.id === 'f-note') mutate(() => { M.T.get(sel.id).t = t.value; }, 'note:' + sel.id);
+  else if (t.id === 'f-hnote') mutate(() => { P(sel.id).hole.note = t.value; }, 'hnote:' + sel.id);
+  else if (t.id === 'f-snote') mutate(() => { M.ST.get(sel.id).note = t.value; }, 'snote:' + sel.id);
   else if (t.id === 'f-mafrom') { mutate(() => { P(sel.id).ma.from = t.value; }); updatePointLive(); }
   else if (/^f-crfrom\d$/.test(t.id)) { const i = +t.dataset.i; mutate(() => { P(sel.id).cr[i].from = t.value; }); updatePointLive(); }
 }
@@ -1516,6 +1768,7 @@ function gestures(el, view, opts) {
     pts.set(e.pointerId, p);
     if (pts.size === 2) {
       if (g && g.type === 'drag' && opts.dragCancel) opts.dragCancel(g);
+      if (opts.onPinchStart) opts.onPinchStart();
       const [a, b] = [...pts.values()];
       g = { type: 'pinch', d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, c0: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, v0: Object.assign({}, view()) };
       return;
@@ -1523,6 +1776,7 @@ function gestures(el, view, opts) {
     if (pts.size > 2) return;
     const fingerPans = (e.pointerType === 'touch' && ui.penSeen) || e.button === 1 || e.button === 2;
     g = { type: fingerPans ? 'pan' : 'pending', sx: p.x, sy: p.y, v0: Object.assign({}, view()), ptype: e.pointerType, hit: opts.hit ? opts.hit(p.x, p.y) : null };
+    if (g.type === 'pending' && opts.press) opts.press(g, p);
     e.preventDefault();
   });
   el.addEventListener('pointermove', e => {
@@ -1574,29 +1828,42 @@ function gestures(el, view, opts) {
   }, { passive: false });
 }
 
+const AIM_TOOLS = new Set(['muro', 'linea', 'misura']);
+function actAt(sn, x, y) {
+  const w = screenToSk(x, y);
+  if (ui.tool === 'misura') measureAt(sn, w, x, y); else drawAt(sn, w);
+  renderSketch();
+}
 function setupGestures() {
   gestures($('#sk'), () => ui.sk, {
     minK: 0.1, maxK: 8,
     onView: () => renderSketch(),
     hit: (x, y) => hitSketch(x, y),
+    onPinchStart: () => { if (ui.aim) { ui.aim = null; renderSketch(); } },
+    press: (g, p) => { if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); } },
     dragKind: g => {
+      if (AIM_TOOLS.has(ui.tool)) return 'drag';
       if (ui.tool === 'laser') return 'drag';
       if (ui.tool === 'select' && g.hit && g.hit.type !== 'seg') return 'drag';
       return 'pan';
     },
     dragStart: (g, p) => {
+      if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(g.sx, g.sy); g.w0 = w; ui.preview = { x0: w.x, y0: w.y, x1: w.x, y1: w.y }; }
-      else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : M.L.get(h.id); g.obj = obj; g.o0 = { x: obj.x, y: obj.y, pos: obj.pos }; }
+      else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : h.type === 'stair' ? M.ST.get(h.id) : M.L.get(h.id); g.obj = obj; g.o0 = { x: obj.x, y: obj.y, pos: obj.pos, pts: obj.pts ? obj.pts.map(q => ({ x: q.x, y: q.y })) : null }; }
       void p;
     },
     dragMove: (g, p) => {
+      if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(p.x, p.y); ui.preview.x1 = w.x; ui.preview.y1 = w.y; renderSketch(); return; }
       const dx = (p.x - g.sx) / ui.sk.k, dy = (p.y - g.sy) / ui.sk.k;
       if (g.hit.type === 'laser') g.obj.pos = g.obj.dir === 'v' ? g.o0.pos + dx : g.o0.pos + dy;
+      else if (g.hit.type === 'stair') g.obj.pts = g.o0.pts.map(q => ({ x: q.x + dx, y: q.y + dy }));
       else { g.obj.x = g.o0.x + dx; g.obj.y = g.o0.y + dy; }
       recompute(); render();
     },
-    dragEnd: g => {
+    dragEnd: (g, p) => {
+      if (AIM_TOOLS.has(ui.tool)) { const a = ui.aim; ui.aim = null; actAt(a ? a.snap : findSnap(p.x, p.y), p.x, p.y); return; }
       if (ui.tool === 'laser') {
         const pr = ui.preview; ui.preview = null;
         const dx = pr.x1 - pr.x0, dy = pr.y1 - pr.y0;
@@ -1607,22 +1874,18 @@ function setupGestures() {
       S.updated = Date.now(); recompute(); render(); scheduleSave(); if (ui.sel?.type === 'point') updatePointLive();
     },
     dragCancel: g => {
+      if (AIM_TOOLS.has(ui.tool)) { ui.aim = null; renderSketch(); return; }
       if (ui.tool === 'laser') { ui.preview = null; renderSketch(); return; }
-      if (g.obj) { if (g.hit.type === 'laser') g.obj.pos = g.o0.pos; else { g.obj.x = g.o0.x; g.obj.y = g.o0.y; } recompute(); render(); }
+      if (g.obj) { if (g.hit.type === 'laser') g.obj.pos = g.o0.pos; else if (g.hit.type === 'stair') g.obj.pts = g.o0.pts; else { g.obj.x = g.o0.x; g.obj.y = g.o0.y; } recompute(); render(); }
     },
     onTap: (x, y) => {
       const w = screenToSk(x, y); const hit = hitSketch(x, y);
+      if (AIM_TOOLS.has(ui.tool)) { const a = ui.aim; ui.aim = null; actAt(a ? a.snap : findSnap(x, y), x, y); return; }
       switch (ui.tool) {
-        case 'muro': case 'linea': drawTap(w, hit); break;
-        case 'misura':
-          if (hit?.type === 'point') select('point', hit.id);
-          else if (hit?.type === 'seg') { let id; mutate(() => { id = insertOnSeg(hit.id, w); }); select('point', id); }
-          else if (hit?.type === 'laser') addLaserRef(hit.id, w);
-          else if (hit) select(hit.type, hit.id);
-          else closePanel();
-          break;
         case 'quota': if (hit?.type === 'height') select('height', hit.id); else addHeight(w); break;
         case 'nota': if (hit?.type === 'label') select('label', hit.id); else addLabel(w); break;
+        case 'salita': stairTap(w, x, y, hit); break;
+        case 'foro': if (hit?.type === 'point' && P(hit.id)?.hole) select('point', hit.id); else addHole(w); break;
         case 'laser': if (hit?.type === 'laser') select('laser', hit.id); else toast('Trascina con il dito o con la Pencil per tracciare la linea.'); break;
         case 'cancella': if (hit) eraseHit(hit); break;
         default: if (hit) select(hit.type, hit.id); else closePanel();
@@ -1648,6 +1911,7 @@ function fitSketch() {
   for (const p of S.points) { xs.push(p.x); ys.push(p.y); }
   for (const h of S.heights) { xs.push(h.x); ys.push(h.y); }
   for (const t of S.labels) { xs.push(t.x); ys.push(t.y); }
+  for (const st of (S.stairs || [])) for (const q of st.pts) { xs.push(q.x); ys.push(q.y); }
   for (const l of S.lasers) (l.dir === 'v' ? xs : ys).push(l.pos);
   if (!xs.length) xs.push(0); if (!ys.length) ys.push(0);
   let minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
@@ -1660,9 +1924,16 @@ function fitSketch() {
 const TIPI = [['pavimento', 'Pavimento'], ['scala', 'Scala'], ['rivestimento', 'Rivestimento'], ['top', 'Top cucina'], ['soglie', 'Soglie e davanzali'], ['altro', 'Altro']];
 const todayISO = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const fmtDate = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || ''); };
+function normStairs(s) { s.stairs = s.stairs || []; }
+function renumber(s = S) {
+  const a = s.points.filter(p => !p.ref && !p.hole).sort((x, y) => x.n - y.n); a.forEach((p, i) => { p.n = i + 1; }); s.pn = a.length + 1;
+  const b = s.points.filter(p => p.ref).sort((x, y) => x.n - y.n); b.forEach((p, i) => { p.n = i + 1; }); s.rn = b.length + 1;
+  const c = s.points.filter(p => p.hole).sort((x, y) => x.n - y.n); c.forEach((p, i) => { p.n = i + 1; }); s.fn = c.length + 1;
+}
 function normalize(s) {
-  s.heights = s.heights || []; s.labels = s.labels || []; s.info = s.info || {}; s.details = s.details || [];
+  s.heights = s.heights || []; s.labels = s.labels || []; s.info = s.info || {}; s.details = s.details || []; normStairs(s);
   s.id = s.id || uid(); s.seq = s.seq || 1000; s.pn = s.pn || ((s.points || []).length + 1);
+  renumber(s);
   return s;
 }
 function setTab(t) {
@@ -2331,10 +2602,10 @@ async function buildPDF() {
     // muri e linee
     for (const g of S.segs) {
       const ra = R.res.get(g.a), rb = R.res.get(g.b); if (!knownXY(ra) || !knownXY(rb)) continue;
-      const ok = solidR(ra) && solidR(rb), lt = segLt(g);
-      doc.setDrawColor(...(g.col ? COLRGB[g.col] : (ok ? INK : [150, 150, 150])));
+      const ok = solidR(ra) && solidR(rb), drawn = onWall(ra) && onWall(rb), lt = segLt(g);
+      doc.setDrawColor(...(g.col ? COLRGB[g.col] : (drawn ? INK : [150, 150, 150])));
       doc.setLineWidth(g.kind === 'muro' ? 0.6 : 0.3);
-      doc.setLineDashPattern(!ok ? [1.5, 1.2] : lt === 'dash' ? [2.5, 1.5] : lt === 'dashdot' ? [3, 1, 0.5, 1] : [], 0);
+      doc.setLineDashPattern(!drawn ? [1.5, 1.2] : lt === 'dash' ? [2.5, 1.5] : lt === 'dashdot' ? [3, 1, 0.5, 1] : [], 0);
       doc.line(X(ra.X), Y(ra.Y), X(rb.X), Y(rb.Y));
       doc.setLineDashPattern([], 0);
       if (ok) {
@@ -2348,44 +2619,62 @@ async function buildPDF() {
     doc.setDrawColor(...ORANGE); doc.setLineWidth(0.2); doc.setLineDashPattern([1.2, 1], 0);
     for (const p of S.points) for (const c of (p.cr || [])) { const ra = R.res.get(c.from), rb = R.res.get(p.id); if (knownXY(ra) && knownXY(rb) && !rb.estimated) doc.line(X(ra.X), Y(ra.Y), X(rb.X), Y(rb.Y)); }
     doc.setLineDashPattern([], 0);
-    // punti con il nome
+    // punti con il nome e le quote rilevate: X in orizzontale, Y in verticale, verso la linea laser da cui sono prese
+    const QF = 6;
     for (const p of S.points) {
       const r = R.res.get(p.id); if (!knownXY(r) || r.estimated) continue;
-      doc.setFillColor(...(p.ref ? LG : BLUE)); doc.circle(X(r.X), Y(r.Y), 0.6, 'F');
-      doc.setFontSize(6); doc.setTextColor(...MUTED); doc.text(pdfSafe(pName(p)), X(r.X) + 1, Y(r.Y) - 1);
+      const px = X(r.X), py = Y(r.Y);
+      doc.setFillColor(...(p.ref ? LG : BLUE)); doc.circle(px, py, 0.6, 'F');
+      let sX = 0, sY = 0;
+      for (const f of ['mx', 'cx']) {
+        const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx) && m.d === 0)) continue;
+        const sg = Math.sign(lo - r.X) || 1; if (f === 'mx') sX = sg;
+        const t = pdfSafe(fp(m.d) + (f === 'cx' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
+        doc.text(t, px + sg * 1.2, py + (f === 'mx' ? -0.7 : 2.4), { align: sg > 0 ? 'left' : 'right' });
+      }
+      for (const f of ['my', 'cy']) {
+        const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx) && m.d === 0)) continue;
+        const sg = Math.sign(lo - r.Y) || 1; if (f === 'my') sY = sg;
+        const t = pdfSafe(fp(m.d) + (f === 'cy' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
+        const w = doc.getTextWidth(t), xx = px + (f === 'my' ? -0.7 : 2.4);
+        doc.text(t, xx, sg > 0 ? py - 1.2 : py + 1.2 + w, { angle: 90 });
+      }
+      for (const c of (p.cr || [])) {
+        const rc = R.res.get(c.from); if (!knownXY(rc) || rc.estimated || c.d == null) continue;
+        let a = Math.atan2(r.Y - rc.Y, r.X - rc.X) * 180 / Math.PI; if (a > 90) a -= 180; if (a <= -90) a += 180;
+        rotText('r ' + fp(c.d), (X(rc.X) + px) / 2, (Y(rc.Y) + py) / 2 - 1.2, a, QF, ORANGE);
+      }
+      if (p.hole) {
+        const hs = p.hole, k = X(1) - X(0);
+        doc.setDrawColor(99, 100, 102); doc.setLineWidth(0.3);
+        if (hs.s === 'r' && hs.w != null && hs.h != null) doc.rect(px - hs.w * k / 2, py - hs.h * k / 2, hs.w * k, hs.h * k, 'S');
+        else if (hs.s !== 'r' && hs.d != null) doc.circle(px, py, hs.d * k / 2, 'S');
+        doc.setFontSize(6); doc.setTextColor(99, 100, 102);
+        doc.text(pdfSafe(holeLabel(p)), px + (sX ? -sX * 1.6 : 1.6), py + (sY > 0 ? 3 : -1.6), { align: sX > 0 ? 'right' : 'left' });
+        continue;
+      }
+      doc.setFontSize(5.5); doc.setTextColor(...MUTED);
+      doc.text(pdfSafe(pName(p)), px + (sX ? -sX * 1.2 : 1.2), py + (sY > 0 ? 2.6 : -1.2), { align: sX > 0 ? 'right' : 'left' });
     }
     // punti quota e testi (posizione stimata dallo schizzo)
     for (const h of S.heights) { const q = R.hpos.get(h.id); if (!q || h.v == null) continue; doc.setDrawColor(...HRED); doc.setLineWidth(0.25); doc.rect(X(q.X) - 5, Y(q.Y) - 2.4, 10, 4.8); doc.setFontSize(7); doc.setTextColor(...HRED); doc.text(fp(h.v), X(q.X), Y(q.Y) + 1, { align: 'center' }); }
     for (const t of S.labels) { const q = R.hpos.get(t.id); if (!q || !t.t) continue; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text(pdfSafe(t.t.toUpperCase()), X(q.X), Y(q.Y), { align: 'center' }); }
+    const MAG = [194, 24, 142];
+    if (R.aff) for (const st of (S.stairs || [])) {
+      const q = st.pts.map(v => { const r = R.aff(v.x, v.y); return [X(r.X), Y(r.Y)]; }); if (q.length < 2) continue;
+      doc.setDrawColor(...MAG); doc.setFillColor(...MAG); doc.setLineWidth(0.45);
+      for (let i = 1; i < q.length; i++) doc.line(q[i - 1][0], q[i - 1][1], q[i][0], q[i][1]);
+      doc.circle(q[0][0], q[0][1], 0.9, 'F');
+      const [x1, y1] = q[q.length - 2], [x2, y2] = q[q.length - 1], a = Math.atan2(y2 - y1, x2 - x1), L = 3.2;
+      doc.triangle(x2, y2, x2 - L * Math.cos(a - 0.42), y2 - L * Math.sin(a - 0.42), x2 - L * Math.cos(a + 0.42), y2 - L * Math.sin(a + 0.42), 'F');
+      if (st.n != null) { const [mx, my] = polyMid(q); doc.setFillColor(255, 255, 255); doc.circle(mx, my, 2.6, 'FD'); doc.setFontSize(8); doc.setTextColor(...MAG); doc.text(String(st.n), mx, my + 1, { align: 'center' }); }
+      if (st.note) { doc.setFontSize(7); doc.setTextColor(...MAG); doc.text(pdfSafe(st.note), q[0][0] + 1.8, q[0][1] + 3.4); }
+    }
     // scala grafica e dicitura
     const bar = N <= 25 ? 50 : N <= 100 ? 100 : 200, by = P1.bottom - 4;
     doc.setDrawColor(...INK); doc.setLineWidth(0.4); doc.line(14, by, 14 + bar * s, by); doc.line(14, by - 1.5, 14, by); doc.line(14 + bar * s, by - 1.5, 14 + bar * s, by);
     doc.setFontSize(8); doc.setTextColor(...INK); doc.text(`${bar} cm`, 16 + bar * s, by);
     doc.text(pdfSafe(`Scala 1:${N} su A4 - misure in cm - origine 0,0 = incrocio linee laser`), P1.W - 14, by, { align: 'right' });
-  }
-
-  /* ---- 3. tabella delle misure */
-  {
-    let P2 = page('portrait', 'Tabella delle misure'); let yy = P2.top + 6;
-    const cols = [[14, 'Punto'], [32, 'X'], [52, 'Y'], [72, 'Misure rilevate'], [162, 'Stato']];
-    const headRow = () => { doc.setFont('helvetica', 'bold'); doc.setFontSize(8.5); doc.setTextColor(...MUTED); cols.forEach(([x, t]) => doc.text(t, x, yy)); doc.setDrawColor(...INK); doc.setLineWidth(0.3); doc.line(14, yy + 1.5, P2.W - 14, yy + 1.5); yy += 6; doc.setFont('helvetica', 'normal'); };
-    headRow();
-    const stName = { ok: 'misurato', derived: 'ricavato', check: 'controllo dritto', partial: 'manca una misura', none: 'da misurare', est: 'stimato' };
-    for (const p of S.points) {
-      const r = R.res.get(p.id), parts = [];
-      for (const f of ['mx', 'my', 'cx', 'cy']) { const m = p[f]; if (m && m.d != null && M.L.get(m.ref) && !(p.ref && m.d === 0)) parts.push(M.L.get(m.ref).name + ' ' + fp(m.d) + (f[0] === 'c' ? ' (verifica)' : '')); }
-      if (p.ma && p.ma.d != null && P(p.ma.from)) parts.push('lungo il muro da ' + pName(P(p.ma.from)) + ' ' + fp(p.ma.d));
-      for (const c of (p.cr || [])) if (c.d != null && P(c.from)) parts.push('inclinata da ' + pName(P(c.from)) + ' ' + fp(c.d));
-      const L = doc.splitTextToSize(pdfSafe(parts.join(' - ') || '-'), 86);
-      const rh = Math.max(5.5, L.length * 4.2 + 1.5);
-      if (yy + rh > P2.bottom) { P2 = page('portrait', 'Tabella delle misure'); yy = P2.top + 6; headRow(); }
-      doc.setFontSize(9); doc.setTextColor(...INK);
-      doc.text(pdfSafe(pName(p)), 14, yy);
-      doc.text(knownXY(r) && !r.estimated ? fp(r.X) : '-', 32, yy); doc.text(knownXY(r) && !r.estimated ? fp(r.Y) : '-', 52, yy);
-      doc.text(L, 72, yy);
-      doc.setTextColor(...(isErrPoint(p.id) ? LR : MUTED)); doc.text(pdfSafe((r.tri ? 'inclinata' : stName[r.st] || '') + (isErrPoint(p.id) ? ' - da controllare' : '')), 162, yy);
-      yy += rh; doc.setDrawColor(...RULE); doc.setLineWidth(0.15); doc.line(14, yy - 3.8, P2.W - 14, yy - 3.8);
-    }
   }
 
   /* ---- 4. dettagli */
@@ -2556,7 +2845,7 @@ function buildDXF() {
     const ra = res.get(g.a), rb = res.get(g.b);
     if (!knownXY(ra) || !knownXY(rb)) continue;
     const ok = solid(ra) && solid(rb);
-    if (ok) {
+    if (onWall(ra) && onWall(rb)) {
       const layer = g.kind === 'muro' ? (g.grezzo ? 'MURI_GREZZI' : 'MURI') : 'LINEE';
       const lt = g.lt ? { cont: 'CONTINUOUS', dash: 'DASHED', dashdot: 'DASHDOT' }[g.lt] : (g.kind !== 'muro' && g.grezzo ? 'DASHED' : null);
       const col = g.col ? COLORS.find(c => c[0] === g.col)?.[2] : null;
@@ -2592,7 +2881,7 @@ function buildDXF() {
         const rad = ang * Math.PI / 180;
         text('MISURE', r.X - Math.sin(rad) * 8, r.Y + Math.cos(rad) * 8, 5, 'da P' + P(p.ma.from).n + ' ' + fmt(p.ma.d), ang, 'center');
       }
-      text('MISURE', r.X + (sX ? -sX * 4 : 4), r.Y + (sY ? -sY * 4 : 4) - (sY > 0 ? 4 : 0), 4, pName(p), 0, sX > 0 ? 'right' : 'left');
+      if (!p.hole) text('MISURE', r.X + (sX ? -sX * 4 : 4), r.Y + (sY ? -sY * 4 : 4) - (sY > 0 ? 4 : 0), 4, pName(p), 0, sX > 0 ? 'right' : 'left');
       for (const c of (p.cr || [])) {
         const rc = res.get(c.from); if (!knownXY(rc) || rc.estimated || c.d == null || r.estimated) continue;
         line('MISURE_INCLINATE', rc.X, rc.Y, r.X, r.Y);
@@ -2602,6 +2891,13 @@ function buildDXF() {
         const rad = t * Math.PI / 180;
         text('MISURE_INCLINATE', (rc.X + r.X) / 2 - Math.sin(rad) * 3, (rc.Y + r.Y) / 2 + Math.cos(rad) * 3, 5, 'r ' + fmt(c.d) + ' da ' + pName(P(c.from)), t, 'center');
       }
+    }
+    if (p.hole && !r.estimated) {
+      const hs = p.hole;
+      if (hs.s === 'r' && hs.w != null && hs.h != null) lwpoly('FORI', [[r.X - hs.w / 2, r.Y - hs.h / 2], [r.X + hs.w / 2, r.Y - hs.h / 2], [r.X + hs.w / 2, r.Y + hs.h / 2], [r.X - hs.w / 2, r.Y + hs.h / 2]], true);
+      else if (hs.s !== 'r' && hs.d != null) circle('FORI', r.X, r.Y, hs.d / 2);
+      const e = hs.s === 'r' ? Math.max(hs.w || 0, hs.h || 0) / 2 : (hs.d || 0) / 2;
+      text('FORI', r.X + e + 3, r.Y + e + 3, 5, holeLabel(p).replace('Ø', '%%c'));
     }
     if (isErrPoint(p.id)) circle('AVVISI', r.X, r.Y, 12);
     if (r.st === 'check' && r.dev != null && Math.abs(r.dev) >= 1) text('AVVISI', r.X + 4, r.Y - 10, 6, 'fuori dritto ' + fmt(Math.abs(r.dev)));
@@ -2614,6 +2910,15 @@ function buildDXF() {
     text('PUNTI_QUOTA', q.X, q.Y, 9, fmt(h.v), 0, 'center');
   }
   for (const t of S.labels) { const q = R.hpos.get(t.id); if (!q || !t.t) continue; text('NOTE', q.X, q.Y, 12, t.t.toUpperCase(), 0, 'center'); }
+  if (R.aff) for (const st of (S.stairs || [])) {
+    const q = st.pts.map(v => { const r = R.aff(v.x, v.y); return [r.X, r.Y]; }); if (q.length < 2) continue;
+    lwpoly('SALITA', q, false);
+    circle('SALITA', q[0][0], q[0][1], 3);
+    const [x1, y1] = q[q.length - 2], [x2, y2] = q[q.length - 1], a = Math.atan2(y2 - y1, x2 - x1), L = 18;
+    hatch('SALITA', [[[x2, y2], [x2 - L * Math.cos(a - 0.4), y2 - L * Math.sin(a - 0.4)], [x2 - L * Math.cos(a + 0.4), y2 - L * Math.sin(a + 0.4)]]], {});
+    if (st.n != null) { const [mx, my] = polyMid(q); circle('SALITA', mx, my, 11); text('SALITA', mx, my, 10, String(st.n), 0, 'center'); }
+    if (st.note) text('SALITA', q[0][0] + 6, q[0][1] - 14, 7, st.note);
+  }
   // cartiglio con i dati della scheda
   const I = S.info || {};
   const tipi = (I.tipi || []).map(k => (TIPI.find(t => t[0] === k) || [])[1]).filter(Boolean).join(', ');
@@ -2681,7 +2986,7 @@ function makeZip(files) {
   e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cdSize, true); e.setUint32(16, offset, true);
   return new Blob([...parts, ...central, new Uint8Array(e.buffer)], { type: 'application/zip' });
 }
-const DXF_TPL = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1021\n  9\n$ACADMAINTVER\n 70\n25\n  9\n$DWGCODEPAGE\n  3\nANSI_1252\n  9\n$LASTSAVEDBY\n  1\nBTS Rilievo\n  9\n$INSBASE\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$EXTMIN\n 10\n%X0%\n 20\n%Y0%\n 30\n0.0\n  9\n$EXTMAX\n 10\n%X1%\n 20\n%Y1%\n 30\n0.0\n  9\n$LIMMIN\n 10\n0.0\n 20\n0.0\n  9\n$LIMMAX\n 10\n420.0\n 20\n297.0\n  9\n$ORTHOMODE\n 70\n0\n  9\n$REGENMODE\n 70\n1\n  9\n$FILLMODE\n 70\n1\n  9\n$QTEXTMODE\n 70\n0\n  9\n$MIRRTEXT\n 70\n1\n  9\n$LTSCALE\n 40\n%LTS%\n  9\n$ATTMODE\n 70\n1\n  9\n$TEXTSIZE\n 40\n2.5\n  9\n$TRACEWID\n 40\n1.0\n  9\n$TEXTSTYLE\n  7\nStandard\n  9\n$CLAYER\n  8\n0\n  9\n$CELTYPE\n  6\nByLayer\n  9\n$CECOLOR\n 62\n256\n  9\n$CELTSCALE\n 40\n1.0\n  9\n$DISPSILH\n 70\n0\n  9\n$DIMSCALE\n 40\n1.0\n  9\n$DIMASZ\n 40\n2.5\n  9\n$DIMEXO\n 40\n0.625\n  9\n$DIMDLI\n 40\n3.75\n  9\n$DIMRND\n 40\n0.0\n  9\n$DIMDLE\n 40\n0.0\n  9\n$DIMEXE\n 40\n1.25\n  9\n$DIMTP\n 40\n0.0\n  9\n$DIMTM\n 40\n0.0\n  9\n$DIMTXT\n 40\n2.5\n  9\n$DIMCEN\n 40\n2.5\n  9\n$DIMTSZ\n 40\n0.0\n  9\n$DIMTOL\n 70\n0\n  9\n$DIMLIM\n 70\n0\n  9\n$DIMTIH\n 70\n0\n  9\n$DIMTOH\n 70\n0\n  9\n$DIMSE1\n 70\n0\n  9\n$DIMSE2\n 70\n0\n  9\n$DIMTAD\n 70\n1\n  9\n$DIMZIN\n 70\n8\n  9\n$DIMBLK\n  1\n\n  9\n$DIMASO\n 70\n1\n  9\n$DIMSHO\n 70\n1\n  9\n$DIMPOST\n  1\n\n  9\n$DIMAPOST\n  1\n\n  9\n$DIMALT\n 70\n0\n  9\n$DIMALTD\n 70\n3\n  9\n$DIMALTF\n 40\n0.03937007874\n  9\n$DIMLFAC\n 40\n1.0\n  9\n$DIMTOFL\n 70\n1\n  9\n$DIMTVP\n 40\n0.0\n  9\n$DIMTIX\n 70\n0\n  9\n$DIMSOXD\n 70\n0\n  9\n$DIMSAH\n 70\n0\n  9\n$DIMBLK1\n  1\n\n  9\n$DIMBLK2\n  1\n\n  9\n$DIMSTYLE\n  2\nISO-25\n  9\n$DIMCLRD\n 70\n0\n  9\n$DIMCLRE\n 70\n0\n  9\n$DIMCLRT\n 70\n0\n  9\n$DIMTFAC\n 40\n1.0\n  9\n$DIMGAP\n 40\n0.625\n  9\n$DIMJUST\n 70\n0\n  9\n$DIMSD1\n 70\n0\n  9\n$DIMSD2\n 70\n0\n  9\n$DIMTOLJ\n 70\n0\n  9\n$DIMTZIN\n 70\n8\n  9\n$DIMALTZ\n 70\n0\n  9\n$DIMALTTZ\n 70\n0\n  9\n$DIMUPT\n 70\n0\n  9\n$DIMDEC\n 70\n2\n  9\n$DIMTDEC\n 70\n2\n  9\n$DIMALTU\n 70\n2\n  9\n$DIMALTTD\n 70\n3\n  9\n$DIMTXSTY\n  7\nStandard\n  9\n$DIMAUNIT\n 70\n0\n  9\n$DIMADEC\n 70\n0\n  9\n$DIMALTRND\n 40\n0.0\n  9\n$DIMAZIN\n 70\n0\n  9\n$DIMDSEP\n 70\n44\n  9\n$DIMATFIT\n 70\n3\n  9\n$DIMFRAC\n 70\n0\n  9\n$DIMLDRBLK\n  1\n\n  9\n$DIMLUNIT\n 70\n2\n  9\n$DIMLWD\n 70\n-2\n  9\n$DIMLWE\n 70\n-2\n  9\n$DIMTMOVE\n 70\n0\n  9\n$DIMFXL\n 40\n1.0\n  9\n$DIMFXLON\n 70\n0\n  9\n$DIMJOGANG\n 40\n0.785398163397\n  9\n$DIMTFILL\n 70\n0\n  9\n$DIMTFILLCLR\n 70\n0\n  9\n$DIMARCSYM\n 70\n0\n  9\n$DIMLTYPE\n  6\n\n  9\n$DIMLTEX1\n  6\n\n  9\n$DIMLTEX2\n  6\n\n  9\n$LUNITS\n 70\n2\n  9\n$LUPREC\n 70\n1\n  9\n$SKETCHINC\n 40\n1.0\n  9\n$FILLETRAD\n 40\n10.0\n  9\n$AUNITS\n 70\n0\n  9\n$AUPREC\n 70\n2\n  9\n$MENU\n  1\n.\n  9\n$ELEVATION\n 40\n0.0\n  9\n$PELEVATION\n 40\n0.0\n  9\n$THICKNESS\n 40\n0.0\n  9\n$LIMCHECK\n 70\n0\n  9\n$CHAMFERA\n 40\n0.0\n  9\n$CHAMFERB\n 40\n0.0\n  9\n$CHAMFERC\n 40\n0.0\n  9\n$CHAMFERD\n 40\n0.0\n  9\n$SKPOLY\n 70\n0\n  9\n$TDCREATE\n 40\n2461372.346400463\n  9\n$TDUCREATE\n 40\n2458532.153996898\n  9\n$TDUPDATE\n 40\n2461372.346400463\n  9\n$TDUUPDATE\n 40\n2458532.1544311\n  9\n$TDINDWG\n 40\n0.0\n  9\n$TDUSRTIMER\n 40\n0.0\n  9\n$USRTIMER\n 70\n1\n  9\n$ANGBASE\n 50\n0.0\n  9\n$ANGDIR\n 70\n0\n  9\n$PDMODE\n 70\n0\n  9\n$PDSIZE\n 40\n0.0\n  9\n$PLINEWID\n 40\n0.0\n  9\n$SPLFRAME\n 70\n0\n  9\n$SPLINETYPE\n 70\n6\n  9\n$SPLINESEGS\n 70\n8\n  9\n$HANDSEED\n  5\n%SEED%\n  9\n$SURFTAB1\n 70\n6\n  9\n$SURFTAB2\n 70\n6\n  9\n$SURFTYPE\n 70\n6\n  9\n$SURFU\n 70\n6\n  9\n$SURFV\n 70\n6\n  9\n$UCSBASE\n  2\n\n  9\n$UCSNAME\n  2\n\n  9\n$UCSORG\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSXDIR\n 10\n1.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSYDIR\n 10\n0.0\n 20\n1.0\n 30\n0.0\n  9\n$UCSORTHOREF\n  2\n\n  9\n$UCSORTHOVIEW\n 70\n0\n  9\n$UCSORGTOP\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGBOTTOM\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGLEFT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGRIGHT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGFRONT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGBACK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSBASE\n  2\n\n  9\n$PUCSNAME\n  2\n\n  9\n$PUCSORG\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSXDIR\n 10\n1.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSYDIR\n 10\n0.0\n 20\n1.0\n 30\n0.0\n  9\n$PUCSORTHOREF\n  2\n\n  9\n$PUCSORTHOVIEW\n 70\n0\n  9\n$PUCSORGTOP\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGBOTTOM\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGLEFT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGRIGHT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGFRONT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGBACK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$USERI1\n 70\n0\n  9\n$USERI2\n 70\n0\n  9\n$USERI3\n 70\n0\n  9\n$USERI4\n 70\n0\n  9\n$USERI5\n 70\n0\n  9\n$USERR1\n 40\n0.0\n  9\n$USERR2\n 40\n0.0\n  9\n$USERR3\n 40\n0.0\n  9\n$USERR4\n 40\n0.0\n  9\n$USERR5\n 40\n0.0\n  9\n$WORLDVIEW\n 70\n1\n  9\n$SHADEDGE\n 70\n3\n  9\n$SHADEDIF\n 70\n70\n  9\n$TILEMODE\n 70\n1\n  9\n$MAXACTVP\n 70\n64\n  9\n$PINSBASE\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PLIMCHECK\n 70\n0\n  9\n$PEXTMIN\n 10\n1e+20\n 20\n1e+20\n 30\n1e+20\n  9\n$PEXTMAX\n 10\n-1e+20\n 20\n-1e+20\n 30\n-1e+20\n  9\n$PLIMMIN\n 10\n0.0\n 20\n0.0\n  9\n$PLIMMAX\n 10\n420.0\n 20\n297.0\n  9\n$UNITMODE\n 70\n0\n  9\n$VISRETAIN\n 70\n1\n  9\n$PLINEGEN\n 70\n0\n  9\n$PSLTSCALE\n 70\n1\n  9\n$TREEDEPTH\n 70\n3020\n  9\n$CMLSTYLE\n  2\nStandard\n  9\n$CMLJUST\n 70\n0\n  9\n$CMLSCALE\n 40\n20.0\n  9\n$PROXYGRAPHICS\n 70\n1\n  9\n$MEASUREMENT\n 70\n1\n  9\n$CELWEIGHT\n370\n-1\n  9\n$ENDCAPS\n280\n0\n  9\n$JOINSTYLE\n280\n0\n  9\n$LWDISPLAY\n290\n0\n  9\n$INSUNITS\n 70\n%UNITS%\n  9\n$HYPERLINKBASE\n  1\n\n  9\n$STYLESHEET\n  1\n\n  9\n$XEDIT\n290\n1\n  9\n$CEPSNTYPE\n380\n0\n  9\n$PSTYLEMODE\n290\n1\n  9\n$FINGERPRINTGUID\n  2\n{B144A8FA-58B2-4CCB-BC42-F307BA42DABE}\n  9\n$VERSIONGUID\n  2\n{EC209E00-FB48-4FEB-85E8-868B255F41D2}\n  9\n$EXTNAMES\n290\n1\n  9\n$PSVPSCALE\n 40\n0.0\n  9\n$OLESTARTUP\n290\n0\n  9\n$SORTENTS\n280\n127\n  9\n$INDEXCTL\n280\n0\n  9\n$HIDETEXT\n280\n1\n  9\n$XCLIPFRAME\n290\n1\n  9\n$HALOGAP\n280\n0\n  9\n$OBSCOLOR\n 70\n257\n  9\n$OBSLTYPE\n280\n0\n  9\n$INTERSECTIONDISPLAY\n280\n0\n  9\n$INTERSECTIONCOLOR\n 70\n257\n  9\n$DIMASSOC\n280\n2\n  9\n$PROJECTNAME\n  1\n\n  9\n$CAMERADISPLAY\n290\n0\n  9\n$LENSLENGTH\n 40\n50.0\n  9\n$CAMERAHEIGHT\n 40\n0.0\n  9\n$STEPSPERSEC\n 40\n24.0\n  9\n$STEPSIZE\n 40\n100.0\n  9\n$3DDWFPREC\n 40\n2.0\n  9\n$PSOLWIDTH\n 40\n0.005\n  9\n$PSOLHEIGHT\n 40\n0.08\n  9\n$LOFTANG1\n 40\n1.570796326795\n  9\n$LOFTANG2\n 40\n1.570796326795\n  9\n$LOFTMAG1\n 40\n0.0\n  9\n$LOFTMAG2\n 40\n0.0\n  9\n$LOFTPARAM\n 70\n7\n  9\n$LOFTNORMALS\n280\n1\n  9\n$LATITUDE\n 40\n37.795\n  9\n$LONGITUDE\n 40\n-122.394\n  9\n$NORTHDIRECTION\n 40\n0.0\n  9\n$TIMEZONE\n 70\n-8000\n  9\n$LIGHTGLYPHDISPLAY\n280\n1\n  9\n$TILEMODELIGHTSYNCH\n280\n1\n  9\n$CMATERIAL\n347\n20\n  9\n$SOLIDHIST\n280\n0\n  9\n$SHOWHIST\n280\n1\n  9\n$DWFFRAME\n280\n2\n  9\n$DGNFRAME\n280\n2\n  9\n$REALWORLDSCALE\n290\n1\n  9\n$INTERFERECOLOR\n 62\n256\n  9\n$CSHADOW\n280\n0\n  9\n$SHADOWPLANELOCATION\n 40\n0.0\n  0\nENDSEC\n  0\nSECTION\n  2\nCLASSES\n  0\nCLASS\n  1\nACDBDICTIONARYWDFLT\n  2\nAcDbDictionaryWithDefault\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nSUN\n  2\nAcDbSun\n  3\nSCENEOE\n 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nVISUALSTYLE\n  2\nAcDbVisualStyle\n  3\nObjectDBX Classes\n 90\n4095\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nMATERIAL\n  2\nAcDbMaterial\n  3\nObjectDBX Classes\n 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nSCALE\n  2\nAcDbScale\n  3\nObjectDBX Classes\n 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nTABLESTYLE\n  2\nAcDbTableStyle\n  3\nObjectDBX Classes\n 90\n4095\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nMLEADERSTYLE\n  2\nAcDbMLeaderStyle\n  3\nACDB_MLEADERSTYLE_CLASS\n 90\n4095\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nDICTIONARYVAR\n  2\nAcDbDictionaryVar\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nCELLSTYLEMAP\n  2\nAcDbCellStyleMap\n  3\nObjectDBX Classes\n 90\n1152\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nMENTALRAYRENDERSETTINGS\n  2\nAcDbMentalRayRenderSettings\n  3\nSCENEOE\n 90\n1024\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBDETAILVIEWSTYLE\n  2\nAcDbDetailViewStyle\n  3\nObjectDBX Classes\n 90\n1025\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBSECTIONVIEWSTYLE\n  2\nAcDbSectionViewStyle\n  3\nObjectDBX Classes\n 90\n1025\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nRASTERVARIABLES\n  2\nAcDbRasterVariables\n  3\nISM\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBPLACEHOLDER\n  2\nAcDbPlaceHolder\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nLAYOUT\n  2\nAcDbLayout\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nENDSEC\n  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nVPORT\n  5\n8\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n  0\nVPORT\n  5\n23\n330\n8\n100\nAcDbSymbolTableRecord\n100\nAcDbViewportTableRecord\n  2\n*Active\n 70\n0\n 10\n0.0\n 20\n0.0\n 11\n1.0\n 21\n1.0\n 12\n0.0\n 22\n0.0\n 13\n0.0\n 23\n0.0\n 14\n0.5\n 24\n0.5\n 15\n0.5\n 25\n0.5\n 16\n0.0\n 26\n0.0\n 36\n1.0\n 17\n0.0\n 27\n0.0\n 37\n0.0\n 40\n1000.0\n 41\n1.34\n 42\n50.0\n 43\n0.0\n 44\n0.0\n 50\n0.0\n 51\n0.0\n 71\n0\n 72\n1000\n 73\n1\n 74\n3\n 75\n0\n 76\n0\n 77\n0\n 78\n0\n281\n0\n 65\n0\n146\n0.0\n  0\nENDTAB\n  0\nTABLE\n  2\nLTYPE\n  5\n2\n330\n0\n100\nAcDbSymbolTable\n 70\n5\n  0\nLTYPE\n  5\n24\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nByBlock\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n25\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nByLayer\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n26\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nContinuous\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n2F\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nDASHED\n 70\n0\n  3\nTratteggiata __ __ __\n 72\n65\n 73\n2\n 40\n20.0\n 49\n12.0\n 74\n0\n 49\n-8.0\n 74\n0\n  0\nLTYPE\n  5\n30\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nDASHDOT\n 70\n0\n  3\nTratto punto __ . __\n 72\n65\n 73\n4\n 40\n30.0\n 49\n18.0\n 74\n0\n 49\n-6.0\n 74\n0\n 49\n0.0\n 74\n0\n 49\n-6.0\n 74\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nLAYER\n  5\n1\n330\n0\n100\nAcDbSymbolTable\n 70\n23\n  0\nLAYER\n  5\n27\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n0\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n28\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDefpoints\n 70\n0\n 62\n7\n  6\nContinuous\n290\n0\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n31\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMURI\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n32\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMURI_GREZZI\n 70\n0\n 62\n7\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n33\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLINEE\n 70\n0\n 62\n4\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n34\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLASER_VERDE\n 70\n0\n 62\n3\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n35\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLASER_ROSSO\n 70\n0\n 62\n1\n  6\nDASHDOT\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n36\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nPUNTI\n 70\n0\n 62\n2\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n37\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nQUOTE\n 70\n0\n 62\n6\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n38\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMISURE\n 70\n0\n 62\n5\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n39\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMISURE_INCLINATE\n 70\n0\n 62\n30\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3A\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nPUNTI_QUOTA\n 70\n0\n 62\n1\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3B\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nNOTE\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3C\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nSTIMATI\n 70\n0\n 62\n8\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3D\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nAVVISI\n 70\n0\n 62\n1\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3E\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nCARTIGLIO\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3F\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLOGO\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n40\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n41\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_CAMPITURA\n 70\n0\n 62\n8\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n42\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_VISTA\n 70\n0\n 62\n1\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n43\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_QUOTE\n 70\n0\n 62\n6\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n44\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_GREZZO\n 70\n0\n 62\n8\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n45\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_SCHIZZI\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nENDTAB\n  0\nTABLE\n  2\nSTYLE\n  5\n5\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n  0\nSTYLE\n  5\n29\n330\n5\n100\nAcDbSymbolTableRecord\n100\nAcDbTextStyleTableRecord\n  2\nStandard\n 70\n0\n 40\n0.0\n 41\n1.0\n 50\n0.0\n 71\n0\n 42\n2.5\n  3\narial.ttf\n  4\n\n  0\nENDTAB\n  0\nTABLE\n  2\nVIEW\n  5\n7\n330\n0\n100\nAcDbSymbolTable\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nUCS\n  5\n6\n330\n0\n100\nAcDbSymbolTable\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nAPPID\n  5\n3\n330\n0\n100\nAcDbSymbolTable\n 70\n3\n  0\nAPPID\n  5\n2A\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nACAD\n 70\n0\n  0\nAPPID\n  5\n46\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nHATCHBACKGROUNDCOLOR\n 70\n0\n  0\nAPPID\n  5\n47\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nEZDXF\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nDIMSTYLE\n  5\n4\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n100\nAcDbDimStyleTable\n  0\nDIMSTYLE\n105\n2B\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nStandard\n 70\n0\n 40\n1.0\n 41\n2.5\n 42\n0.625\n 43\n3.75\n 44\n1.25\n 45\n0.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n2.5\n140\n2.5\n141\n2.5\n142\n0.0\n143\n0.03937007874\n144\n1.0\n145\n0.0\n146\n1.0\n147\n0.625\n148\n0.0\n 69\n0\n 70\n0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n8\n 79\n3\n170\n0\n171\n3\n172\n1\n173\n0\n174\n0\n175\n0\n176\n0\n177\n0\n178\n0\n179\n2\n271\n2\n272\n2\n273\n2\n274\n3\n275\n0\n276\n0\n277\n2\n278\n44\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n290\n0\n371\n-2\n372\n-2\n  0\nENDTAB\n  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n9\n330\n0\n100\nAcDbSymbolTable\n 70\n2\n  0\nBLOCK_RECORD\n  5\n17\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n*Model_Space\n340\n1A\n 70\n0\n280\n1\n281\n0\n  0\nBLOCK_RECORD\n  5\n1B\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n*Paper_Space\n340\n1E\n 70\n0\n280\n1\n281\n0\n  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n  2\nBLOCKS\n  0\nBLOCK\n  5\n18\n330\n17\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n*Model_Space\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n*Model_Space\n  1\n\n  0\nENDBLK\n  5\n19\n330\n17\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n  0\nBLOCK\n  5\n1C\n330\n1B\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n*Paper_Space\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n*Paper_Space\n  1\n\n  0\nENDBLK\n  5\n1D\n330\n1B\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n%ENT%  0\nENDSEC\n  0\nSECTION\n  2\nOBJECTS\n  0\nDICTIONARY\n  5\nA\n330\n0\n100\nAcDbDictionary\n281\n1\n  3\nACAD_COLOR\n350\nB\n  3\nACAD_GROUP\n350\nC\n  3\nACAD_LAYOUT\n350\nD\n  3\nACAD_MATERIAL\n350\nE\n  3\nACAD_MLEADERSTYLE\n350\nF\n  3\nACAD_MLINESTYLE\n350\n10\n  3\nACAD_PLOTSETTINGS\n350\n11\n  3\nACAD_PLOTSTYLENAME\n350\n12\n  3\nACAD_SCALELIST\n350\n14\n  3\nACAD_TABLESTYLE\n350\n15\n  3\nACAD_VISUALSTYLE\n350\n16\n  3\nEZDXF_META\n350\n2D\n  0\nDICTIONARY\n  5\nB\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\nC\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\nD\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nModel\n350\n1A\n  3\nLayout1\n350\n1E\n  0\nDICTIONARY\n  5\nE\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nByBlock\n350\n1F\n  3\nByLayer\n350\n20\n  3\nGlobal\n350\n21\n  0\nDICTIONARY\n  5\nF\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nStandard\n350\n2C\n  0\nDICTIONARY\n  5\n10\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nStandard\n350\n22\n  0\nDICTIONARY\n  5\n11\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nACDBDICTIONARYWDFLT\n  5\n12\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nNormal\n350\n13\n100\nAcDbDictionaryWithDefault\n340\n13\n  0\nACDBPLACEHOLDER\n  5\n13\n330\n12\n  0\nDICTIONARY\n  5\n14\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\n15\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\n16\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nLAYOUT\n  5\n1A\n330\nD\n100\nAcDbPlotSettings\n  1\n\n  4\nA3\n  6\n\n 40\n7.5\n 41\n20.0\n 42\n7.5\n 43\n20.0\n 44\n420.0\n 45\n297.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n0.0\n140\n0.0\n141\n0.0\n142\n1.0\n143\n1.0\n 70\n1024\n 72\n1\n 73\n0\n 74\n5\n  7\n\n 75\n16\n 76\n0\n 77\n2\n 78\n300\n147\n1.0\n148\n0.0\n149\n0.0\n100\nAcDbLayout\n  1\nModel\n 70\n1\n 71\n0\n 10\n0.0\n 20\n0.0\n 11\n420.0\n 21\n297.0\n 12\n0.0\n 22\n0.0\n 32\n0.0\n 14\n1e+20\n 24\n1e+20\n 34\n1e+20\n 15\n-1e+20\n 25\n-1e+20\n 35\n-1e+20\n146\n0.0\n 13\n0.0\n 23\n0.0\n 33\n0.0\n 16\n1.0\n 26\n0.0\n 36\n0.0\n 17\n0.0\n 27\n1.0\n 37\n0.0\n 76\n1\n330\n17\n  0\nLAYOUT\n  5\n1E\n330\nD\n100\nAcDbPlotSettings\n  1\n\n  4\nA3\n  6\n\n 40\n7.5\n 41\n20.0\n 42\n7.5\n 43\n20.0\n 44\n420.0\n 45\n297.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n0.0\n140\n0.0\n141\n0.0\n142\n1.0\n143\n1.0\n 70\n0\n 72\n1\n 73\n0\n 74\n5\n  7\n\n 75\n16\n 76\n0\n 77\n2\n 78\n300\n147\n1.0\n148\n0.0\n149\n0.0\n100\nAcDbLayout\n  1\nLayout1\n 70\n1\n 71\n1\n 10\n0.0\n 20\n0.0\n 11\n420.0\n 21\n297.0\n 12\n0.0\n 22\n0.0\n 32\n0.0\n 14\n1e+20\n 24\n1e+20\n 34\n1e+20\n 15\n-1e+20\n 25\n-1e+20\n 35\n-1e+20\n146\n0.0\n 13\n0.0\n 23\n0.0\n 33\n0.0\n 16\n1.0\n 26\n0.0\n 36\n0.0\n 17\n0.0\n 27\n1.0\n 37\n0.0\n 76\n1\n330\n1B\n  0\nMATERIAL\n  5\n1F\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nByBlock\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMATERIAL\n  5\n20\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nByLayer\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMATERIAL\n  5\n21\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nGlobal\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMLINESTYLE\n  5\n22\n102\n{ACAD_REACTORS\n330\n10\n102\n}\n330\n10\n100\nAcDbMlineStyle\n  2\nStandard\n 70\n0\n  3\n\n 62\n256\n 51\n90.0\n 52\n90.0\n 71\n2\n 49\n0.5\n 62\n256\n  6\nBYLAYER\n 49\n-0.5\n 62\n256\n  6\nBYLAYER\n  0\nMLEADERSTYLE\n  5\n2C\n102\n{ACAD_REACTORS\n330\nF\n102\n}\n330\nF\n100\nAcDbMLeaderStyle\n179\n2\n170\n2\n171\n1\n172\n0\n 90\n2\n 40\n0.0\n 41\n0.0\n173\n1\n 91\n-1056964608\n 92\n-2\n290\n1\n 42\n2.0\n291\n1\n 43\n8.0\n  3\nStandard\n 44\n4.0\n300\n\n342\n29\n174\n1\n175\n1\n176\n0\n178\n1\n 93\n-1056964608\n 45\n4.0\n292\n0\n297\n0\n 46\n4.0\n 94\n-1056964608\n 47\n1.0\n 49\n1.0\n140\n1.0\n294\n1\n141\n0.0\n177\n0\n142\n1.0\n295\n0\n296\n0\n143\n3.75\n271\n0\n272\n9\n273\n9\n  0\nDICTIONARY\n  5\n2D\n330\nA\n100\nAcDbDictionary\n280\n1\n281\n1\n  3\nCREATED_BY_EZDXF\n350\n2E\n  3\nWRITTEN_BY_EZDXF\n350\n48\n  0\nDICTIONARYVAR\n  5\n2E\n330\n2D\n100\nDictionaryVariables\n280\n0\n  1\n1.4.5 @ 2026-11-27T08:18:49.717733+00:00\n  0\nDICTIONARYVAR\n  5\n48\n330\n2D\n100\nDictionaryVariables\n280\n0\n  1\n1.4.5 @ 2026-11-27T08:18:49.719232+00:00\n  0\nENDSEC\n  0\nEOF\n";
+const DXF_TPL = "  0\nSECTION\n  2\nHEADER\n  9\n$ACADVER\n  1\nAC1021\n  9\n$ACADMAINTVER\n 70\n25\n  9\n$DWGCODEPAGE\n  3\nANSI_1252\n  9\n$LASTSAVEDBY\n  1\nBTS Rilievo\n  9\n$INSBASE\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$EXTMIN\n 10\n%X0%\n 20\n%Y0%\n 30\n0.0\n  9\n$EXTMAX\n 10\n%X1%\n 20\n%Y1%\n 30\n0.0\n  9\n$LIMMIN\n 10\n0.0\n 20\n0.0\n  9\n$LIMMAX\n 10\n420.0\n 20\n297.0\n  9\n$ORTHOMODE\n 70\n0\n  9\n$REGENMODE\n 70\n1\n  9\n$FILLMODE\n 70\n1\n  9\n$QTEXTMODE\n 70\n0\n  9\n$MIRRTEXT\n 70\n1\n  9\n$LTSCALE\n 40\n%LTS%\n  9\n$ATTMODE\n 70\n1\n  9\n$TEXTSIZE\n 40\n2.5\n  9\n$TRACEWID\n 40\n1.0\n  9\n$TEXTSTYLE\n  7\nStandard\n  9\n$CLAYER\n  8\n0\n  9\n$CELTYPE\n  6\nByLayer\n  9\n$CECOLOR\n 62\n256\n  9\n$CELTSCALE\n 40\n1.0\n  9\n$DISPSILH\n 70\n0\n  9\n$DIMSCALE\n 40\n1.0\n  9\n$DIMASZ\n 40\n2.5\n  9\n$DIMEXO\n 40\n0.625\n  9\n$DIMDLI\n 40\n3.75\n  9\n$DIMRND\n 40\n0.0\n  9\n$DIMDLE\n 40\n0.0\n  9\n$DIMEXE\n 40\n1.25\n  9\n$DIMTP\n 40\n0.0\n  9\n$DIMTM\n 40\n0.0\n  9\n$DIMTXT\n 40\n2.5\n  9\n$DIMCEN\n 40\n2.5\n  9\n$DIMTSZ\n 40\n0.0\n  9\n$DIMTOL\n 70\n0\n  9\n$DIMLIM\n 70\n0\n  9\n$DIMTIH\n 70\n0\n  9\n$DIMTOH\n 70\n0\n  9\n$DIMSE1\n 70\n0\n  9\n$DIMSE2\n 70\n0\n  9\n$DIMTAD\n 70\n1\n  9\n$DIMZIN\n 70\n8\n  9\n$DIMBLK\n  1\n\n  9\n$DIMASO\n 70\n1\n  9\n$DIMSHO\n 70\n1\n  9\n$DIMPOST\n  1\n\n  9\n$DIMAPOST\n  1\n\n  9\n$DIMALT\n 70\n0\n  9\n$DIMALTD\n 70\n3\n  9\n$DIMALTF\n 40\n0.03937007874\n  9\n$DIMLFAC\n 40\n1.0\n  9\n$DIMTOFL\n 70\n1\n  9\n$DIMTVP\n 40\n0.0\n  9\n$DIMTIX\n 70\n0\n  9\n$DIMSOXD\n 70\n0\n  9\n$DIMSAH\n 70\n0\n  9\n$DIMBLK1\n  1\n\n  9\n$DIMBLK2\n  1\n\n  9\n$DIMSTYLE\n  2\nISO-25\n  9\n$DIMCLRD\n 70\n0\n  9\n$DIMCLRE\n 70\n0\n  9\n$DIMCLRT\n 70\n0\n  9\n$DIMTFAC\n 40\n1.0\n  9\n$DIMGAP\n 40\n0.625\n  9\n$DIMJUST\n 70\n0\n  9\n$DIMSD1\n 70\n0\n  9\n$DIMSD2\n 70\n0\n  9\n$DIMTOLJ\n 70\n0\n  9\n$DIMTZIN\n 70\n8\n  9\n$DIMALTZ\n 70\n0\n  9\n$DIMALTTZ\n 70\n0\n  9\n$DIMUPT\n 70\n0\n  9\n$DIMDEC\n 70\n2\n  9\n$DIMTDEC\n 70\n2\n  9\n$DIMALTU\n 70\n2\n  9\n$DIMALTTD\n 70\n3\n  9\n$DIMTXSTY\n  7\nStandard\n  9\n$DIMAUNIT\n 70\n0\n  9\n$DIMADEC\n 70\n0\n  9\n$DIMALTRND\n 40\n0.0\n  9\n$DIMAZIN\n 70\n0\n  9\n$DIMDSEP\n 70\n44\n  9\n$DIMATFIT\n 70\n3\n  9\n$DIMFRAC\n 70\n0\n  9\n$DIMLDRBLK\n  1\n\n  9\n$DIMLUNIT\n 70\n2\n  9\n$DIMLWD\n 70\n-2\n  9\n$DIMLWE\n 70\n-2\n  9\n$DIMTMOVE\n 70\n0\n  9\n$DIMFXL\n 40\n1.0\n  9\n$DIMFXLON\n 70\n0\n  9\n$DIMJOGANG\n 40\n0.785398163397\n  9\n$DIMTFILL\n 70\n0\n  9\n$DIMTFILLCLR\n 70\n0\n  9\n$DIMARCSYM\n 70\n0\n  9\n$DIMLTYPE\n  6\n\n  9\n$DIMLTEX1\n  6\n\n  9\n$DIMLTEX2\n  6\n\n  9\n$LUNITS\n 70\n2\n  9\n$LUPREC\n 70\n1\n  9\n$SKETCHINC\n 40\n1.0\n  9\n$FILLETRAD\n 40\n10.0\n  9\n$AUNITS\n 70\n0\n  9\n$AUPREC\n 70\n2\n  9\n$MENU\n  1\n.\n  9\n$ELEVATION\n 40\n0.0\n  9\n$PELEVATION\n 40\n0.0\n  9\n$THICKNESS\n 40\n0.0\n  9\n$LIMCHECK\n 70\n0\n  9\n$CHAMFERA\n 40\n0.0\n  9\n$CHAMFERB\n 40\n0.0\n  9\n$CHAMFERC\n 40\n0.0\n  9\n$CHAMFERD\n 40\n0.0\n  9\n$SKPOLY\n 70\n0\n  9\n$TDCREATE\n 40\n2461372.4023032407\n  9\n$TDUCREATE\n 40\n2458532.153996898\n  9\n$TDUPDATE\n 40\n2461372.4023032407\n  9\n$TDUUPDATE\n 40\n2458532.1544311\n  9\n$TDINDWG\n 40\n0.0\n  9\n$TDUSRTIMER\n 40\n0.0\n  9\n$USRTIMER\n 70\n1\n  9\n$ANGBASE\n 50\n0.0\n  9\n$ANGDIR\n 70\n0\n  9\n$PDMODE\n 70\n0\n  9\n$PDSIZE\n 40\n0.0\n  9\n$PLINEWID\n 40\n0.0\n  9\n$SPLFRAME\n 70\n0\n  9\n$SPLINETYPE\n 70\n6\n  9\n$SPLINESEGS\n 70\n8\n  9\n$HANDSEED\n  5\n%SEED%\n  9\n$SURFTAB1\n 70\n6\n  9\n$SURFTAB2\n 70\n6\n  9\n$SURFTYPE\n 70\n6\n  9\n$SURFU\n 70\n6\n  9\n$SURFV\n 70\n6\n  9\n$UCSBASE\n  2\n\n  9\n$UCSNAME\n  2\n\n  9\n$UCSORG\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSXDIR\n 10\n1.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSYDIR\n 10\n0.0\n 20\n1.0\n 30\n0.0\n  9\n$UCSORTHOREF\n  2\n\n  9\n$UCSORTHOVIEW\n 70\n0\n  9\n$UCSORGTOP\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGBOTTOM\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGLEFT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGRIGHT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGFRONT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$UCSORGBACK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSBASE\n  2\n\n  9\n$PUCSNAME\n  2\n\n  9\n$PUCSORG\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSXDIR\n 10\n1.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSYDIR\n 10\n0.0\n 20\n1.0\n 30\n0.0\n  9\n$PUCSORTHOREF\n  2\n\n  9\n$PUCSORTHOVIEW\n 70\n0\n  9\n$PUCSORGTOP\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGBOTTOM\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGLEFT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGRIGHT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGFRONT\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PUCSORGBACK\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$USERI1\n 70\n0\n  9\n$USERI2\n 70\n0\n  9\n$USERI3\n 70\n0\n  9\n$USERI4\n 70\n0\n  9\n$USERI5\n 70\n0\n  9\n$USERR1\n 40\n0.0\n  9\n$USERR2\n 40\n0.0\n  9\n$USERR3\n 40\n0.0\n  9\n$USERR4\n 40\n0.0\n  9\n$USERR5\n 40\n0.0\n  9\n$WORLDVIEW\n 70\n1\n  9\n$SHADEDGE\n 70\n3\n  9\n$SHADEDIF\n 70\n70\n  9\n$TILEMODE\n 70\n1\n  9\n$MAXACTVP\n 70\n64\n  9\n$PINSBASE\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  9\n$PLIMCHECK\n 70\n0\n  9\n$PEXTMIN\n 10\n1e+20\n 20\n1e+20\n 30\n1e+20\n  9\n$PEXTMAX\n 10\n-1e+20\n 20\n-1e+20\n 30\n-1e+20\n  9\n$PLIMMIN\n 10\n0.0\n 20\n0.0\n  9\n$PLIMMAX\n 10\n420.0\n 20\n297.0\n  9\n$UNITMODE\n 70\n0\n  9\n$VISRETAIN\n 70\n1\n  9\n$PLINEGEN\n 70\n0\n  9\n$PSLTSCALE\n 70\n1\n  9\n$TREEDEPTH\n 70\n3020\n  9\n$CMLSTYLE\n  2\nStandard\n  9\n$CMLJUST\n 70\n0\n  9\n$CMLSCALE\n 40\n20.0\n  9\n$PROXYGRAPHICS\n 70\n1\n  9\n$MEASUREMENT\n 70\n1\n  9\n$CELWEIGHT\n370\n-1\n  9\n$ENDCAPS\n280\n0\n  9\n$JOINSTYLE\n280\n0\n  9\n$LWDISPLAY\n290\n0\n  9\n$INSUNITS\n 70\n%UNITS%\n  9\n$HYPERLINKBASE\n  1\n\n  9\n$STYLESHEET\n  1\n\n  9\n$XEDIT\n290\n1\n  9\n$CEPSNTYPE\n380\n0\n  9\n$PSTYLEMODE\n290\n1\n  9\n$FINGERPRINTGUID\n  2\n{EDEEB2E9-7B2D-427C-83D4-CCC460934963}\n  9\n$VERSIONGUID\n  2\n{91B45A67-2484-43D9-9646-E247CB9AF259}\n  9\n$EXTNAMES\n290\n1\n  9\n$PSVPSCALE\n 40\n0.0\n  9\n$OLESTARTUP\n290\n0\n  9\n$SORTENTS\n280\n127\n  9\n$INDEXCTL\n280\n0\n  9\n$HIDETEXT\n280\n1\n  9\n$XCLIPFRAME\n290\n1\n  9\n$HALOGAP\n280\n0\n  9\n$OBSCOLOR\n 70\n257\n  9\n$OBSLTYPE\n280\n0\n  9\n$INTERSECTIONDISPLAY\n280\n0\n  9\n$INTERSECTIONCOLOR\n 70\n257\n  9\n$DIMASSOC\n280\n2\n  9\n$PROJECTNAME\n  1\n\n  9\n$CAMERADISPLAY\n290\n0\n  9\n$LENSLENGTH\n 40\n50.0\n  9\n$CAMERAHEIGHT\n 40\n0.0\n  9\n$STEPSPERSEC\n 40\n24.0\n  9\n$STEPSIZE\n 40\n100.0\n  9\n$3DDWFPREC\n 40\n2.0\n  9\n$PSOLWIDTH\n 40\n0.005\n  9\n$PSOLHEIGHT\n 40\n0.08\n  9\n$LOFTANG1\n 40\n1.570796326795\n  9\n$LOFTANG2\n 40\n1.570796326795\n  9\n$LOFTMAG1\n 40\n0.0\n  9\n$LOFTMAG2\n 40\n0.0\n  9\n$LOFTPARAM\n 70\n7\n  9\n$LOFTNORMALS\n280\n1\n  9\n$LATITUDE\n 40\n37.795\n  9\n$LONGITUDE\n 40\n-122.394\n  9\n$NORTHDIRECTION\n 40\n0.0\n  9\n$TIMEZONE\n 70\n-8000\n  9\n$LIGHTGLYPHDISPLAY\n280\n1\n  9\n$TILEMODELIGHTSYNCH\n280\n1\n  9\n$CMATERIAL\n347\n20\n  9\n$SOLIDHIST\n280\n0\n  9\n$SHOWHIST\n280\n1\n  9\n$DWFFRAME\n280\n2\n  9\n$DGNFRAME\n280\n2\n  9\n$REALWORLDSCALE\n290\n1\n  9\n$INTERFERECOLOR\n 62\n256\n  9\n$CSHADOW\n280\n0\n  9\n$SHADOWPLANELOCATION\n 40\n0.0\n  0\nENDSEC\n  0\nSECTION\n  2\nCLASSES\n  0\nCLASS\n  1\nACDBDICTIONARYWDFLT\n  2\nAcDbDictionaryWithDefault\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nSUN\n  2\nAcDbSun\n  3\nSCENEOE\n 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nVISUALSTYLE\n  2\nAcDbVisualStyle\n  3\nObjectDBX Classes\n 90\n4095\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nMATERIAL\n  2\nAcDbMaterial\n  3\nObjectDBX Classes\n 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nSCALE\n  2\nAcDbScale\n  3\nObjectDBX Classes\n 90\n1153\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nTABLESTYLE\n  2\nAcDbTableStyle\n  3\nObjectDBX Classes\n 90\n4095\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nMLEADERSTYLE\n  2\nAcDbMLeaderStyle\n  3\nACDB_MLEADERSTYLE_CLASS\n 90\n4095\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nDICTIONARYVAR\n  2\nAcDbDictionaryVar\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nCELLSTYLEMAP\n  2\nAcDbCellStyleMap\n  3\nObjectDBX Classes\n 90\n1152\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nMENTALRAYRENDERSETTINGS\n  2\nAcDbMentalRayRenderSettings\n  3\nSCENEOE\n 90\n1024\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBDETAILVIEWSTYLE\n  2\nAcDbDetailViewStyle\n  3\nObjectDBX Classes\n 90\n1025\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBSECTIONVIEWSTYLE\n  2\nAcDbSectionViewStyle\n  3\nObjectDBX Classes\n 90\n1025\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nRASTERVARIABLES\n  2\nAcDbRasterVariables\n  3\nISM\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nLAYOUT\n  2\nAcDbLayout\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nCLASS\n  1\nACDBPLACEHOLDER\n  2\nAcDbPlaceHolder\n  3\nObjectDBX Classes\n 90\n0\n 91\n0\n280\n0\n281\n0\n  0\nENDSEC\n  0\nSECTION\n  2\nTABLES\n  0\nTABLE\n  2\nVPORT\n  5\n8\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n  0\nVPORT\n  5\n23\n330\n8\n100\nAcDbSymbolTableRecord\n100\nAcDbViewportTableRecord\n  2\n*Active\n 70\n0\n 10\n0.0\n 20\n0.0\n 11\n1.0\n 21\n1.0\n 12\n0.0\n 22\n0.0\n 13\n0.0\n 23\n0.0\n 14\n0.5\n 24\n0.5\n 15\n0.5\n 25\n0.5\n 16\n0.0\n 26\n0.0\n 36\n1.0\n 17\n0.0\n 27\n0.0\n 37\n0.0\n 40\n1000.0\n 41\n1.34\n 42\n50.0\n 43\n0.0\n 44\n0.0\n 50\n0.0\n 51\n0.0\n 71\n0\n 72\n1000\n 73\n1\n 74\n3\n 75\n0\n 76\n0\n 77\n0\n 78\n0\n281\n0\n 65\n0\n146\n0.0\n  0\nENDTAB\n  0\nTABLE\n  2\nLTYPE\n  5\n2\n330\n0\n100\nAcDbSymbolTable\n 70\n5\n  0\nLTYPE\n  5\n24\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nByBlock\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n25\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nByLayer\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n26\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nContinuous\n 70\n0\n  3\n\n 72\n65\n 73\n0\n 40\n0.0\n  0\nLTYPE\n  5\n2F\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nDASHED\n 70\n0\n  3\nTratteggiata __ __ __\n 72\n65\n 73\n2\n 40\n20.0\n 49\n12.0\n 74\n0\n 49\n-8.0\n 74\n0\n  0\nLTYPE\n  5\n30\n330\n2\n100\nAcDbSymbolTableRecord\n100\nAcDbLinetypeTableRecord\n  2\nDASHDOT\n 70\n0\n  3\nTratto punto __ . __\n 72\n65\n 73\n4\n 40\n30.0\n 49\n18.0\n 74\n0\n 49\n-6.0\n 74\n0\n 49\n0.0\n 74\n0\n 49\n-6.0\n 74\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nLAYER\n  5\n1\n330\n0\n100\nAcDbSymbolTable\n 70\n25\n  0\nLAYER\n  5\n27\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\n0\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n28\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDefpoints\n 70\n0\n 62\n7\n  6\nContinuous\n290\n0\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n31\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMURI\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n32\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMURI_GREZZI\n 70\n0\n 62\n7\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n33\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLINEE\n 70\n0\n 62\n4\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n34\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLASER_VERDE\n 70\n0\n 62\n3\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n35\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLASER_ROSSO\n 70\n0\n 62\n1\n  6\nDASHDOT\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n36\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nPUNTI\n 70\n0\n 62\n2\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n37\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nQUOTE\n 70\n0\n 62\n6\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n38\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMISURE\n 70\n0\n 62\n5\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n39\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nMISURE_INCLINATE\n 70\n0\n 62\n30\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3A\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nPUNTI_QUOTA\n 70\n0\n 62\n1\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3B\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nNOTE\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3C\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nFORI\n 70\n0\n 62\n8\n420\n6513766\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3D\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nSALITA\n 70\n0\n 62\n6\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3E\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nSTIMATI\n 70\n0\n 62\n8\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n3F\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nAVVISI\n 70\n0\n 62\n1\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n40\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nCARTIGLIO\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n41\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nLOGO\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n42\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n43\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_CAMPITURA\n 70\n0\n 62\n8\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n44\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_VISTA\n 70\n0\n 62\n1\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n45\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_QUOTE\n 70\n0\n 62\n6\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n46\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_GREZZO\n 70\n0\n 62\n8\n  6\nDASHED\n370\n-3\n390\n13\n347\n21\n  0\nLAYER\n  5\n47\n330\n1\n100\nAcDbSymbolTableRecord\n100\nAcDbLayerTableRecord\n  2\nDETTAGLI_SCHIZZI\n 70\n0\n 62\n7\n  6\nContinuous\n370\n-3\n390\n13\n347\n21\n  0\nENDTAB\n  0\nTABLE\n  2\nSTYLE\n  5\n5\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n  0\nSTYLE\n  5\n29\n330\n5\n100\nAcDbSymbolTableRecord\n100\nAcDbTextStyleTableRecord\n  2\nStandard\n 70\n0\n 40\n0.0\n 41\n1.0\n 50\n0.0\n 71\n0\n 42\n2.5\n  3\narial.ttf\n  4\n\n  0\nENDTAB\n  0\nTABLE\n  2\nVIEW\n  5\n7\n330\n0\n100\nAcDbSymbolTable\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nUCS\n  5\n6\n330\n0\n100\nAcDbSymbolTable\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nAPPID\n  5\n3\n330\n0\n100\nAcDbSymbolTable\n 70\n3\n  0\nAPPID\n  5\n2A\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nACAD\n 70\n0\n  0\nAPPID\n  5\n48\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nHATCHBACKGROUNDCOLOR\n 70\n0\n  0\nAPPID\n  5\n49\n330\n3\n100\nAcDbSymbolTableRecord\n100\nAcDbRegAppTableRecord\n  2\nEZDXF\n 70\n0\n  0\nENDTAB\n  0\nTABLE\n  2\nDIMSTYLE\n  5\n4\n330\n0\n100\nAcDbSymbolTable\n 70\n1\n100\nAcDbDimStyleTable\n  0\nDIMSTYLE\n105\n2B\n330\n4\n100\nAcDbSymbolTableRecord\n100\nAcDbDimStyleTableRecord\n  2\nStandard\n 70\n0\n 40\n1.0\n 41\n2.5\n 42\n0.625\n 43\n3.75\n 44\n1.25\n 45\n0.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n2.5\n140\n2.5\n141\n2.5\n142\n0.0\n143\n0.03937007874\n144\n1.0\n145\n0.0\n146\n1.0\n147\n0.625\n148\n0.0\n 69\n0\n 70\n0\n 71\n0\n 72\n0\n 73\n0\n 74\n0\n 75\n0\n 76\n0\n 77\n1\n 78\n8\n 79\n3\n170\n0\n171\n3\n172\n1\n173\n0\n174\n0\n175\n0\n176\n0\n177\n0\n178\n0\n179\n2\n271\n2\n272\n2\n273\n2\n274\n3\n275\n0\n276\n0\n277\n2\n278\n44\n279\n0\n280\n0\n281\n0\n282\n0\n283\n0\n284\n8\n285\n0\n286\n0\n288\n0\n289\n3\n290\n0\n371\n-2\n372\n-2\n  0\nENDTAB\n  0\nTABLE\n  2\nBLOCK_RECORD\n  5\n9\n330\n0\n100\nAcDbSymbolTable\n 70\n2\n  0\nBLOCK_RECORD\n  5\n17\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n*Model_Space\n340\n1A\n 70\n0\n280\n1\n281\n0\n  0\nBLOCK_RECORD\n  5\n1B\n330\n9\n100\nAcDbSymbolTableRecord\n100\nAcDbBlockTableRecord\n  2\n*Paper_Space\n340\n1E\n 70\n0\n280\n1\n281\n0\n  0\nENDTAB\n  0\nENDSEC\n  0\nSECTION\n  2\nBLOCKS\n  0\nBLOCK\n  5\n18\n330\n17\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n*Model_Space\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n*Model_Space\n  1\n\n  0\nENDBLK\n  5\n19\n330\n17\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n  0\nBLOCK\n  5\n1C\n330\n1B\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockBegin\n  2\n*Paper_Space\n 70\n0\n 10\n0.0\n 20\n0.0\n 30\n0.0\n  3\n*Paper_Space\n  1\n\n  0\nENDBLK\n  5\n1D\n330\n1B\n100\nAcDbEntity\n  8\n0\n100\nAcDbBlockEnd\n  0\nENDSEC\n  0\nSECTION\n  2\nENTITIES\n%ENT%  0\nENDSEC\n  0\nSECTION\n  2\nOBJECTS\n  0\nDICTIONARY\n  5\nA\n330\n0\n100\nAcDbDictionary\n281\n1\n  3\nACAD_COLOR\n350\nB\n  3\nACAD_GROUP\n350\nC\n  3\nACAD_LAYOUT\n350\nD\n  3\nACAD_MATERIAL\n350\nE\n  3\nACAD_MLEADERSTYLE\n350\nF\n  3\nACAD_MLINESTYLE\n350\n10\n  3\nACAD_PLOTSETTINGS\n350\n11\n  3\nACAD_PLOTSTYLENAME\n350\n12\n  3\nACAD_SCALELIST\n350\n14\n  3\nACAD_TABLESTYLE\n350\n15\n  3\nACAD_VISUALSTYLE\n350\n16\n  3\nEZDXF_META\n350\n2D\n  0\nDICTIONARY\n  5\nB\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\nC\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\nD\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nModel\n350\n1A\n  3\nLayout1\n350\n1E\n  0\nDICTIONARY\n  5\nE\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nByBlock\n350\n1F\n  3\nByLayer\n350\n20\n  3\nGlobal\n350\n21\n  0\nDICTIONARY\n  5\nF\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nStandard\n350\n2C\n  0\nDICTIONARY\n  5\n10\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nStandard\n350\n22\n  0\nDICTIONARY\n  5\n11\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nACDBDICTIONARYWDFLT\n  5\n12\n330\nA\n100\nAcDbDictionary\n281\n1\n  3\nNormal\n350\n13\n100\nAcDbDictionaryWithDefault\n340\n13\n  0\nACDBPLACEHOLDER\n  5\n13\n330\n12\n  0\nDICTIONARY\n  5\n14\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\n15\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nDICTIONARY\n  5\n16\n330\nA\n100\nAcDbDictionary\n281\n1\n  0\nLAYOUT\n  5\n1A\n330\nD\n100\nAcDbPlotSettings\n  1\n\n  4\nA3\n  6\n\n 40\n7.5\n 41\n20.0\n 42\n7.5\n 43\n20.0\n 44\n420.0\n 45\n297.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n0.0\n140\n0.0\n141\n0.0\n142\n1.0\n143\n1.0\n 70\n1024\n 72\n1\n 73\n0\n 74\n5\n  7\n\n 75\n16\n 76\n0\n 77\n2\n 78\n300\n147\n1.0\n148\n0.0\n149\n0.0\n100\nAcDbLayout\n  1\nModel\n 70\n1\n 71\n0\n 10\n0.0\n 20\n0.0\n 11\n420.0\n 21\n297.0\n 12\n0.0\n 22\n0.0\n 32\n0.0\n 14\n1e+20\n 24\n1e+20\n 34\n1e+20\n 15\n-1e+20\n 25\n-1e+20\n 35\n-1e+20\n146\n0.0\n 13\n0.0\n 23\n0.0\n 33\n0.0\n 16\n1.0\n 26\n0.0\n 36\n0.0\n 17\n0.0\n 27\n1.0\n 37\n0.0\n 76\n1\n330\n17\n  0\nLAYOUT\n  5\n1E\n330\nD\n100\nAcDbPlotSettings\n  1\n\n  4\nA3\n  6\n\n 40\n7.5\n 41\n20.0\n 42\n7.5\n 43\n20.0\n 44\n420.0\n 45\n297.0\n 46\n0.0\n 47\n0.0\n 48\n0.0\n 49\n0.0\n140\n0.0\n141\n0.0\n142\n1.0\n143\n1.0\n 70\n0\n 72\n1\n 73\n0\n 74\n5\n  7\n\n 75\n16\n 76\n0\n 77\n2\n 78\n300\n147\n1.0\n148\n0.0\n149\n0.0\n100\nAcDbLayout\n  1\nLayout1\n 70\n1\n 71\n1\n 10\n0.0\n 20\n0.0\n 11\n420.0\n 21\n297.0\n 12\n0.0\n 22\n0.0\n 32\n0.0\n 14\n1e+20\n 24\n1e+20\n 34\n1e+20\n 15\n-1e+20\n 25\n-1e+20\n 35\n-1e+20\n146\n0.0\n 13\n0.0\n 23\n0.0\n 33\n0.0\n 16\n1.0\n 26\n0.0\n 36\n0.0\n 17\n0.0\n 27\n1.0\n 37\n0.0\n 76\n1\n330\n1B\n  0\nMATERIAL\n  5\n1F\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nByBlock\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMATERIAL\n  5\n20\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nByLayer\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMATERIAL\n  5\n21\n102\n{ACAD_REACTORS\n330\nE\n102\n}\n330\nE\n100\nAcDbMaterial\n  1\nGlobal\n  2\n\n 70\n0\n 40\n1.0\n 71\n1\n 41\n1.0\n 91\n-1023410177\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 44\n0.5\n 73\n0\n 45\n1.0\n 46\n1.0\n 77\n1\n  4\n\n 78\n1\n 79\n1\n170\n1\n 48\n1.0\n171\n1\n  6\n\n172\n1\n173\n1\n174\n1\n140\n1.0\n141\n1.0\n175\n1\n  7\n\n176\n1\n177\n1\n178\n1\n143\n1.0\n179\n1\n  8\n\n270\n1\n271\n1\n272\n1\n145\n1.0\n146\n1.0\n273\n1\n  9\n\n274\n1\n275\n1\n276\n1\n 42\n1.0\n 72\n1\n  3\n\n 73\n1\n 74\n1\n 75\n1\n 94\n63\n  0\nMLINESTYLE\n  5\n22\n102\n{ACAD_REACTORS\n330\n10\n102\n}\n330\n10\n100\nAcDbMlineStyle\n  2\nStandard\n 70\n0\n  3\n\n 62\n256\n 51\n90.0\n 52\n90.0\n 71\n2\n 49\n0.5\n 62\n256\n  6\nBYLAYER\n 49\n-0.5\n 62\n256\n  6\nBYLAYER\n  0\nMLEADERSTYLE\n  5\n2C\n102\n{ACAD_REACTORS\n330\nF\n102\n}\n330\nF\n100\nAcDbMLeaderStyle\n179\n2\n170\n2\n171\n1\n172\n0\n 90\n2\n 40\n0.0\n 41\n0.0\n173\n1\n 91\n-1056964608\n 92\n-2\n290\n1\n 42\n2.0\n291\n1\n 43\n8.0\n  3\nStandard\n 44\n4.0\n300\n\n342\n29\n174\n1\n175\n1\n176\n0\n178\n1\n 93\n-1056964608\n 45\n4.0\n292\n0\n297\n0\n 46\n4.0\n 94\n-1056964608\n 47\n1.0\n 49\n1.0\n140\n1.0\n294\n1\n141\n0.0\n177\n0\n142\n1.0\n295\n0\n296\n0\n143\n3.75\n271\n0\n272\n9\n273\n9\n  0\nDICTIONARY\n  5\n2D\n330\nA\n100\nAcDbDictionary\n280\n1\n281\n1\n  3\nCREATED_BY_EZDXF\n350\n2E\n  3\nWRITTEN_BY_EZDXF\n350\n4A\n  0\nDICTIONARYVAR\n  5\n2E\n330\n2D\n100\nDictionaryVariables\n280\n0\n  1\n1.4.5 @ 2026-11-27T09:39:19.495818+00:00\n  0\nDICTIONARYVAR\n  5\n4A\n330\n2D\n100\nDictionaryVariables\n280\n0\n  1\n1.4.5 @ 2026-11-27T09:39:19.496923+00:00\n  0\nENDSEC\n  0\nEOF\n";
 const DXF_MS = "17";
 const LOGO_FULL = '<svg viewBox="51 50 2477 805" role="img" aria-label="Bagnara true stones"><rect x="51" y="50" width="400" height="402" fill="#C20E1A"/><path fill="#fff" d="M119 152L119 351L156 351L156 203L157 202L159 203L199 283L213 308L220 324L235 351L328 351L354 344L365 337L374 328L382 311L384 297L383 285L379 273L375 267L361 255L352 251L339 248L341 246L350 244L362 237L373 224L377 212L378 205L377 192L374 181L368 171L358 162L342 155L327 152L246 152L245 153L245 300L244 301L168 152ZM283 263L284 262L316 262L325 264L333 268L340 275L344 285L344 299L340 308L332 315L318 320L284 321L283 320ZM283 184L285 182L309 182L326 186L337 197L338 213L336 219L331 225L323 230L308 233L284 233L283 232Z"/><path class="logo-ink" fill="#232323" fill-rule="evenodd" d="M2480 169L2479 172L2480 176L2480 200L2479 202L2480 204L2479 206L2486 206L2486 190L2487 189L2490 189L2492 191L2500 206L2506 206L2505 202L2498 191L2499 189L2502 189L2505 187L2507 183L2506 173L2500 169ZM2486 174L2487 173L2498 174L2501 177L2500 183L2497 185L2487 185L2486 184ZM2487 154L2477 157L2471 161L2463 170L2459 180L2459 195L2465 208L2475 217L2485 221L2499 221L2511 216L2521 206L2525 197L2526 183L2522 171L2512 160L2505 156L2498 154ZM2487 160L2498 160L2508 165L2515 173L2518 181L2518 195L2514 204L2504 213L2494 216L2486 215L2476 210L2471 205L2466 194L2466 182L2470 172L2479 163ZM2243 179L2242 181L2243 182L2245 224L2262 213L2276 206L2293 200L2312 196L2341 195L2362 199L2372 203L2380 208L2389 217L2396 229L2402 251L2403 272L2399 273L2398 272L2343 271L2304 275L2270 285L2252 294L2239 303L2227 315L2220 325L2213 340L2209 359L2209 378L2213 399L2219 414L2227 426L2241 439L2254 447L2264 451L2294 458L2324 459L2352 454L2369 447L2391 432L2408 414L2409 415L2409 452L2458 452L2457 430L2456 429L2457 427L2456 426L2456 259L2455 258L2455 248L2452 229L2448 215L2442 201L2432 186L2414 170L2401 163L2380 156L2347 152L2319 153L2296 157L2264 168ZM2403 313L2403 347L2398 369L2388 387L2375 400L2357 410L2339 415L2329 415L2328 416L2308 415L2290 408L2284 404L2272 391L2266 376L2266 359L2268 351L2277 337L2293 325L2313 317L2340 312L2386 311ZM2213 156L2197 153L2175 152L2152 157L2138 164L2127 172L2114 185L2102 204L2100 203L2100 159L2051 159L2051 452L2104 452L2104 302L2106 284L2113 256L2119 242L2127 229L2142 213L2149 208L2159 203L2174 199L2196 199L2214 203L2214 157ZM1784 179L1783 184L1784 185L1786 224L1812 208L1830 201L1852 196L1861 195L1890 196L1906 200L1916 205L1928 215L1938 232L1943 253L1943 272L1939 273L1938 272L1883 271L1844 275L1828 280L1824 280L1808 286L1791 295L1780 303L1766 317L1760 326L1752 345L1750 357L1751 389L1757 408L1767 425L1783 440L1802 450L1828 457L1847 459L1864 459L1892 454L1915 444L1934 430L1948 414L1949 415L1949 452L1999 452L1997 433L1997 263L1996 262L1996 250L1992 226L1989 216L1981 198L1975 189L1959 173L1944 164L1920 156L1889 152L1860 153L1833 158L1805 168ZM1943 313L1943 353L1939 368L1934 379L1927 389L1917 399L1908 405L1898 410L1880 415L1870 415L1869 416L1849 415L1837 411L1825 404L1818 398L1812 390L1806 373L1806 363L1808 353L1816 339L1823 332L1835 324L1847 319L1866 314L1890 311L1925 311L1926 312L1928 311ZM1677 173L1659 162L1642 156L1614 152L1600 152L1584 154L1560 161L1538 173L1520 190L1510 206L1508 204L1508 159L1458 159L1457 160L1457 452L1510 452L1510 307L1513 277L1517 261L1525 240L1534 226L1545 214L1554 207L1568 200L1591 195L1604 195L1615 197L1624 200L1633 205L1643 214L1650 224L1657 243L1661 262L1662 295L1663 296L1663 452L1715 452L1716 451L1716 269L1715 268L1715 254L1711 230L1704 209L1694 191ZM1401 159L1353 159L1353 201L1351 203L1342 188L1331 176L1317 166L1299 158L1281 154L1262 152L1237 153L1221 156L1204 162L1183 174L1165 190L1148 213L1137 235L1131 252L1131 256L1127 269L1124 292L1124 325L1127 347L1135 374L1144 393L1159 414L1178 431L1199 443L1214 448L1230 451L1257 452L1283 448L1301 442L1324 429L1348 407L1349 408L1349 440L1345 470L1340 485L1334 497L1317 517L1304 526L1284 534L1264 537L1233 536L1218 534L1198 529L1175 521L1152 511L1146 557L1147 560L1182 571L1217 578L1254 580L1255 579L1274 579L1292 577L1326 568L1345 559L1364 545L1376 532L1384 520L1395 494L1401 464ZM1255 195L1270 195L1292 200L1305 207L1321 221L1328 230L1339 251L1345 271L1349 304L1348 324L1345 340L1338 359L1329 374L1311 393L1302 399L1282 407L1271 409L1254 409L1235 404L1219 395L1209 386L1198 372L1188 352L1182 330L1180 311L1181 286L1183 275L1189 254L1198 235L1209 220L1222 208L1236 200ZM874 179L877 224L893 213L907 206L924 200L952 195L980 196L993 199L1005 204L1011 208L1021 218L1029 233L1033 249L1034 272L1030 273L1029 272L973 271L935 275L915 280L899 286L885 293L868 305L859 314L847 333L842 349L840 363L841 384L847 407L856 423L872 439L895 451L904 454L926 458L956 459L983 454L1004 445L1021 433L1039 414L1040 415L1040 452L1089 452L1088 422L1087 421L1087 254L1085 237L1079 214L1071 197L1064 187L1048 172L1030 162L1011 156L979 152L950 153L920 159L891 170ZM1034 313L1034 349L1030 367L1024 380L1016 391L1010 397L997 406L991 409L970 415L960 415L959 416L940 415L925 410L917 405L907 396L901 387L897 374L897 361L899 352L905 341L915 331L924 325L948 316L971 312L1018 311ZM552 51L552 452L691 451L716 448L737 443L754 437L766 431L785 417L792 409L800 397L806 383L811 358L811 334L808 317L799 295L788 280L777 270L763 261L749 255L718 248L721 246L728 245L742 240L763 229L783 211L794 192L800 170L801 143L798 123L790 103L781 90L771 80L760 72L736 61L713 55L677 51ZM609 270L610 269L668 269L685 271L709 277L720 282L729 288L739 298L744 306L748 315L751 329L750 356L747 366L740 378L724 392L711 398L697 402L658 406L610 406L609 405ZM609 99L611 97L613 98L615 97L686 98L704 102L714 106L725 113L737 127L742 138L744 148L743 175L742 180L735 195L727 204L719 210L699 218L673 222L610 223L609 222ZM1878 774L1878 832L1881 841L1884 845L1894 851L1908 852L1919 848L1923 845L1928 837L1929 838L1929 850L1937 850L1936 843L1936 774L1928 775L1928 822L1926 830L1919 840L1907 845L1896 843L1891 839L1888 834L1886 827L1886 775ZM2454 775L2434 772L2425 774L2419 777L2415 781L2412 788L2413 800L2422 809L2442 819L2447 824L2449 828L2448 836L2441 843L2429 845L2412 841L2411 843L2412 849L2424 852L2437 852L2449 848L2456 841L2458 836L2458 825L2455 819L2448 812L2430 804L2424 800L2421 796L2421 788L2426 782L2430 780L2446 780L2454 783L2455 778ZM2363 773L2354 777L2349 781L2341 795L2339 803L2339 822L2342 833L2350 845L2362 851L2379 852L2395 848L2395 840L2376 845L2364 843L2360 841L2353 834L2350 828L2348 820L2349 814L2401 814L2400 798L2398 791L2393 782L2386 776L2379 773L2373 772ZM2348 803L2353 790L2365 780L2377 780L2381 782L2387 788L2391 799L2390 807L2349 807ZM2312 776L2299 772L2288 773L2281 776L2272 787L2271 786L2271 775L2263 774L2263 850L2272 850L2272 801L2274 793L2281 784L2289 780L2301 780L2305 782L2312 791L2314 800L2314 850L2322 850L2322 794L2319 784ZM2209 772L2194 776L2187 781L2180 791L2177 801L2176 818L2179 831L2188 844L2201 851L2217 852L2231 847L2238 841L2245 828L2247 808L2244 794L2240 786L2232 778L2224 774ZM2205 780L2218 780L2223 782L2230 788L2234 794L2237 804L2237 820L2233 832L2223 842L2213 845L2201 843L2198 841L2190 832L2186 821L2186 803L2189 794L2196 785ZM2115 775L2100 772L2089 773L2080 777L2075 783L2073 789L2073 796L2077 804L2083 809L2102 818L2109 825L2110 834L2105 841L2094 845L2084 844L2073 840L2072 845L2073 849L2086 852L2098 852L2110 848L2117 841L2120 830L2119 824L2115 817L2109 812L2088 802L2082 796L2082 788L2087 782L2091 780L2107 780L2115 783L2116 782ZM1977 773L1967 778L1961 784L1955 796L1953 816L1956 832L1960 840L1971 849L1982 852L1994 852L2009 848L2009 840L1997 844L1990 845L1981 844L1972 839L1964 827L1963 822L1964 814L2015 814L2015 800L2009 784L2002 777L1996 774L1987 772ZM1963 801L1967 791L1973 784L1980 780L1992 780L1998 784L2002 789L2005 796L2006 806L2005 807L1964 807ZM1865 773L1857 772L1849 775L1843 781L1839 788L1838 787L1838 775L1830 774L1830 850L1839 850L1839 803L1841 795L1844 789L1849 784L1856 781L1865 782ZM2143 755L2143 773L2142 774L2128 774L2128 781L2141 781L2143 783L2143 839L2146 847L2155 852L2164 852L2171 850L2170 843L2164 845L2158 844L2153 840L2151 835L2151 783L2153 781L2169 781L2169 775L2151 773L2151 753ZM1795 753L1789 756L1789 773L1788 774L1775 774L1774 781L1788 781L1789 782L1789 836L1791 845L1798 851L1811 852L1817 850L1817 843L1807 845L1802 843L1798 837L1797 832L1797 783L1799 781L1815 781L1815 774L1798 774L1797 773L1797 753Z"/></svg>';
 const insideClaude = !!(window.claude && typeof window.claude.use === 'function');
@@ -2771,7 +3076,8 @@ function boot() {
   $('#dettBody').addEventListener('change', e => { if (e.target.matches('input[type=file][data-did]')) onPhotoFile(e.target); });
   $('#dettBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pt-input') { e.preventDefault(); const b = document.querySelector('#dettBody [data-ph="oktext"]'); if (b) onPhotoClick(b); } });
   document.querySelectorAll('.tool[data-tool]').forEach(b => b.addEventListener('click', () => {
-    ui.tool = b.dataset.tool; ui.chain = null; ui.chainStart = null; render();
+    if (ui.stairDraft && ui.stairDraft.length >= 2 && b.dataset.tool !== 'salita') finishStair();
+    ui.tool = b.dataset.tool; ui.chain = null; ui.chainStart = null; ui.stairDraft = null; render();
   }));
   ui.view = settings.view; $('#stage').dataset.view = ui.view;
   document.querySelectorAll('.tool.view').forEach(b => b.addEventListener('click', () => {
@@ -2784,10 +3090,14 @@ function boot() {
   $('#jobBtn').addEventListener('click', () => setTab('dati'));
   $('#newBtn').addEventListener('click', newSurvey);
   $('#fitBtn').addEventListener('click', () => { fitSketch(); ui.sc.auto = true; render(); });
+  $('#osnapBtn').setAttribute('aria-pressed', String(!!settings.osnap));
+  $('#osnapBtn').addEventListener('click', () => { settings.osnap = !settings.osnap; saveSettings(); $('#osnapBtn').setAttribute('aria-pressed', String(settings.osnap)); toast(settings.osnap ? 'Osnap attivo: spigoli, intersezioni, punti medi, muri e linee laser.' : 'Osnap spento: aggancio solo agli spigoli e ai muri.'); });
   $('#scFit').addEventListener('click', () => { ui.sc.auto = true; renderScale(); });
   $('#chips').addEventListener('click', e => { if (e.target.closest('[data-act="warnings"]')) select('warnings', null); });
   $('#hint').addEventListener('click', e => {
     if (e.target.closest('[data-act="endchain"]')) { ui.chain = null; ui.chainStart = null; render(); }
+    if (e.target.closest('[data-act="endstair"]')) finishStair();
+    if (e.target.closest('[data-act="cancelstair"]')) { ui.stairDraft = null; render(); }
     const g = e.target.closest('[data-act="drawgrezzo"]');
     if (g) { ui.drawGrezzo = g.dataset.v === '1'; renderHint(); }
   });
