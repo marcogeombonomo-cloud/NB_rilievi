@@ -218,6 +218,9 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .mrow.active{border-color:var(--rule);background:var(--panel);box-shadow:inset 3px 0 0 var(--accent)}
 .mrow .ax{grid-row:1 / span 2;font:700 18px var(--font-num);color:var(--ink-2);text-align:center}
 .refs{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.qsep{width:6px}
+.ref.q{font:600 12px var(--font-ui)}
+.ref.q.on{border-color:var(--foro);background:var(--foro);color:var(--sheet)}
 .ref{border:1.5px solid var(--rule);background:var(--panel);border-radius:var(--r-sm);padding:3px 8px;font:600 13px var(--font-num);min-height:32px;min-width:38px}
 .ref.on.g{border-color:var(--laser-g);background:var(--laser-g);color:var(--sheet)}
 .ref.on.r{border-color:var(--laser-r);background:var(--laser-r);color:var(--sheet)}
@@ -521,8 +524,8 @@ function exampleSurvey() {
   s.heights.push({ id: 'h' + s.seq++, x: 150, y: 395, v: 100 });
   s.labels.push({ id: 't' + s.seq++, x: -100, y: 490, t: 'PORTA' });
   s.stairs.push({ id: 'st' + s.seq++, pts: [{ x: 40, y: 410 }, { x: 40, y: 280 }], n: 2, note: '' });
-  P(240, -40, { n: 1, hole: { s: 'c', d: 3.5, w: null, h: null, note: 'Rubinetto' }, mx: m(V.id, 280), my: m(H1.id, 65) });
-  P(-230, 210, { n: 2, hole: { s: 'r', d: null, w: 12, h: 8, note: 'Presa' }, mx: m(V.id, 365), my: m(H1.id, 160) });
+  P(240, -40, { n: 1, hole: { s: 'c', d: 3.5, w: null, h: null, note: 'Rubinetto' }, mx: m(V.id, 278.3), my: m(H1.id, 63.3) });
+  P(-230, 210, { n: 2, hole: { s: 'r', d: null, w: 12, h: 8, note: 'Presa' }, mx: { ...m(V.id, 365), q: 'c' }, my: { ...m(H1.id, 160), q: 'c' } });
   s.pn -= 2; s.fn = 3;
   s.labels.push({ id: 't' + s.seq++, x: -150, y: 362, t: 'FILO GRADINO' });
   return s;
@@ -564,6 +567,14 @@ function laserOffsets() {
   return off;
 }
 
+// fori: la misura dalla linea laser è presa sul bordo dalla parte della linea (quadrante del cerchio, lato del rettangolo),
+// oppure sul centro. Dal bordo il centro è più lontano di mezzo diametro (o mezzo lato).
+const holeQ = (p, m) => p.hole && m && m.q !== 'c' ? 'b' : 'c';
+function holeEdge(p, m, dir) {
+  if (holeQ(p, m) !== 'b') return 0;
+  const h = p.hole, v = h.s === 'r' ? (dir === 'v' ? h.w : h.h) : h.d;
+  return v != null ? v / 2 : 0;
+}
 function sideOf(p, m, dir) {
   const l = M.L.get(m.ref); if (!l) return 1;
   let side = dir === 'v' ? Math.sign(p.x - l.pos) : Math.sign(l.pos - p.y);
@@ -577,7 +588,7 @@ function solve() {
     if (!m || m.d == null) return null;
     const l = M.L.get(m.ref); if (!l || l.dir !== dir) return null;
     const o = off.get(l.id); if (o == null) return null;
-    return o + sideOf(p, m, dir) * m.d;
+    return o + sideOf(p, m, dir) * (m.d + holeEdge(p, m, dir));
   };
   const res = new Map();
   for (const p of S.points) {
@@ -1038,8 +1049,8 @@ function measureLabels(p, x, y) {
     const s = lineSide(p, m, 'v', x, y); if (!s) return;
     const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g';
     const oy = (chk ? -offY : offY) * 11;
-    const x1 = x + s * 7, y1 = y + oy, x2 = x1 + s * L;
-    o += `<path class="ld ${c}" d="M ${x} ${y} L ${x1} ${y1} H ${x2}"/>`;
+    const x0 = x + s * holeHalf(p, m)[0], x1 = x0 + s * 7, y1 = y + oy, x2 = x1 + s * L;
+    o += `<path class="ld ${c}" d="M ${x0} ${y} L ${x1} ${y1} H ${x2}"/>`;
     o += `<text class="mv ${c}" x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + 15}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   const yl = (m, chk) => {
@@ -1047,8 +1058,8 @@ function measureLabels(p, x, y) {
     const s = lineSide(p, m, 'h', x, y); if (!s) return;
     const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g';
     const ox = (chk ? -offX : offX) * 11;
-    const x1 = x + ox, y1 = y + s * 7, y2 = y1 + s * L;
-    o += `<path class="ld ${c}" d="M ${x} ${y} L ${x1} ${y1} V ${y2}"/>`;
+    const y0 = y + s * holeHalf(p, m)[1], x1 = x + ox, y1 = y0 + s * 7, y2 = y1 + s * L;
+    o += `<path class="ld ${c}" d="M ${x} ${y0} L ${x1} ${y1} V ${y2}"/>`;
     o += `<text class="mv ${c}" transform="translate(${ox > 0 ? x1 + 3 : x1 - 3} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" dy="${ox > 0 ? '0.8em' : '-0.25em'}">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   xl(p.mx, false); yl(p.my, false); xl(p.cx, true); yl(p.cy, true);
@@ -1062,6 +1073,13 @@ function measureLabels(p, x, y) {
     o += `<text class="mv a" transform="translate(${x + nx * 16} ${y + ny * 16}) rotate(${ang})" text-anchor="middle">${esc('↤' + fmtSup(p.ma.d) + (F ? ' da ' + F.n : ''))}</text>`;
   }
   return o;
+}
+// mezza larghezza e mezza altezza del simbolo del foro nello schizzo, se la misura è presa al bordo
+function holeHalf(p, m) {
+  if (!p.hole || holeQ(p, m) !== 'b') return [0, 0];
+  if (p.hole.s !== 'r') return [10, 10];
+  const tall = p.hole.w != null && p.hole.h != null && p.hole.h > p.hole.w;
+  return tall ? [8, 12] : [12, 8];
 }
 function numberPos(p, x, y, d = 11) {
   const sX = lineSide(p, p.mx, 'v', x, y), sY = lineSide(p, p.my, 'h', x, y);
@@ -1181,7 +1199,7 @@ const HINTS = {
   linea: 'Come il muro, ma per gradini, copertine, soglie e bordi.',
   misura: 'Tocca uno spigolo e scrivi le distanze. Sull’intersezione laser/muro scrivi solo la misura lungo il laser. Su una linea laser crei un riferimento per le misure inclinate.',
   quota: 'Tocca dove hai letto la quota dal piano laser: compare il riquadro del punto quota.',
-  foro: 'Tocca dove c’è il foro (rubinetto, presa, scarico). Misura il centro dalle linee laser, poi scrivi il diametro o i lati.',
+  foro: 'Tocca dove c’è il foro (rubinetto, presa, scarico). Misura dalle linee laser al quadrante del foro (o al centro), poi scrivi il diametro o i lati.',
   nota: 'Tocca per scrivere un’annotazione sullo schizzo.',
   salita: 'Tocca i punti della linea di salita, dal primo gradino all’arrivo (anche con le curve della rampa). Poi scrivi il numero di gradini.',
   select: 'Tocca un muro per cambiarne stato (finito o grezzo), tratto e colore. Trascina punti, punti quota e testi per riordinare lo schizzo.',
@@ -1255,8 +1273,8 @@ function mrow(p, f, axis, title) {
   const dHtml = isChk && delta != null ? `<span class="delta ${Math.abs(delta) > settings.tol ? 'bad' : 'good'}" id="d-${f}">Δ ${fmt(delta)}</span>` : `<span class="delta" id="d-${f}" hidden></span>`;
   return `<div class="mrow${ui.field === f ? ' active' : ''}" data-row="${f}">
     <div class="ax">${axis}</div>
-    <div class="refs">${refChips(p, f, dir)}</div>
-    ${isChk ? `<button type="button" class="x-btn" data-act="rmcheck" data-f="${f}" aria-label="Togli la verifica" style="width:32px;height:32px;font-size:16px">×</button>` : '<span></span>'}
+    <div class="refs"${p.hole && !isChk ? ' style="grid-column:2 / -1"' : ''}>${refChips(p, f, dir)}${p.hole ? `<span class="qsep"></span>${[['b', p.hole.s === 'r' ? 'lato' : 'quadrante'], ['c', 'centro']].map(([q, t]) => `<button type="button" class="ref q${holeQ(p, m || {}) === q ? ' on' : ''}" data-act="hq" data-f="${f}" data-q="${q}">${t}</button>`).join('')}` : ''}</div>
+    ${isChk ? `<button type="button" class="x-btn" data-act="rmcheck" data-f="${f}" aria-label="Togli la verifica" style="width:32px;height:32px;font-size:16px">×</button>` : p.hole ? '' : '<span></span>'}
     <div style="display:flex;gap:6px;align-items:center;min-width:0">${numInput(f, m?.d, title)}</div>
     <button type="button" class="side" data-act="flip" data-f="${f}" id="side-${f}">${esc(sideLabel(p, f))}</button>
     ${isChk ? `<div style="grid-column:2 / -1;justify-self:end">${dHtml}</div>` : ''}
@@ -1391,7 +1409,13 @@ function updatePointLive() {
   if (r.dC && r.dC.length) s += `<span>Verifica con la misura inclinata: ${r.dC.map(c => `da ${pName(c.from)} Δ ${fmt(c.d)}`).join(', ')}</span>`;
   if (p.ref) s += `<span>Sta sulla linea laser: scrivi solo la distanza lungo la linea dall’incrocio.</span>`;
   if (p.lx && M.L.get(p.lx)) s += `<span>Sta sull’intersezione tra ${M.L.get(p.lx).name} e il muro: la distanza da ${M.L.get(p.lx).name} è 0, scrivi la misura presa lungo la linea.</span>`;
-  if (r.st === 'partial' && p.hole) s += `<span>Serve anche l’altra distanza del centro dalle linee laser.</span>`;
+  if (p.hole) {
+    const hs = p.hole, edge = ['mx', 'my'].some(f => p[f] && p[f].d != null && holeQ(p, p[f]) === 'b');
+    const miss = hs.s === 'r' ? (hs.w == null || hs.h == null) : hs.d == null;
+    if (edge && miss) s += `<span><b>Scrivi ${hs.s === 'r' ? 'i lati' : 'il diametro'}:</b> con la misura al ${hs.s === 'r' ? 'lato' : 'quadrante'} serve per trovare il centro.</span>`;
+    else if (edge) s += `<span>Misura al ${hs.s === 'r' ? 'lato' : 'quadrante'}: il centro è a ${hs.s === 'r' ? 'metà lato' : 'metà diametro'} più in là.</span>`;
+  }
+  if (r.st === 'partial' && p.hole) s += `<span>Serve anche l’altra distanza dalle linee laser.</span>`;
   else if (r.st === 'partial' && !r.host && !p.ref) s += `<span>Serve anche l’altra distanza, oppure una misura inclinata, oppure mettilo su un muro con gli estremi misurati.</span>`;
   el.innerHTML = s;
   for (const f of ['cx', 'cy']) {
@@ -1670,6 +1694,7 @@ function onPanelClick(e) {
       mutate(() => { if (!p[f]) p[f] = { ref: b.dataset.id, d: null, flip: false }; else { p[f].ref = b.dataset.id; p[f].flip = false; } });
       renderPanel(); setActiveField(f); break;
     }
+    case 'hq': { const f = b.dataset.f; mutate(() => { if (!p[f]) p[f] = { ref: defaultRef(p, f), d: null, flip: false }; p[f].q = b.dataset.q; }); renderPanel(); setActiveField(f); break; }
     case 'flip': { const f = b.dataset.f; mutate(() => { if (!p[f]) p[f] = { ref: defaultRef(p, f), d: null, flip: false }; p[f].flip = !p[f].flip; }); updatePointLive(); break; }
     case 'addcheck': { const f = b.dataset.f; mutate(() => { p[f] = { ref: defaultRef(p, f), d: null, flip: false }; }); ui.field = f; renderPanel(); break; }
     case 'rmcheck': { const f = b.dataset.f; mutate(() => { p[f] = null; }); ui.field = 'mx'; renderPanel(); break; }
@@ -1693,7 +1718,7 @@ function onPanelClick(e) {
     case 'next': gotoPoint(+1); break;
     case 'delpoint': deletePoint(sel.id); break;
     case 'lcolor': mutate(() => { M.L.get(sel.id).color = b.dataset.c; }); renderPanel(); break;
-    case 'hshape': { const sh = b.dataset.s; ui.holeShape = sh; mutate(() => { P(sel.id).hole.s = sh; }); if (HOLE_F[ui.field]) ui.field = sh === 'r' ? 'fw' : 'fd'; renderPanel(); break; }
+    case 'hshape': { const sh = b.dataset.s; ui.holeShape = sh; mutate(() => { P(sel.id).hole.s = sh; }); { const hs = P(sel.id).hole, sf = sh === 'r' ? (hs.w == null ? 'fw' : hs.h == null ? 'fh' : null) : (hs.d == null ? 'fd' : null); if (sf || HOLE_F[ui.field]) ui.field = sf || (sh === 'r' ? 'fw' : 'fd'); } renderPanel(); break; }
     case 'hnote': mutate(() => { const q = P(sel.id).hole; q.note = q.note === b.dataset.t ? '' : b.dataset.t; }); renderPanel(); break;
     case 'lref': mutate(() => { const l = M.L.get(sel.id); l.ref.id = b.dataset.id; l.ref.flip = false; }); renderPanel(); break;
     case 'lflip': mutate(() => { const l = M.L.get(sel.id); l.ref.flip = !l.ref.flip; }); renderPanel(); break;
@@ -2629,13 +2654,13 @@ async function buildPDF() {
       for (const f of ['mx', 'cx']) {
         const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx) && m.d === 0)) continue;
         const sg = Math.sign(lo - r.X) || 1; if (f === 'mx') sX = sg;
-        const t = pdfSafe(fp(m.d) + (f === 'cx' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
+        const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cx' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
         doc.text(t, px + sg * 1.2, py + (f === 'mx' ? -0.7 : 2.4), { align: sg > 0 ? 'left' : 'right' });
       }
       for (const f of ['my', 'cy']) {
         const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx) && m.d === 0)) continue;
         const sg = Math.sign(lo - r.Y) || 1; if (f === 'my') sY = sg;
-        const t = pdfSafe(fp(m.d) + (f === 'cy' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
+        const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cy' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
         const w = doc.getTextWidth(t), xx = px + (f === 'my' ? -0.7 : 2.4);
         doc.text(t, xx, sg > 0 ? py - 1.2 : py + 1.2 + w, { angle: 90 });
       }
@@ -2868,12 +2893,12 @@ function buildDXF() {
         const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null) continue;
         const s = Math.sign(lo - r.X) || 1; if (f === 'mx') sX = s;
         // il testo parte dal punto e va verso la linea laser
-        text('MISURE', r.X + s * 6, r.Y + (f === 'mx' ? 2 : -7), 5, l.name + ' ' + fmt(m.d) + (f === 'cx' ? ' (v)' : ''), 0, s > 0 ? 'left' : 'right');
+        text('MISURE', r.X + s * 6, r.Y + (f === 'mx' ? 2 : -7), 5, l.name + ' ' + fmt(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cx' ? ' (v)' : ''), 0, s > 0 ? 'left' : 'right');
       }
       for (const f of ['my', 'cy']) {
         const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null) continue;
         const s = Math.sign(lo - r.Y) || 1; if (f === 'my') sY = s;
-        text('MISURE', r.X + (f === 'my' ? -2 : 7), r.Y + s * 6, 5, l.name + ' ' + fmt(m.d) + (f === 'cy' ? ' (v)' : ''), 90, s > 0 ? 'left' : 'right');
+        text('MISURE', r.X + (f === 'my' ? -2 : 7), r.Y + s * 6, 5, l.name + ' ' + fmt(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cy' ? ' (v)' : ''), 90, s > 0 ? 'left' : 'right');
       }
       if (p.ma && p.ma.d != null && P(p.ma.from) && r.host) {
         const A = R.res.get(r.host.a.id), B = R.res.get(r.host.b.id);
