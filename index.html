@@ -252,7 +252,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
   .panel-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
   .panel-body > .full{grid-column:1 / -1}
 }
-@media (max-width:1000px){.brand .app-name{display:none}.logo svg{height:26px}.tabs button{padding:8px 10px}.job{max-width:200px}.seg button{padding:8px 10px}}
+@media (max-width:1000px){#newBtn .lbl{display:none}#newBtn{padding:8px;width:40px}.brand .app-name{display:none}.logo svg{height:26px}.tabs button{padding:8px 10px}.job{max-width:200px}.seg button{padding:8px 10px}}
 @media (max-width:620px){
   .tool{width:48px;min-height:48px;font-size:10px}
   .tool svg{width:22px;height:22px}
@@ -331,6 +331,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
       <button type="button" role="tab" data-tab="dettagli" aria-selected="false">Dettagli<span class="tab-n" id="detN" hidden></span></button>
     </nav>
     <button class="job" id="jobBtn" type="button" aria-label="Apri i dati del rilievo"><b id="jobName">Rilievo</b><small id="jobSub"></small></button>
+    <button class="btn" id="newBtn" type="button" aria-label="Nuovo rilievo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">Nuovo rilievo</span></button>
     <div class="chips" id="chips"></div>
     <div class="spacer"></div>
     <button class="btn icon" id="undoBtn" type="button" aria-label="Annulla"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
@@ -1334,7 +1335,7 @@ function onPanelClick(e) {
     case 'kbd': settings.sysKeyboard = b.dataset.v === '1'; saveSettings(); refreshUI(); break;
     case 'dozip': doExport('zip'); break;
     case 'dojson': doExport('json'); break;
-    case 'newsurvey': openSurvey(blankSurvey('Rilievo ' + new Date().toLocaleDateString('it-IT')), true); ui.tool = 'laser'; render(); toast('Nuovo rilievo: compila i dati, poi passa a Disegno. Le linee V e H1 sono già al loro posto.'); break;
+    case 'newsurvey': newSurvey(); break;
     case 'dupsurvey': { const c = JSON.parse(snapshot()); c.id = uid(); c.name = (S.name || 'Rilievo') + ' (copia)'; c.example = false; c.updated = Date.now(); openSurvey(c, true); toast('Copia creata'); break; }
     case 'import': $('#importFile').click(); break;
     case 'opensurvey': { const s = store.get(SK(b.dataset.id)); if (s) openSurvey(normalize(s), true); else toast('Rilievo non trovato su questo iPad'); break; }
@@ -2081,6 +2082,12 @@ let wakeLock = null;
 function wake() { if (wakeLock || !navigator.wakeLock) return; navigator.wakeLock.request('screen').then(w => { wakeLock = w; w.addEventListener('release', () => { wakeLock = null; }); }).catch(() => { /* facoltativo */ }); }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') wake(); });
 
+function newSurvey() {
+  openSurvey(blankSurvey('Rilievo ' + new Date().toLocaleDateString('it-IT')), true);
+  ui.tool = 'laser'; setTab('dati'); render();
+  toast('Nuovo rilievo creato. Compila i dati, poi passa a Disegno: le linee V e H1 sono già al loro posto.');
+  requestAnimationFrame(() => { const el = $('#d-name'); if (el) { el.focus(); el.select(); } });
+}
 function openSurvey(s, fit) {
   if (S) saveNow();
   S = s; rebuildMaps(); undoStack.length = 0; redoStack.length = 0;
@@ -2114,6 +2121,7 @@ function boot() {
   $('#redoBtn').addEventListener('click', redo);
   $('#exportBtn').addEventListener('click', () => select('export', null));
   $('#jobBtn').addEventListener('click', () => setTab('dati'));
+  $('#newBtn').addEventListener('click', newSurvey);
   $('#fitBtn').addEventListener('click', () => { fitSketch(); ui.sc.auto = true; render(); });
   $('#scFit').addEventListener('click', () => { ui.sc.auto = true; renderScale(); });
   $('#chips').addEventListener('click', e => { if (e.target.closest('[data-act="warnings"]')) select('warnings', null); });
