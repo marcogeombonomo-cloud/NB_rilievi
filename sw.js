@@ -1,5 +1,5 @@
 /* BTS Rilievo – service worker: l'app funziona anche senza rete in cantiere */
-const VERSION = 'bts-rilievo-1.8.1';
+const VERSION = 'bts-rilievo-1.9.0';
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./favicon-32.png", "./source-sans-3.woff2", "./ibm-plex-mono-400.woff2", "./ibm-plex-mono-500.woff2", "./ibm-plex-mono-600.woff2", "./jspdf.umd.min.js"];
 
 self.addEventListener('install', e => {
