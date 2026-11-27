@@ -163,7 +163,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .pp-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--panel);border:3px solid var(--anthracite)}
 .pp-note{margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.35}
 .pen-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--rule);background:var(--panel);border-radius:var(--r-sm);padding:4px 10px;min-height:40px;font-weight:600;color:var(--ink-2)}
-.pen-chip svg{width:34px;height:14px;overflow:visible}
+.pen-chip svg{position:static;inset:auto;width:34px;height:14px;overflow:visible;flex:none}
 .edge-sc{stroke:var(--ink-2);stroke-width:1.3;fill:none}
 .est-sc{stroke:var(--ink-3);stroke-width:1.3;stroke-dasharray:6 5;fill:none}
 .wall-sc.lt-dash{stroke-dasharray:9 6;stroke-linecap:butt} .wall-sc.lt-dashdot{stroke-dasharray:12 5 2 5;stroke-linecap:butt}
@@ -195,6 +195,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .selring{fill:none;stroke:var(--accent);stroke-width:2.5}
 .chainring{fill:none;stroke:var(--anthracite);stroke-width:2;stroke-dasharray:4 3}
 .mv{font:500 14px var(--font-num)}
+.mv.sm{font-size:11px}
 .mv.g{fill:var(--meas)} .mv.r{fill:var(--laser-r)} .mv.a{fill:var(--derived)}
 .ld{fill:none;stroke-width:1.3;stroke-linejoin:round}
 .mv.c{fill:var(--c-arancio)}
@@ -339,16 +340,18 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .tab-n{font:600 12px var(--font-num);background:var(--chip);color:var(--ink-2);border-radius:var(--r-sm);padding:0 5px}
 .tabs button[aria-selected="true"] .tab-n{background:var(--accent-btn);color:#fff}
 .rail-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);text-align:center}
-.tool.view,#osnapBtn{min-height:48px}
-#osnapBtn[aria-pressed="true"]{color:var(--accent);background:var(--chip)}
-@media (max-height:900px) and (min-width:621px){.tool{min-height:46px}.tool.view,#osnapBtn{min-height:44px}.rail{gap:4px}}
+.tool.view{min-height:48px}
+.pane-tools .btn.tg{display:inline-flex;align-items:center;gap:6px;color:var(--ink-3)}
+.pane-tools .btn.tg svg{position:static;inset:auto;width:18px;height:18px;flex:none}
+.pane-tools .btn.tg[aria-pressed="true"]{background:var(--anthracite);border-color:var(--anthracite);color:var(--on-anthracite)}
+@media (max-height:900px) and (min-width:621px){.tool{min-height:46px}.tool.view{min-height:44px}.rail{gap:4px}}
 @media (max-height:800px) and (min-width:621px){
   .rail{gap:2px;padding:4px}
-  .tool,.tool.view,#osnapBtn{min-height:40px;gap:1px;font-size:11px}
+  .tool,.tool.view{min-height:40px;gap:1px;font-size:11px}
   .tool svg{width:21px;height:21px}
   .rail hr{margin:2px}
 }
-@media (max-height:700px) and (min-width:621px){.tool,.tool.view,#osnapBtn{min-height:37px}.tool svg{width:19px;height:19px}}
+@media (max-height:700px) and (min-width:621px){.tool,.tool.view{min-height:37px}.tool svg{width:19px;height:19px}}
 .snap,.snap *{fill:none;stroke:var(--accent);stroke-width:2.5}
 .snap-halo,.snap-halo *{fill:none;stroke:var(--sheet);stroke-width:6}
 .snap-tag rect{fill:var(--anthracite)}
@@ -443,7 +446,6 @@ html.standalone body::before{content:"";position:fixed;inset:0 0 auto;height:cal
     <button class="tool" data-tool="evid" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h8" stroke="#E8C200" stroke-width="3.2" opacity=".85"/><path d="M14.5 4.5l5 5-8 8H8.5v-3z"/><path d="M12.5 6.5l5 5"/></svg>Evidenzia</button>
     <button class="tool" data-tool="select" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>Seleziona</button>
     <button class="tool" data-tool="cancella" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Cancella</button>
-    <button class="tool" id="osnapBtn" type="button" aria-pressed="true" aria-label="Osnap: aggancio preciso ai punti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Osnap</button>
     <hr>
     <span class="rail-lbl">Vista</span>
     <button class="tool view" data-view="sketch" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>Schizzo</button>
@@ -454,7 +456,10 @@ html.standalone body::before{content:"";position:fixed;inset:0 0 auto;height:cal
     <section class="pane sketch" aria-label="Schizzo">
       <svg id="sk" role="img" aria-label="Schizzo del vano"></svg>
       <div class="pane-tag">Schizzo</div>
-      <div class="pane-tools"><button class="btn" id="fitBtn" type="button">Adatta</button></div>
+      <div class="pane-tools">
+        <button class="btn tg" id="ortoBtn" type="button" aria-pressed="true" title="Orto (F8): tratti solo orizzontali o verticali"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4v15h15"/><path d="M9 15h0" stroke-width="3"/></svg>Orto</button>
+        <button class="btn tg" id="osnapBtn" type="button" aria-pressed="true" title="Osnap (F3): aggancio preciso ai punti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Osnap</button>
+        <button class="btn" id="fitBtn" type="button">Adatta</button></div>
       <div class="hint" id="hint"></div>
       <div class="penpop" id="penPop" hidden role="dialog" aria-label="Stile dello strumento"></div>
     </section>
@@ -510,7 +515,7 @@ const store = {
 };
 const IDX = 'btsr.index', LAST = 'btsr.last', SETK = 'btsr.settings', SK = id => 'btsr.s.' + id;
 
-let settings = Object.assign({ units: 'cm', tol: 0.5, sysKeyboard: false, withMeasures: true, view: 'sketch', osnap: true }, store.get(SETK) || {});
+let settings = Object.assign({ units: 'cm', tol: 0.5, sysKeyboard: false, withMeasures: true, view: 'sketch', osnap: true, orto: true }, store.get(SETK) || {});
 if (settings.view !== 'scale') settings.view = 'sketch';
 const saveSettings = () => store.set(SETK, settings);
 const PEN_TOOLS = new Set(['muro', 'linea', 'evid']);
@@ -973,12 +978,28 @@ function insertOnSeg(segId, w) {
   return p.id;
 }
 function straighten(a, w) {
-  const ang = Math.atan2(w.y - a.y, w.x - a.x) * 180 / Math.PI;
-  const m = ((ang % 180) + 180) % 180;
-  if (m < 10 || m > 170) return { x: w.x, y: a.y };
-  if (Math.abs(m - 90) < 10) return { x: a.x, y: w.y };
-  return w;
+  if (!settings.orto) return w;
+  return Math.abs(w.x - a.x) >= Math.abs(w.y - a.y) ? { x: w.x, y: a.y } : { x: a.x, y: w.y };
 }
+// con Orto, un aggancio "sulla linea" (laser o muro) diventa l'incrocio tra quella linea e il tratto orizzontale o verticale
+function orthoSnap(sn) {
+  if (!sn || !settings.orto || !ui.chain || !(ui.tool === 'muro' || ui.tool === 'linea')) return sn;
+  const a = P(ui.chain); if (!a) return sn;
+  const horiz = Math.abs(sn.x - a.x) >= Math.abs(sn.y - a.y);
+  if (sn.type === 'laser') {
+    const l = M.L.get(sn.laserId); if (!l) return sn;
+    if (l.dir === 'v' && horiz) return Object.assign({}, sn, { y: a.y });
+    if (l.dir === 'h' && !horiz) return Object.assign({}, sn, { x: a.x });
+    return sn;
+  }
+  if (sn.type === 'seg') {
+    const g = M.G.get(sn.segId); if (!g) return sn; const A = P(g.a), B = P(g.b);
+    if (horiz && A.y !== B.y) { const t = (a.y - A.y) / (B.y - A.y); if (t > 0.002 && t < 0.998) return Object.assign({}, sn, { x: A.x + t * (B.x - A.x), y: a.y }); }
+    if (!horiz && A.x !== B.x) { const t = (a.x - A.x) / (B.x - A.x); if (t > 0.002 && t < 0.998) return Object.assign({}, sn, { x: a.x, y: A.y + t * (B.y - A.y) }); }
+  }
+  return sn;
+}
+const aimSnap = (x, y) => orthoSnap(findSnap(x, y));
 
 /* =================================================================== hit test (schermo) */
 // evidenziatore: tratto largo e trasparente; lo spessore è in unità dello schizzo, così segue lo zoom
@@ -1163,7 +1184,7 @@ function renderSketch() {
   // punti e misure
   for (const p of S.points) {
     const [x, y] = skToScreen(p.x, p.y); const r = R.res.get(p.id);
-    if (v.k >= 0.62 || (ui.sel?.type === 'point' && ui.sel.id === p.id)) o += measureLabels(p, x, y);
+    o += measureLabels(p, x, y);
     if (ui.sel?.type === 'point' && ui.sel.id === p.id) o += `<circle class="selring" cx="${x}" cy="${y}" r="${p.hole ? 18 : 14}"/>`;
     if (ui.chain === p.id) o += `<circle class="chainring" cx="${x}" cy="${y}" r="13"/>`;
     if (p.hole) {
@@ -1209,7 +1230,8 @@ function measureLabels(p, x, y) {
   // se le due misure finirebbero nello stesso angolo, la X passa dall'altra parte
   const lx = lineSide(p, p.mx, 'v', x, y), ly = lineSide(p, p.my, 'h', x, y);
   if (lx && ly && lx === offX && ly === offY) offY = -offY;
-  const L = 34;
+  const cf = ui.sk.k < 0.62 && !(ui.sel?.type === 'point' && ui.sel.id === p.id) ? 0.75 : 1, sm = cf < 1 ? ' sm' : '';   // vista rimpicciolita: misure più compatte
+  const L = 34 * cf;
   const xl = (m, chk) => {
     if ((p.ref || p.lx || p.lx2) && m && m.d === 0) return;
     const s = lineSide(p, m, 'v', x, y); if (!s) return;
@@ -1217,7 +1239,7 @@ function measureLabels(p, x, y) {
     const oy = (chk ? -offY : offY) * 11;
     const x0 = x + s * holeHalf(p, m)[0], x1 = x0 + s * 7, y1 = y + oy, x2 = x1 + s * L;
     o += `<path class="ld ${c}" d="M ${x0} ${y} L ${x1} ${y1} H ${x2}"${ks}/>`;
-    o += `<text class="mv ${c}"${kf} x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + 15}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
+    o += `<text class="mv ${c}${sm}"${kf} x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + (cf < 1 ? 12 : 15)}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   const yl = (m, chk) => {
     if ((p.ref || p.lx || p.lx2) && m && m.d === 0) return;
@@ -1226,7 +1248,7 @@ function measureLabels(p, x, y) {
     const ox = (chk ? -offX : offX) * 11;
     const y0 = y + s * holeHalf(p, m)[1], x1 = x + ox, y1 = y0 + s * 7, y2 = y1 + s * L;
     o += `<path class="ld ${c}" d="M ${x} ${y0} L ${x1} ${y1} V ${y2}"${ks}/>`;
-    o += `<text class="mv ${c}"${kf} transform="translate(${ox > 0 ? x1 + 3 : x1 - 3} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" dy="${ox > 0 ? '0.8em' : '-0.25em'}">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
+    o += `<text class="mv ${c}${sm}"${kf} transform="translate(${ox > 0 ? x1 + 3 : x1 - 3} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" dy="${ox > 0 ? '0.8em' : '-0.25em'}">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   xl(p.mx, false); yl(p.my, false); xl(p.cx, true); yl(p.cy, true);
   if (p.ma && p.ma.d != null) {
@@ -1371,7 +1393,7 @@ const HINTS = {
   nota: 'Tocca per scrivere un’annotazione sullo schizzo.',
   evid: 'Passa sopra lo schizzo come con un evidenziatore. Due dita per spostare la vista. Tocca di nuovo Evidenzia per colore e spessore.',
   salita: 'Tocca i punti della linea di salita, dal primo gradino all’arrivo (anche con le curve della rampa). Poi scrivi il numero di gradini.',
-  select: 'Tocca un muro per cambiarne stato (finito o grezzo), tratto e colore. Trascina punti, punti quota e testi per riordinare lo schizzo.',
+  select: 'Trascina un punto: si aggancia come quando disegni (Osnap) e con Orto si sposta solo in orizzontale o in verticale; lasciato su un altro spigolo, i due si uniscono. Tocca un muro per stato, tratto, spessore e colore.',
   cancella: 'Tocca un punto, un muro, un punto quota o un testo per cancellarlo. Se sbagli, tocca Annulla.'
 };
 function renderHint() {
@@ -1733,12 +1755,13 @@ function segIntersect(a, b, c, d) {
   if (t <= 0.002 || t >= 0.998 || u <= 0.002 || u >= 0.998) return null;
   return { x: a.x + t * rx, y: a.y + t * ry };
 }
-function findSnap(sx, sy) {
+function findSnap(sx, sy, ex) {
   const near = (x, y) => { const [px, py] = skToScreen(x, y); return Math.hypot(px - sx, py - sy); };
   const C = [];
-  for (const p of S.points) { if (p.hole && ui.tool !== 'misura') continue; const d = near(p.x, p.y); if (d <= 26) C.push({ pr: 0, d, type: 'point', x: p.x, y: p.y, pointId: p.id, label: p.ref ? 'Riferimento R' + p.n : 'Spigolo ' + p.n }); }
+  const segs = ex ? S.segs.filter(g => !ex.segIds.has(g.id)) : S.segs;
+  for (const p of S.points) { if (ex && p.id === ex.pointId) continue; if (p.hole && ui.tool !== 'misura') continue; const d = near(p.x, p.y); if (d <= 26) C.push({ pr: 0, d, type: 'point', x: p.x, y: p.y, pointId: p.id, label: p.ref ? 'Riferimento R' + p.n : 'Spigolo ' + p.n }); }
   if (settings.osnap) {
-    for (const g of S.segs) {
+    for (const g of segs) {
       const A = P(g.a), B = P(g.b);
       for (const l of S.lasers) {
         let x, y, t;
@@ -1748,15 +1771,15 @@ function findSnap(sx, sy) {
         const d = near(x, y); if (d <= 24) C.push({ pr: 1, d, type: 'xlaser', x, y, segId: g.id, laserId: l.id, label: `Intersezione ${l.name} / ${g.kind === 'muro' ? 'muro' : 'linea'}` });
       }
     }
-    for (let i = 0; i < S.segs.length; i++) for (let j = i + 1; j < S.segs.length; j++) {
-      const g1 = S.segs[i], g2 = S.segs[j]; if (g1.a === g2.a || g1.a === g2.b || g1.b === g2.a || g1.b === g2.b) continue;
+    for (let i = 0; i < segs.length; i++) for (let j = i + 1; j < segs.length; j++) {
+      const g1 = segs[i], g2 = segs[j]; if (g1.a === g2.a || g1.a === g2.b || g1.b === g2.a || g1.b === g2.b) continue;
       const X = segIntersect(P(g1.a), P(g1.b), P(g2.a), P(g2.b)); if (!X) continue;
       const d = near(X.x, X.y); if (d <= 24) C.push({ pr: 1, d, type: 'xseg', x: X.x, y: X.y, segId: g1.id, segId2: g2.id, label: 'Intersezione' });
     }
     for (const lv of S.lasers) if (lv.dir === 'v') for (const lh of S.lasers) if (lh.dir === 'h') { const d = near(lv.pos, lh.pos); if (d <= 24) C.push({ pr: 1, d, type: 'xlasers', x: lv.pos, y: lh.pos, laserId: lh.id, laserId2: lv.id, label: `Incrocio ${lv.name} / ${lh.name}` }); }
-    for (const g of S.segs) { const A = P(g.a), B = P(g.b), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, d = near(mx, my); if (d <= 18) C.push({ pr: 2, d, type: 'mid', x: mx, y: my, segId: g.id, label: 'Punto medio' }); }
+    for (const g of segs) { const A = P(g.a), B = P(g.b), mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2, d = near(mx, my); if (d <= 18) C.push({ pr: 2, d, type: 'mid', x: mx, y: my, segId: g.id, label: 'Punto medio' }); }
   }
-  for (const g of S.segs) {
+  for (const g of segs) {
     const A = P(g.a), B = P(g.b), [ax, ay] = skToScreen(A.x, A.y), [bx, by] = skToScreen(B.x, B.y), d = distToSeg(sx, sy, ax, ay, bx, by);
     if (d <= 15) { const w = screenToSk(sx, sy), dx = B.x - A.x, dy = B.y - A.y, L2 = dx * dx + dy * dy || 1, t = clamp(((w.x - A.x) * dx + (w.y - A.y) * dy) / L2, 0.002, 0.998); C.push({ pr: 3, d, type: 'seg', x: A.x + t * dx, y: A.y + t * dy, segId: g.id, label: g.kind === 'muro' ? 'Sul muro' : 'Sulla linea' }); }
   }
@@ -1767,6 +1790,25 @@ function findSnap(sx, sy) {
   if (!C.length) return null;
   C.sort((a, b) => a.pr - b.pr || a.d - b.d);
   return C[0];
+}
+// senza aggancio, il punto spostato si allinea in orizzontale o in verticale ai punti a cui è collegato (entro 10°)
+const p0Zero = (q, f, l) => q[f] && q[f].ref === l.id && q[f].d === 0;
+function straightenMove(p, w, o0) {
+  if (!settings.orto || !o0) return { x: w.x, y: w.y };
+  return Math.abs(w.x - o0.x) >= Math.abs(w.y - o0.y) ? { x: w.x, y: o0.y } : { x: o0.x, y: w.y };
+}
+// porta il punto "from" sopra lo spigolo "to": i tratti passano a "to", le misure mancanti si copiano
+function mergePoint(fromId, toId) {
+  const F = P(fromId), T = P(toId); if (!F || !T || fromId === toId) return false;
+  for (const g of S.segs) { if (g.a === fromId) g.a = toId; if (g.b === fromId) g.b = toId; }
+  const seen = new Set();
+  S.segs = S.segs.filter(g => { if (g.a === g.b) return false; const k = [g.a, g.b].sort().join('|') + g.kind; if (seen.has(k)) return false; seen.add(k); return true; });
+  for (const f of ['mx', 'my', 'cx', 'cy', 'ma']) if ((!T[f] || T[f].d == null) && F[f] && F[f].d != null) T[f] = F[f];
+  if (!(T.cr && T.cr.length) && F.cr && F.cr.length) T.cr = F.cr;
+  for (const q of S.points) { if (q.ma && q.ma.from === fromId) q.ma.from = toId; for (const c of (q.cr || [])) if (c.from === fromId) c.from = toId; }
+  S.points = S.points.filter(q => q.id !== fromId);
+  renumber(); rebuildMaps();
+  return true;
 }
 function splitSegWith(segId, pid) {
   const g = M.G.get(segId); if (!g || g.a === pid || g.b === pid) return;
@@ -2118,7 +2160,7 @@ function setupGestures() {
     onView: () => renderSketch(),
     hit: (x, y) => hitSketch(x, y),
     onPinchStart: () => { if (ui.aim) { ui.aim = null; renderSketch(); } },
-    press: (g, p) => { if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); } },
+    press: (g, p) => { if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: aimSnap(p.x, p.y) }; renderSketch(); } },
     dragKind: g => {
       if (AIM_TOOLS.has(ui.tool)) return 'drag';
       if (ui.tool === 'laser') return 'drag';
@@ -2127,15 +2169,33 @@ function setupGestures() {
       return 'pan';
     },
     dragStart: (g, p) => {
-      if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
+      if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: aimSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(g.sx, g.sy); g.w0 = w; ui.preview = { x0: w.x, y0: w.y, x1: w.x, y1: w.y }; }
       else if (ui.tool === 'evid') { const a = screenToSk(g.sx, g.sy), b = screenToSk(p.x, p.y); ui.markDraft = { c: pen('evid').c, a: pen('evid').a, w: (MARK_W[pen('evid').w] || MARK_W.l)[1] / ui.sk.k, pts: [a, b] }; renderSketch(); }
-      else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : h.type === 'stair' ? M.ST.get(h.id) : h.type === 'mark' ? M.MK.get(h.id) : M.L.get(h.id); g.obj = obj; g.o0 = { x: obj.x, y: obj.y, pos: obj.pos, pts: obj.pts ? obj.pts.map(q => ({ x: q.x, y: q.y })) : null, on: h.type === 'laser' ? S.points.filter(q => q.lx === h.id || q.lx2 === h.id).map(q => ({ q, x: q.x, y: q.y })) : [] }; }
+      else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : h.type === 'stair' ? M.ST.get(h.id) : h.type === 'mark' ? M.MK.get(h.id) : M.L.get(h.id); g.obj = obj; if (h.type === 'point') { const [px, py] = skToScreen(obj.x, obj.y); g.grab = [px - g.sx, py - g.sy]; } g.o0 = { x: obj.x, y: obj.y, pos: obj.pos, pts: obj.pts ? obj.pts.map(q => ({ x: q.x, y: q.y })) : null, on: h.type === 'laser' ? S.points.filter(q => q.lx === h.id || q.lx2 === h.id).map(q => ({ q, x: q.x, y: q.y })) : [] }; }
       void p;
     },
     dragMove: (g, p) => {
-      if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
+      if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: aimSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(p.x, p.y); ui.preview.x1 = w.x; ui.preview.y1 = w.y; renderSketch(); return; }
+      if (g.hit && g.hit.type === 'point' && g.obj) {
+        // il punto segue il dito con aggancio (Osnap) e mirino, come quando si disegna
+        const q = g.obj, ex = { pointId: q.id, segIds: new Set(S.segs.filter(o => o.a === q.id || o.b === q.id).map(o => o.id)) };
+        const [ox, oy] = [g.sx + g.grab[0], g.sy + g.grab[1]], tx = p.x + g.grab[0], ty = p.y + g.grab[1];
+        void ox; void oy;
+        let sn = findSnap(tx, ty, ex), pos;
+        if (sn && q.hole && sn.type === 'point') sn = null;
+        if (sn && sn.type === 'laser' && !q.hole) {
+          // sulla linea laser: la coordinata della linea è fissa, l'altra si allinea ai punti vicini
+          const l = M.L.get(sn.laserId); pos = straightenMove(q, { x: sn.x, y: sn.y }, g.o0);
+          if (l.dir === 'v') pos.x = l.pos; else pos.y = l.pos;
+        } else if (sn) pos = { x: sn.x, y: sn.y };
+        else pos = straightenMove(q, screenToSk(tx, ty), g.o0);
+        if (q.ref) { for (const l of onLasers(q)) { if (l.dir === 'v') pos.x = l.pos; else pos.y = l.pos; } }
+        q.x = pos.x; q.y = pos.y; g.snap = sn;
+        const [ax, ay] = skToScreen(pos.x, pos.y); ui.aim = { sx: ax, sy: ay, snap: sn };
+        recompute(); render(); return;
+      }
       if (ui.tool === 'evid') { const d = ui.markDraft; if (!d) return; const w = screenToSk(p.x, p.y), last = d.pts[d.pts.length - 1]; if (Math.hypot(w.x - last.x, w.y - last.y) * ui.sk.k >= 2.5) { d.pts.push(w); renderSketch(); } return; }
       const dx = (p.x - g.sx) / ui.sk.k, dy = (p.y - g.sy) / ui.sk.k;
       if (g.hit.type === 'laser') { g.obj.pos = g.obj.dir === 'v' ? g.o0.pos + dx : g.o0.pos + dy; for (const a of g.o0.on) { if (g.obj.dir === 'v') a.q.x = a.x + dx; else a.q.y = a.y + dy; } }
@@ -2144,7 +2204,7 @@ function setupGestures() {
       recompute(); render();
     },
     dragEnd: (g, p) => {
-      if (AIM_TOOLS.has(ui.tool)) { const a = ui.aim; ui.aim = null; actAt(a ? a.snap : findSnap(p.x, p.y), p.x, p.y); return; }
+      if (AIM_TOOLS.has(ui.tool)) { const a = ui.aim; ui.aim = null; actAt(a ? a.snap : aimSnap(p.x, p.y), p.x, p.y); return; }
       if (ui.tool === 'evid') {
         const d = ui.markDraft; ui.markDraft = null; if (!d) return;
         const pts = simplifyPts(d.pts, 1.2 / ui.sk.k).map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 }));
@@ -2158,17 +2218,40 @@ function setupGestures() {
         if (Math.abs(dx) > Math.abs(dy)) addLaser('h', pr.y0); else addLaser('v', pr.x0);
         return;
       }
-      S.updated = Date.now(); recompute(); render(); scheduleSave(); if (ui.sel?.type === 'point') updatePointLive();
+      if (g.hit && g.hit.type === 'point' && g.obj) {
+        ui.aim = null;
+        const q = g.obj, sn = g.snap; let msg = '';
+        if (sn && sn.type === 'point' && !q.hole && !q.ref) {
+          const T = P(sn.pointId);
+          if (T && !T.hole && !T.ref) { const a = q.n, b = T.n; mergePoint(q.id, T.id); if (ui.sel && ui.sel.id === q.id) ui.sel = { type: 'point', id: T.id }; msg = `Punto ${a} unito allo spigolo ${b}`; }
+        } else if (sn && !q.hole && !q.ref) {
+          if (sn.type === 'laser' || sn.type === 'xlaser') presetLaserZero(q, sn.laserId);
+          if (sn.type === 'xlasers') { presetLaserZero(q, sn.laserId); presetLaserZero(q, sn.laserId2); }
+        }
+        // se il punto era sulla linea laser e ora non lo è più, la distanza 0 non vale più
+        if (P(q.id) && !q.ref) for (const l of onLasers(q)) {
+          if (Math.abs((l.dir === 'v' ? q.x : q.y) - l.pos) < 0.01) continue;
+          const f = l.dir === 'v' ? 'mx' : 'my';
+          if (p0Zero(q, f, l)) q[f] = { ref: l.id, d: null, flip: false };
+          if (q.lx === l.id) { q.lx = q.lx2 || null; q.lx2 = null; } else if (q.lx2 === l.id) q.lx2 = null;
+          if (!q.lx) delete q.lx; if (!q.lx2) delete q.lx2;
+          msg = `Il punto ${q.n} non è più sulla linea ${l.name}: scrivi la distanza.`;
+        }
+        rebuildMaps();
+        if (msg) toastUndo(msg);
+      }
+      S.updated = Date.now(); recompute(); render(); renderPanel(); scheduleSave(); if (ui.sel?.type === 'point') updatePointLive();
     },
     dragCancel: g => {
       if (AIM_TOOLS.has(ui.tool)) { ui.aim = null; renderSketch(); return; }
       if (ui.tool === 'laser') { ui.preview = null; renderSketch(); return; }
       if (ui.tool === 'evid') { ui.markDraft = null; renderSketch(); return; }
+      ui.aim = null;
       if (g.obj) { if (g.hit.type === 'laser') { g.obj.pos = g.o0.pos; for (const a of g.o0.on) { a.q.x = a.x; a.q.y = a.y; } } else if (g.hit.type === 'stair' || g.hit.type === 'mark') g.obj.pts = g.o0.pts; else { g.obj.x = g.o0.x; g.obj.y = g.o0.y; } recompute(); render(); }
     },
     onTap: (x, y) => {
       const w = screenToSk(x, y); const hit = hitSketch(x, y);
-      if (AIM_TOOLS.has(ui.tool)) { const a = ui.aim; ui.aim = null; actAt(a ? a.snap : findSnap(x, y), x, y); return; }
+      if (AIM_TOOLS.has(ui.tool)) { const a = ui.aim; ui.aim = null; actAt(a ? a.snap : aimSnap(x, y), x, y); return; }
       switch (ui.tool) {
         case 'quota': if (hit?.type === 'height') select('height', hit.id); else addHeight(w); break;
         case 'nota': if (hit?.type === 'label') select('label', hit.id); else addLabel(w); break;
@@ -3429,6 +3512,9 @@ function boot() {
   $('#newBtn').addEventListener('click', newSurvey);
   $('#fitBtn').addEventListener('click', () => { fitSketch(); ui.sc.auto = true; render(); });
   $('#osnapBtn').setAttribute('aria-pressed', String(!!settings.osnap));
+  const toggleOrto = () => { settings.orto = !settings.orto; saveSettings(); $('#ortoBtn').setAttribute('aria-pressed', String(settings.orto)); toast(settings.orto ? 'Orto attivo: muri, linee e spostamenti solo in orizzontale o in verticale.' : 'Orto spento: muri e linee con l’angolo che vuoi.'); };
+  $('#ortoBtn').setAttribute('aria-pressed', String(!!settings.orto));
+  $('#ortoBtn').addEventListener('click', toggleOrto);
   $('#osnapBtn').addEventListener('click', () => { settings.osnap = !settings.osnap; saveSettings(); $('#osnapBtn').setAttribute('aria-pressed', String(settings.osnap)); toast(settings.osnap ? 'Osnap attivo: spigoli, intersezioni, punti medi, muri e linee laser.' : 'Osnap spento: aggancio solo agli spigoli e ai muri.'); });
   $('#scFit').addEventListener('click', () => { ui.sc.auto = true; renderScale(); });
   $('#chips').addEventListener('click', e => { if (e.target.closest('[data-act="warnings"]')) select('warnings', null); });
@@ -3474,6 +3560,8 @@ function boot() {
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea,select')) return;
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
+    else if (e.key === 'F8') { e.preventDefault(); toggleOrto(); }
+    else if (e.key === 'F3') { e.preventDefault(); $('#osnapBtn').click(); }
     else if (e.key === 'Escape') { if (ui.chain) { ui.chain = null; ui.chainStart = null; render(); } else closePanel(); }
     else if (ui.sel && /^[0-9,.]$|^Backspace$/.test(e.key) && ui.field) { e.preventDefault(); keypress(e.key === 'Backspace' ? 'del' : (e.key === '.' ? ',' : e.key)); }
   });
