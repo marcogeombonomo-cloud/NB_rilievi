@@ -32,7 +32,7 @@
   --laser-g:#138a4a; --laser-r:#cc3636; --meas:#1d54c0; --meas-soft:#eef2fb; --height:#c02d29;
   --derived:#0c7b80; --warn:#a85c00; --warn-soft:#fbf0e0; --err:#c02d29; --err-soft:#fbe7e6; --ok:#1F5E2E; --ok-soft:#E8F1EA;
   --accent:#E22309; --accent-btn:#E22309; --accent-ink:#FFFFFF;
-  --foro:#636466; --magenta:#C2188E; --c-grigio:#8C8C8A; --c-rosso:#C42B1C; --c-blu:#1D54C0; --c-verde:#138A4A; --c-arancio:#C76A00;
+  --foro:#636466; --magenta:#C2188E; --c-grigio:#8C8C8A; --c-rosso:#C42B1C; --c-blu:#1D54C0; --c-verde:#138A4A; --c-arancio:#C76A00; --c-giallo:#C9A100; --c-azzurro:#0E9BB8; --c-viola:#7B3FB5; --c-magenta:#C2188E; --c-marrone:#8B5A2B;
   --font-ui:"Source Sans 3","Segoe UI","Helvetica Neue",Arial,sans-serif;
   --font-num:"IBM Plex Mono",ui-monospace,Consolas,"Courier New",monospace;
   --radius:4px; --r-sm:3px;
@@ -43,14 +43,14 @@
   --laser-g:#3cc47a; --laser-r:#ff6d6a; --meas:#78a2ff; --meas-soft:#25324a; --height:#ff6d6a;
   --derived:#3cc4c4; --warn:#f0a43a; --warn-soft:#3a2e1c; --err:#ff6d6a; --err-soft:#3d2224; --ok:#A6DDB2; --ok-soft:#1C3322;
   --accent:#FF5236; --accent-btn:#E22309; --accent-ink:#FFFFFF;
-  --foro:#B4B5B8; --magenta:#FF5FD0; --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; color-scheme:dark}}
+  --foro:#B4B5B8; --magenta:#FF5FD0; --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; --c-giallo:#E8C400; --c-azzurro:#4FC8E0; --c-viola:#B490FF; --c-magenta:#FF5FD0; --c-marrone:#C99566; color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#181818; --sheet:#222222; --panel:#222222; --ink:#ECECEC; --ink-2:#A9A9A9; --ink-3:#787878;
   --rule:#383838; --grid:#2A2A2A; --chip:#2E2E2E; --anthracite:#CFCFCF; --on-anthracite:#181818;
   --laser-g:#3cc47a; --laser-r:#ff6d6a; --meas:#78a2ff; --meas-soft:#25324a; --height:#ff6d6a;
   --derived:#3cc4c4; --warn:#f0a43a; --warn-soft:#3a2e1c; --err:#ff6d6a; --err-soft:#3d2224; --ok:#A6DDB2; --ok-soft:#1C3322;
   --accent:#FF5236; --accent-btn:#E22309; --accent-ink:#FFFFFF;
-  --foro:#B4B5B8; --magenta:#FF5FD0; --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; color-scheme:dark}
+  --foro:#B4B5B8; --magenta:#FF5FD0; --c-grigio:#9A9A98; --c-rosso:#FF6D6A; --c-blu:#78A2FF; --c-verde:#3CC47A; --c-arancio:#F0A43A; --c-giallo:#E8C400; --c-azzurro:#4FC8E0; --c-viola:#B490FF; --c-magenta:#FF5FD0; --c-marrone:#C99566; color-scheme:dark}
 
 html{height:100%;box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
@@ -138,10 +138,32 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .wall.lt-dash{stroke-dasharray:11 7;stroke-linecap:butt} .wall.lt-dashdot{stroke-dasharray:15 5 3 5;stroke-linecap:butt}
 .edge.lt-dash{stroke-dasharray:9 6} .edge.lt-dashdot{stroke-dasharray:14 5 2 5}
 .c-grigio{stroke:var(--c-grigio)} .c-rosso{stroke:var(--c-rosso)} .c-blu{stroke:var(--c-blu)} .c-verde{stroke:var(--c-verde)} .c-arancio{stroke:var(--c-arancio)}
-.wall.sel,.edge.sel{stroke:var(--accent)}
+.wall.sel,.edge.sel{stroke:var(--accent)!important}
 .wall-sc{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;fill:none}
-.wall.lw-s,.edge.lw-s{stroke-width:1.5} .wall.lw-m,.edge.lw-m{stroke-width:3} .wall.lw-l,.edge.lw-l{stroke-width:5}
-.wall-sc.lw-s,.edge-sc.lw-s{stroke-width:1} .wall-sc.lw-m,.edge-sc.lw-m{stroke-width:2} .wall-sc.lw-l,.edge-sc.lw-l{stroke-width:3.4}
+.wall.lw-xs,.edge.lw-xs{stroke-width:1} .wall.lw-s,.edge.lw-s{stroke-width:1.5} .wall.lw-m,.edge.lw-m{stroke-width:3} .wall.lw-l,.edge.lw-l{stroke-width:5} .wall.lw-xl,.edge.lw-xl{stroke-width:7}
+.wall-sc.lw-xs,.edge-sc.lw-xs{stroke-width:.7} .wall-sc.lw-s,.edge-sc.lw-s{stroke-width:1} .wall-sc.lw-m,.edge-sc.lw-m{stroke-width:2} .wall-sc.lw-l,.edge-sc.lw-l{stroke-width:3.4} .wall-sc.lw-xl,.edge-sc.lw-xl{stroke-width:4.6}
+/* riquadro dello strumento (come Freeform): spessore, colore, tipo di linea */
+.penpop{position:fixed;z-index:60;width:min(360px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--rule);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:12px 14px 14px}
+.pp-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.pp-head b{font-size:16px}
+.pp-head span{color:var(--ink-3);font-size:13px;flex:1}
+.pp-lbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:10px 0 6px}
+.pp-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pp-opt{width:48px;height:44px;border:0;border-radius:12px;background:none;display:grid;place-items:center;padding:0;position:relative;color:var(--ink)}
+.pp-opt svg{width:36px;height:36px;overflow:visible}
+.pp-opt[aria-pressed="true"]{background:var(--chip);box-shadow:inset 0 0 0 2px var(--anthracite)}
+.pp-opt .pp-a{position:absolute;right:3px;bottom:1px;font:700 10px var(--font-ui);color:var(--ink-3)}
+.pp-opt.wide{width:auto;padding:0 10px;font-weight:600;font-size:13px;gap:6px;grid-auto-flow:column}
+.pp-opt.wide svg{width:30px;height:12px}
+.pp-dot{width:34px;height:34px;border-radius:50%;border:0;padding:0;margin:3px}
+.pp-dot[aria-pressed="true"]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--anthracite)}
+.pp-dot.auto{background:var(--ink)}
+.pp-range{width:100%;height:34px;-webkit-appearance:none;appearance:none;border-radius:17px;margin:0;padding:0 4px;border:1px solid var(--rule)}
+.pp-range::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:var(--panel);border:3px solid var(--anthracite);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.pp-range::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:var(--panel);border:3px solid var(--anthracite)}
+.pp-note{margin:10px 0 0;font-size:13px;color:var(--ink-2);line-height:1.35}
+.pen-chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--rule);background:var(--panel);border-radius:var(--r-sm);padding:4px 10px;min-height:40px;font-weight:600;color:var(--ink-2)}
+.pen-chip svg{width:34px;height:14px;overflow:visible}
 .edge-sc{stroke:var(--ink-2);stroke-width:1.3;fill:none}
 .est-sc{stroke:var(--ink-3);stroke-width:1.3;stroke-dasharray:6 5;fill:none}
 .wall-sc.lt-dash{stroke-dasharray:9 6;stroke-linecap:butt} .wall-sc.lt-dashdot{stroke-dasharray:12 5 2 5;stroke-linecap:butt}
@@ -152,8 +174,14 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .swatch i{display:block;width:22px;height:4px;background:var(--ink)}
 .swatch[aria-pressed="true"]{border-color:var(--anthracite);box-shadow:inset 0 -3px 0 var(--accent)}
 .swatch.auto i{background:linear-gradient(90deg,var(--ink) 50%,var(--ink-3) 50%)}
+.swatch.custom{position:relative;background:conic-gradient(from 90deg,#f33,#fc3,#3c3,#3cf,#36f,#c3f,#f33);border-color:var(--rule)}
+.swatch.custom i{width:22px;height:22px;border-radius:50%;background:var(--panel);box-shadow:0 0 0 2px var(--panel)}
+.swatch.custom input,.pp-dot.custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.swatch.custom[aria-pressed="true"]{border-color:var(--anthracite);box-shadow:inset 0 -3px 0 var(--accent)}
+.pp-dot.custom{position:relative;background:conic-gradient(from 90deg,#f33,#fc3,#3c3,#3cf,#36f,#c3f,#f33);display:inline-grid;place-items:center}
+.pp-dot.custom i{width:16px;height:16px;border-radius:50%;background:var(--panel)}
 .tool{line-height:1.1;text-align:center}
-.hint .seg{pointer-events:auto}
+.hint .seg,.hint .pen-chip{pointer-events:auto}
 .hint .seg button{min-height:34px;padding:4px 10px;font-size:13px}
 .pt{stroke-width:2.2}
 .pt.none{fill:var(--sheet);stroke:var(--ink-3)}
@@ -181,9 +209,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .hchips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .hchips button{border:1.5px solid var(--rule);background:var(--panel);border-radius:var(--r-sm);padding:4px 10px;min-height:34px;font-weight:600;color:var(--ink-2)}
 .hchips button[aria-pressed="true"]{border-color:var(--foro);color:var(--ink)}
-.mark{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:.42}
-.mark.sel{stroke-opacity:.62}
-.mk-giallo{stroke:#F5C800} .mk-verde{stroke:#2FD07A} .mk-rosa{stroke:#FF4FA0} .mk-azzurro{stroke:#2EA6FF}
+.mark{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mk-sw{width:38px;height:34px;border-radius:var(--r-sm);border:1.5px solid var(--rule);background:var(--panel);display:inline-grid;place-items:center;padding:0}
 .mk-sw i{display:block;width:22px;height:10px;border-radius:3px;opacity:.75}
 .mk-sw[aria-pressed="true"]{border-color:var(--anthracite);box-shadow:inset 0 -3px 0 var(--accent)}
@@ -204,6 +230,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .hbox rect{fill:var(--sheet);stroke:var(--height);stroke-width:1.5}
 .hbox text{fill:var(--height);font:500 14px var(--font-num)}
 .hbox.sel rect{stroke-width:3}
+.hbox[style*="--hc"] rect{stroke:var(--hc)} .hbox[style*="--hc"] text{fill:var(--hc)}
 .hbox.est rect{stroke-dasharray:4 3}
 .note{fill:var(--ink-2);font:600 13px var(--font-ui);letter-spacing:.06em}
 .note.sel{fill:var(--accent)}
@@ -429,6 +456,7 @@ html.standalone body::before{content:"";position:fixed;inset:0 0 auto;height:cal
       <div class="pane-tag">Schizzo</div>
       <div class="pane-tools"><button class="btn" id="fitBtn" type="button">Adatta</button></div>
       <div class="hint" id="hint"></div>
+      <div class="penpop" id="penPop" hidden role="dialog" aria-label="Stile dello strumento"></div>
     </section>
     <section class="pane scale" aria-label="Disegno in scala">
       <svg id="sc" role="img" aria-label="Disegno in scala"></svg>
@@ -485,6 +513,15 @@ const IDX = 'btsr.index', LAST = 'btsr.last', SETK = 'btsr.settings', SK = id =>
 let settings = Object.assign({ units: 'cm', tol: 0.5, sysKeyboard: false, withMeasures: true, view: 'sketch', osnap: true }, store.get(SETK) || {});
 if (settings.view !== 'scale') settings.view = 'sketch';
 const saveSettings = () => store.set(SETK, settings);
+const PEN_TOOLS = new Set(['muro', 'linea', 'evid']);
+function pen(tool) {
+  settings.pen = settings.pen || {};
+  const d = tool === 'evid' ? { c: 'giallo', w: 'l', a: 0.42 } : { lw: '', col: '', lt: '' };
+  settings.pen[tool] = Object.assign(d, settings.pen[tool] || {});
+  return settings.pen[tool];
+}
+// stile da dare ai tratti nuovi di Muro o Linea
+function penSeg(kind) { const q = pen(kind), o = {}; if (q.lw && LW[q.lw]) o.lw = q.lw; if (q.col) o.col = q.col; if (q.lt) o.lt = q.lt; return o; }
 
 /* =================================================================== stato */
 let S = null;          // rilievo corrente
@@ -895,9 +932,31 @@ const segStyle = g => { const o = {}; for (const k of SEG_STYLE) if (g[k]) o[k] 
 const segLt = g => g.lt || (g.grezzo ? 'dash' : 'cont');
 const segCls = g => ' lt-' + segLt(g) + (g.col ? ' c-' + g.col : '') + (g.lw ? ' lw-' + g.lw : '');
 // spessore scelto per il tratto: s sottile, m medio, l spesso (vuoto = automatico: muro più spesso della linea)
-const LW = { s: { t: 'Sottile', pdf: 0.2, dxf: 20 }, m: { t: 'Medio', pdf: 0.4, dxf: 40 }, l: { t: 'Spesso', pdf: 0.7, dxf: 70 } };
-const aciOf = k => (k && COLORS.find(c => c[0] === k)?.[2]) || null;
-const COLORS = [['', 'Automatico', null], ['grigio', 'Grigio', 8], ['rosso', 'Rosso', 1], ['blu', 'Blu', 5], ['verde', 'Verde', 3], ['arancio', 'Arancio', 30]];
+const LW = { xs: { t: 'Molto sottile', px: 1, pdf: 0.13, dxf: 13 }, s: { t: 'Sottile', px: 1.5, pdf: 0.2, dxf: 20 }, m: { t: 'Medio', px: 3, pdf: 0.4, dxf: 40 }, l: { t: 'Spesso', px: 5, pdf: 0.7, dxf: 70 }, xl: { t: 'Molto spesso', px: 7, pdf: 1.0, dxf: 100 } };
+const LT = { cont: ['Continuo', ''], dash: ['Tratteggiato', '7 4'], dashdot: ['Tratto e punto', '9 3 2 3'] };
+const aciOf = k => colDXF(k);
+const COLORS = [['', 'Automatico', null], ['grigio', 'Grigio', 8], ['rosso', 'Rosso', 1], ['arancio', 'Arancio', 30], ['giallo', 'Giallo', 2], ['verde', 'Verde', 3], ['azzurro', 'Azzurro', 4], ['blu', 'Blu', 5], ['viola', 'Viola', 200], ['magenta', 'Magenta', 6], ['marrone', 'Marrone', 32]];
+const COLRGB = { grigio: [140, 140, 138], rosso: [196, 43, 28], arancio: [199, 106, 0], giallo: [201, 161, 0], verde: [19, 138, 74], azzurro: [14, 155, 184], blu: [29, 84, 192], viola: [123, 63, 181], magenta: [194, 24, 142], marrone: [139, 90, 43] };
+// un colore è un nome della tavolozza oppure un #rrggbb scelto con la ruota dei colori
+const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
+const hexRGB = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const colCss = c => !c ? 'var(--ink)' : isHex(c) ? c : `var(--c-${c})`;
+const colRGB = c => isHex(c) ? hexRGB(c) : COLRGB[c];
+const colName = c => isHex(c) ? 'Colore scelto' : (COLORS.find(o => o[0] === c)?.[1] || '');
+const ACI_RGB = [[1, 255, 0, 0], [2, 255, 255, 0], [3, 0, 255, 0], [4, 0, 255, 255], [5, 0, 0, 255], [6, 255, 0, 255], [8, 128, 128, 128], [9, 192, 192, 192], [30, 255, 127, 0], [32, 165, 82, 0], [200, 127, 0, 255], [250, 51, 51, 51], [7, 0, 0, 0]];
+// DXF: tavolozza = indice AutoCAD; colore scelto = colore vero (RGB) con l'indice più vicino di riserva
+function colDXF(c) {
+  if (!c) return null;
+  if (!isHex(c)) return COLORS.find(o => o[0] === c)?.[2] || null;
+  const [r, g, b] = hexRGB(c); let best = ACI_RGB[0], bd = Infinity;
+  for (const q of ACI_RGB) { const d = (q[1] - r) ** 2 + (q[2] - g) ** 2 + (q[3] - b) ** 2; if (d < bd) { bd = d; best = q; } }
+  return { aci: best[0], tc: (r << 16) | (g << 8) | b };
+}
+// riga di colori per i pannelli: tavolozza + "altro colore" (ruota di iPad)
+function swatchesHTML(cur, act) {
+  return COLORS.map(([k, t]) => `<button type="button" class="swatch${k ? '' : ' auto'}" data-act="${act}" data-v="${k}" aria-pressed="${(cur || '') === k}" aria-label="${t}" title="${t}"><i style="${k ? `background:var(--c-${k})` : ''}"></i></button>`).join('')
+    + `<label class="swatch custom" title="Altro colore" aria-pressed="${isHex(cur)}"><input type="color" data-colx="${act}" value="${isHex(cur) ? cur : '#3a7bd5'}" aria-label="Altro colore"><i style="${isHex(cur) ? `background:${cur}` : ''}"></i></label>`;
+}
 function segExists(a, b) { return S.segs.some(g => (g.a === a && g.b === b) || (g.a === b && g.b === a)); }
 function insertOnSeg(segId, w) {
   const g = M.G.get(segId); const A = P(g.a), B = P(g.b);
@@ -923,12 +982,27 @@ function straighten(a, w) {
 
 /* =================================================================== hit test (schermo) */
 // evidenziatore: tratto largo e trasparente; lo spessore è in unità dello schizzo, così segue lo zoom
-const MARK_COL = { giallo: ['Giallo', '#F5C800', [245, 200, 0]], verde: ['Verde', '#2FD07A', [47, 208, 122]], rosa: ['Rosa', '#FF4FA0', [255, 79, 160]], azzurro: ['Azzurro', '#2EA6FF', [46, 166, 255]] };
-const MARK_W = { fine: ['Fine', 10], largo: ['Largo', 24] };
-function markSVG(pts, w, col, cls) {
+const MARK_COL = { giallo: ['Giallo', '#F5C800', [245, 200, 0]], arancio: ['Arancio', '#FF9A1F', [255, 154, 31]], rosso: ['Rosso', '#FF4A4A', [255, 74, 74]], rosa: ['Rosa', '#FF4FA0', [255, 79, 160]], viola: ['Viola', '#A66CFF', [166, 108, 255]], azzurro: ['Azzurro', '#2EA6FF', [46, 166, 255]], verde: ['Verde', '#2FD07A', [47, 208, 122]], lime: ['Lime', '#B4E01E', [180, 224, 30]], grigio: ['Grigio', '#9A9A98', [154, 154, 152]] };
+const markHex = c => isHex(c) ? c : (MARK_COL[c] || MARK_COL.giallo)[1];
+const markRGB = c => isHex(c) ? hexRGB(c) : (MARK_COL[c] || MARK_COL.giallo)[2];
+const MARK_W = { xs: ['Molto fine', 6], s: ['Fine', 10], m: ['Medio', 16], l: ['Largo', 24], xl: ['Molto largo', 36] };
+// ricciolo d'anteprima, come in Freeform
+const SQUIG = 'M5 25 C 8 9, 15 7, 16 17 S 24 30, 31 10';
+const colVar = c => colCss(c);
+function squig(w, color, dash, op) { return `<svg viewBox="0 0 36 36" aria-hidden="true"><path d="${SQUIG}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="${dash ? 'butt' : 'round'}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ''}${op != null ? ` stroke-opacity="${op}"` : ''}/></svg>`; }
+function lineSample(w, color, dash, op) { return `<svg viewBox="0 0 34 14" aria-hidden="true"><path d="M2 7 H32" stroke="${color}" stroke-width="${w}" stroke-linecap="${dash ? 'butt' : 'round'}"${dash ? ` stroke-dasharray="${dash}"` : ''}${op != null ? ` stroke-opacity="${op}"` : ''}/></svg>`; }
+const autoLw = kind => kind === 'muro' ? 3 : 1.8;
+// spessori come riccioli; act = azione dei pulsanti (penlw nel riquadro, lw nel pannello del tratto)
+function lwOptsHTML(cur, act, kind, col) {
+  const dash = '';   // l'anteprima dello spessore è sempre continua, il tipo di linea si sceglie sotto
+  return `<button type="button" class="pp-opt" data-act="${act}" data-v="" aria-pressed="${!cur}" aria-label="Automatico" title="Automatico">${squig(autoLw(kind) * 1.1, colVar(col), dash)}<span class="pp-a">A</span></button>`
+    + Object.entries(LW).map(([k, o]) => `<button type="button" class="pp-opt" data-act="${act}" data-v="${k}" aria-pressed="${cur === k}" aria-label="${o.t}" title="${o.t}">${squig(Math.max(1, o.px * 1.1), colVar(col), dash)}</button>`).join('');
+}
+function markSVG(pts, w, col, cls, a) {
   if (!pts.length) return '';
   const d = pts.length === 1 ? `M ${pts[0][0]} ${pts[0][1]} l 0.01 0` : 'M ' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' L ');
-  return `<path class="mark mk-${col}${cls}" d="${d}" stroke-width="${Math.max(2, w).toFixed(1)}"/>`;
+  const op = Math.min(0.9, (a ?? 0.42) + (cls.includes('sel') ? 0.2 : 0));
+  return `<path class="mark${cls}" d="${d}" stroke-width="${Math.max(2, w).toFixed(1)}" style="stroke:${markHex(col)};stroke-opacity:${op}"/>`;
 }
 // freccia di salita: pallino all'inizio, freccia all'arrivo, numero dei gradini a metà linea
 function polyMid(pts) {
@@ -1025,14 +1099,14 @@ function renderSketch() {
     }
   }
   // evidenziatore (sotto a tutto il resto)
-  for (const mk of (S.marks || [])) o += markSVG(mk.pts.map(q => skToScreen(q.x, q.y)), mk.w * v.k, mk.c, ui.sel?.type === 'mark' && ui.sel.id === mk.id ? ' sel' : '');
-  if (ui.markDraft) o += markSVG(ui.markDraft.pts.map(q => skToScreen(q.x, q.y)), ui.markDraft.w * v.k, ui.markDraft.c, '');
+  for (const mk of (S.marks || [])) o += markSVG(mk.pts.map(q => skToScreen(q.x, q.y)), mk.w * v.k, mk.c, ui.sel?.type === 'mark' && ui.sel.id === mk.id ? ' sel' : '', mk.a);
+  if (ui.markDraft) o += markSVG(ui.markDraft.pts.map(q => skToScreen(q.x, q.y)), ui.markDraft.w * v.k, ui.markDraft.c, '', ui.markDraft.a);
   // muri e linee
   for (const g of S.segs) {
     const A = P(g.a), B = P(g.b); if (!A || !B) continue;
     const [ax, ay] = skToScreen(A.x, A.y), [bx, by] = skToScreen(B.x, B.y);
     const sel = ui.sel?.type === 'seg' && ui.sel.id === g.id ? ' sel' : '';
-    o += `<line class="${g.kind === 'muro' ? 'wall' : 'edge'}${segCls(g)}${sel}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
+    o += `<line class="${g.kind === 'muro' ? 'wall' : 'edge'}${segCls(g)}${sel}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"${g.col ? ` style="stroke:${colCss(g.col)}"` : ''}/>`;
   }
   if (ui.aim) {
     const a = ui.aim, sn = a.snap; const [tx, ty] = sn ? skToScreen(sn.x, sn.y) : [a.sx, a.sy];
@@ -1062,7 +1136,7 @@ function renderSketch() {
   for (const h of S.heights) {
     const [x, y] = skToScreen(h.x, h.y); const s = h.v == null ? '?' : fmtSup(h.v); const w = boxW(s);
     const sel = ui.sel?.type === 'height' && ui.sel.id === h.id ? ' sel' : '';
-    o += `<g class="hbox${sel}${h.col ? ' k-' + h.col : ''}"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="2"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(s)}</text></g>`;
+    o += `<g class="hbox${sel}"${h.col ? ` style="--hc:${colCss(h.col)}"` : ''}><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="2"/><text x="${x}" y="${y + 5}" text-anchor="middle">${esc(s)}</text></g>`;
   }
   for (const t of S.labels) {
     const [x, y] = skToScreen(t.x, t.y);
@@ -1139,20 +1213,20 @@ function measureLabels(p, x, y) {
   const xl = (m, chk) => {
     if ((p.ref || p.lx || p.lx2) && m && m.d === 0) return;
     const s = lineSide(p, m, 'v', x, y); if (!s) return;
-    const l = M.L.get(m.ref), c = p.mcol ? 'k-' + p.mcol : l.color === 'r' ? 'r' : 'g';
+    const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g', ks = p.mcol ? ` style="stroke:${colCss(p.mcol)}"` : '', kf = p.mcol ? ` style="fill:${colCss(p.mcol)}"` : '';
     const oy = (chk ? -offY : offY) * 11;
     const x0 = x + s * holeHalf(p, m)[0], x1 = x0 + s * 7, y1 = y + oy, x2 = x1 + s * L;
-    o += `<path class="ld ${c}" d="M ${x0} ${y} L ${x1} ${y1} H ${x2}"/>`;
-    o += `<text class="mv ${c}" x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + 15}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
+    o += `<path class="ld ${c}" d="M ${x0} ${y} L ${x1} ${y1} H ${x2}"${ks}/>`;
+    o += `<text class="mv ${c}"${kf} x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + 15}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   const yl = (m, chk) => {
     if ((p.ref || p.lx || p.lx2) && m && m.d === 0) return;
     const s = lineSide(p, m, 'h', x, y); if (!s) return;
-    const l = M.L.get(m.ref), c = p.mcol ? 'k-' + p.mcol : l.color === 'r' ? 'r' : 'g';
+    const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g', ks = p.mcol ? ` style="stroke:${colCss(p.mcol)}"` : '', kf = p.mcol ? ` style="fill:${colCss(p.mcol)}"` : '';
     const ox = (chk ? -offX : offX) * 11;
     const y0 = y + s * holeHalf(p, m)[1], x1 = x + ox, y1 = y0 + s * 7, y2 = y1 + s * L;
-    o += `<path class="ld ${c}" d="M ${x} ${y0} L ${x1} ${y1} V ${y2}"/>`;
-    o += `<text class="mv ${c}" transform="translate(${ox > 0 ? x1 + 3 : x1 - 3} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" dy="${ox > 0 ? '0.8em' : '-0.25em'}">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
+    o += `<path class="ld ${c}" d="M ${x} ${y0} L ${x1} ${y1} V ${y2}"${ks}/>`;
+    o += `<text class="mv ${c}"${kf} transform="translate(${ox > 0 ? x1 + 3 : x1 - 3} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" dy="${ox > 0 ? '0.8em' : '-0.25em'}">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   xl(p.mx, false); yl(p.my, false); xl(p.cx, true); yl(p.cy, true);
   if (p.ma && p.ma.d != null) {
@@ -1215,7 +1289,7 @@ function renderScale() {
     else { const [, y] = scToScreen(0, off); o += `<line class="laser ${l.color}" x1="0" y1="${y}" x2="${W}" y2="${y}"/><g class="ltag ${l.color}"><rect x="${W - 46}" y="${y - 9}" width="36" height="18" rx="5"/><text x="${W - 28}" y="${y + 4}" text-anchor="middle">${esc(l.name)}</text></g>`; }
   }
   // evidenziatore (posizione stimata dallo schizzo)
-  if (R.aff) { const sc = affScale(); for (const mk of (S.marks || [])) o += markSVG(mk.pts.map(q => { const r = R.aff(q.x, q.y); return scToScreen(r.X, r.Y); }), mk.w * sc * v.k, mk.c, ''); }
+  if (R.aff) { const sc = affScale(); for (const mk of (S.marks || [])) o += markSVG(mk.pts.map(q => { const r = R.aff(q.x, q.y); return scToScreen(r.X, r.Y); }), mk.w * sc * v.k, mk.c, '', mk.a); }
   // muri, linee, lunghezze
   const solid = r => r && ['ok', 'derived', 'check'].includes(r.st) && !r.estimated;
   for (const g of S.segs) {
@@ -1223,7 +1297,7 @@ function renderScale() {
     if (!knownXY(ra) || !knownXY(rb)) continue;
     const [ax, ay] = scToScreen(ra.X, ra.Y), [bx, by] = scToScreen(rb.X, rb.Y);
     const ok = solid(ra) && solid(rb), drawn = onWall(ra) && onWall(rb);
-    o += `<line class="${drawn ? (g.kind === 'muro' ? 'wall-sc' : 'edge-sc') + segCls(g) : 'est-sc'}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"/>`;
+    o += `<line class="${drawn ? (g.kind === 'muro' ? 'wall-sc' : 'edge-sc') + segCls(g) : 'est-sc'}" x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}"${drawn && g.col ? ` style="stroke:${colCss(g.col)}"` : ''}/>`;
     if (ok) {
       const L = Math.hypot(rb.X - ra.X, rb.Y - ra.Y);
       const sl = Math.hypot(bx - ax, by - ay);
@@ -1239,7 +1313,7 @@ function renderScale() {
   // senso di salita (posizione stimata dallo schizzo)
   if (R.aff) for (const st of (S.stairs || [])) o += stairSVG(st.pts.map(q => { const r = R.aff(q.x, q.y); return scToScreen(r.X, r.Y); }), st.n, '');
   // quote e testi (posizione stimata)
-  for (const h of S.heights) { const q = R.hpos.get(h.id); if (!q) continue; const [x, y] = scToScreen(q.X, q.Y); const s = h.v == null ? '?' : fmt(h.v); const w = boxW(s) - 8; o += `<g class="hbox est"><rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="font-size:12.5px">${esc(s)}</text></g>`; }
+  for (const h of S.heights) { const q = R.hpos.get(h.id); if (!q) continue; const [x, y] = scToScreen(q.X, q.Y); const s = h.v == null ? '?' : fmt(h.v); const w = boxW(s) - 8; o += `<g class="hbox est"${h.col ? ` style="--hc:${colCss(h.col)}"` : ''}><rect x="${x - w / 2}" y="${y - 12}" width="${w}" height="24" rx="2"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="font-size:12.5px">${esc(s)}</text></g>`; }
   if (v.k >= 0.5) for (const t of S.labels) { const q = R.hpos.get(t.id); if (!q) continue; const [x, y] = scToScreen(q.X, q.Y); o += `<text class="note" x="${x}" y="${y + 4}" text-anchor="middle">${esc(t.t)}</text>`; }
   // punti
   for (const p of S.points) {
@@ -1295,7 +1369,7 @@ const HINTS = {
   quota: 'Tocca dove hai letto la quota dal piano laser: compare il riquadro del punto quota.',
   foro: 'Tocca dove c’è il foro (rubinetto, presa, scarico). Misura dalle linee laser al quadrante del foro (o al centro), poi scrivi il diametro o i lati.',
   nota: 'Tocca per scrivere un’annotazione sullo schizzo.',
-  evid: 'Passa sopra lo schizzo come con un evidenziatore. Due dita per spostare la vista.',
+  evid: 'Passa sopra lo schizzo come con un evidenziatore. Due dita per spostare la vista. Tocca di nuovo Evidenzia per colore e spessore.',
   salita: 'Tocca i punti della linea di salita, dal primo gradino all’arrivo (anche con le curve della rampa). Poi scrivi il numero di gradini.',
   select: 'Tocca un muro per cambiarne stato (finito o grezzo), tratto e colore. Trascina punti, punti quota e testi per riordinare lo schizzo.',
   cancella: 'Tocca un punto, un muro, un punto quota o un testo per cancellarlo. Se sbagli, tocca Annulla.'
@@ -1305,11 +1379,44 @@ function renderHint() {
   let s = `<span>${esc(HINTS[ui.tool] || '')}</span>`;
   if ((ui.tool === 'muro' || ui.tool === 'linea') && ui.chain) s = `<span><b>Catena aperta dal punto ${P(ui.chain)?.n ?? ''}.</b> Continua a toccare o chiudi.</span><button class="btn" type="button" data-act="endchain">Fine</button>`;
   if (ui.tool === 'salita' && ui.stairDraft && ui.stairDraft.length) s = `<span><b>Linea di salita: ${ui.stairDraft.length} ${ui.stairDraft.length === 1 ? 'punto' : 'punti'}.</b> Continua fino all’arrivo, poi Fine.</span><button class="btn primary" type="button" data-act="endstair">Fine</button><button class="btn" type="button" data-act="cancelstair">Annulla</button>`;
-  if (ui.tool === 'evid') s += `<div class="seg" role="group" aria-label="Colore">${Object.entries(MARK_COL).map(([k, c]) => `<button type="button" class="mk-sw" data-act="markcol" data-v="${k}" aria-pressed="${(ui.markCol || 'giallo') === k}" aria-label="${c[0]}" title="${c[0]}"><i style="background:${c[1]}"></i></button>`).join('')}</div><div class="seg" role="group" aria-label="Spessore">${Object.entries(MARK_W).map(([k, c]) => `<button type="button" data-act="markw" data-v="${k}" aria-pressed="${(ui.markW || 'largo') === k}">${c[0]}</button>`).join('')}</div>`;
+  if (PEN_TOOLS.has(ui.tool)) s += penChip(ui.tool);
   if (ui.tool === 'muro' || ui.tool === 'linea') s += `<div class="seg" role="group" aria-label="Stato dei tratti nuovi"><button type="button" data-act="drawgrezzo" data-v="0" aria-pressed="${!ui.drawGrezzo}">Finito</button><button type="button" data-act="drawgrezzo" data-v="1" aria-pressed="${!!ui.drawGrezzo}">Grezzo</button></div>`;
   h.innerHTML = s;
 }
 function render() { renderSketch(); renderScale(); renderTop(); }
+const TOOL_NAME = { muro: 'Muro', linea: 'Linea', evid: 'Evidenzia' };
+function renderPenPop() {
+  const el = $('#penPop'), t = ui.penOpen;
+  if (!t || !PEN_TOOLS.has(t) || ui.tool !== t) { el.hidden = true; el.innerHTML = ''; return; }
+  let h = `<div class="pp-head"><b>${TOOL_NAME[t]}</b><span>${t === 'evid' ? 'tratti nuovi' : 'tratti nuovi'}</span><button type="button" class="x-btn" data-act="penclose" aria-label="Chiudi">×</button></div>`;
+  if (t === 'evid') {
+    const q = pen('evid'), hex = markHex(q.c);
+    h += `<div class="pp-lbl">Spessore</div><div class="pp-row">${Object.entries(MARK_W).map(([k, o]) => `<button type="button" class="pp-opt" data-act="penw" data-v="${k}" aria-pressed="${q.w === k}" aria-label="${o[0]}" title="${o[0]}">${squig(Math.max(2, o[1] / 3), hex, '', Math.min(0.9, q.a + 0.15))}</button>`).join('')}</div>`;
+    h += `<div class="pp-lbl">Colore</div><div class="pp-row">${Object.entries(MARK_COL).map(([k, c]) => `<button type="button" class="pp-dot" data-act="penc" data-v="${k}" aria-pressed="${q.c === k}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('')}<label class="pp-dot custom" title="Altro colore" aria-pressed="${isHex(q.c)}"><input type="color" data-penx="evid" value="${isHex(q.c) ? q.c : '#ffd400'}" aria-label="Altro colore"><i style="${isHex(q.c) ? `background:${q.c}` : ''}"></i></label></div>`;
+    h += `<div class="pp-lbl">Intensità</div><input type="range" class="pp-range" id="penOp" min="15" max="85" step="5" value="${Math.round(q.a * 100)}" aria-label="Intensità" style="background:linear-gradient(90deg, transparent, ${hex})">`;
+    h += `<p class="pp-note">Vale per i tratti che fai da adesso. Un tratto già fatto: Seleziona, toccalo e cambia il colore.</p>`;
+  } else {
+    const q = pen(t), dash = q.lt && LT[q.lt] ? LT[q.lt][1] : '';
+    h += `<div class="pp-lbl">Spessore</div><div class="pp-row">${lwOptsHTML(q.lw, 'penlw', t, q.col, q.lt)}</div>`;
+    h += `<div class="pp-lbl">Colore</div><div class="pp-row">${COLORS.map(([k, n]) => `<button type="button" class="pp-dot${k ? '' : ' auto'}" data-act="pencol" data-v="${k}" aria-pressed="${q.col === k}" aria-label="${n}" title="${n}"${k ? ` style="background:var(--c-${k})"` : ''}></button>`).join('')}<label class="pp-dot custom" title="Altro colore" aria-pressed="${isHex(q.col)}"><input type="color" data-penx="${t}" value="${isHex(q.col) ? q.col : '#3a7bd5'}" aria-label="Altro colore"><i style="${isHex(q.col) ? `background:${q.col}` : ''}"></i></label></div>`;
+    const lw = q.lw && LW[q.lw] ? LW[q.lw].px : autoLw(t);
+    h += `<div class="pp-lbl">Tipo di linea</div><div class="pp-row"><button type="button" class="pp-opt wide" data-act="penlt" data-v="" aria-pressed="${!q.lt}">Automatico</button>${Object.entries(LT).map(([k, o]) => `<button type="button" class="pp-opt wide" data-act="penlt" data-v="${k}" aria-pressed="${q.lt === k}" aria-label="${o[0]}" title="${o[0]}">${lineSample(Math.min(lw, 5), colVar(q.col), o[1])}</button>`).join('')}</div>`;
+    h += `<div class="pp-lbl">Stato</div><div class="pp-row"><button type="button" class="pp-opt wide" data-act="pengrezzo" data-v="0" aria-pressed="${!ui.drawGrezzo}">Finito</button><button type="button" class="pp-opt wide" data-act="pengrezzo" data-v="1" aria-pressed="${!!ui.drawGrezzo}">${lineSample(Math.min(lw, 5), colVar(q.col), LT.dash[1])}Grezzo</button></div>`;
+    h += `<p class="pp-note">“Automatico” lascia lo stile normale (il grezzo tratteggiato). Vale per i tratti che disegni da adesso; un tratto già fatto si cambia con Seleziona.</p>`;
+    void dash;
+  }
+  el.innerHTML = h; el.hidden = false;
+  // accanto al pulsante dello strumento
+  const btn = document.querySelector(`.tool[data-tool="${t}"]`), r = btn ? btn.getBoundingClientRect() : { right: 90, top: 120 };
+  const W = el.offsetWidth, H = el.offsetHeight, vw = window.innerWidth, vh = window.innerHeight;
+  el.style.left = Math.max(12, Math.min(r.right + 10, vw - W - 12)) + 'px';
+  el.style.top = Math.max(12, Math.min(r.top - 10, vh - H - 12)) + 'px';
+}
+function penChip(t) {
+  if (t === 'evid') { const q = pen('evid'), hex = markHex(q.c); return `<button type="button" class="pen-chip" data-act="penopen">${lineSample(Math.min(12, (MARK_W[q.w] || MARK_W.l)[1] / 2.2), hex, '', q.a + 0.15)}Stile</button>`; }
+  const q = pen(t), lw = q.lw && LW[q.lw] ? LW[q.lw].px : autoLw(t);
+  return `<button type="button" class="pen-chip" data-act="penopen">${lineSample(Math.min(lw, 6), colVar(q.col), q.lt && LT[q.lt] ? LT[q.lt][1] : (ui.drawGrezzo ? LT.dash[1] : ''))}Stile</button>`;
+}
 
 /* =================================================================== pannello */
 function select(type, id, opts = {}) {
@@ -1420,7 +1527,7 @@ function renderPanel() {
     h += `<div class="result full" id="ptResult"></div>`;
     const nearL = p.hole || p.ref ? [] : S.lasers.filter(l => !onLasers(p).some(o => o.dir === l.dir) && R.off.get(l.id) != null && Math.abs((l.dir === 'v' ? p.x : p.y) - l.pos) * ui.sk.k < 14);
     h += `<div class="row-actions full" style="flex-direction:column;align-items:flex-start;gap:0">${nearL.map(l => `<button type="button" class="linkbtn" data-act="setlx" data-id="${l.id}">+ Il punto è sulla linea ${esc(l.name)} (distanza 0)</button>`).join('')}${p.cx ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cx">+ Verifica X da un’altra linea</button>'}${p.cy ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cy">+ Verifica Y da un’altra linea</button>'}${p.ma || p.hole ? '' : '<button type="button" class="linkbtn" data-act="addalong">+ Distanza lungo il muro da un punto</button>'}${(p.cr || []).length < 2 && !p.ref ? '<button type="button" class="linkbtn" data-act="addcirc">+ Misura inclinata (cerchio)</button>' : ''}</div>`;
-    h += `<div class="field full"><label>Colore delle misure</label><div class="swatches">${COLORS.map(([k, t]) => `<button type="button" class="swatch${k ? '' : ' auto'}" data-act="mcol" data-v="${k}" aria-pressed="${(p.mcol || '') === k}" aria-label="${t}" title="${t}"><i style="${k ? `background:var(--c-${k})` : ''}"></i></button>`).join('')}</div><button type="button" class="linkbtn" data-act="mcolall">Usa questo colore per le misure di tutti i punti</button></div>`;
+    h += `<div class="field full"><label>Colore delle misure</label><div class="swatches">${swatchesHTML(p.mcol, 'mcol')}</div><button type="button" class="linkbtn" data-act="mcolall">Usa questo colore per le misure di tutti i punti</button></div>`;
     h += confirmBtn('delpoint', p.hole ? 'Elimina foro' : 'Elimina punto');
   } else if (sel.type === 'laser') {
     const l = M.L.get(sel.id); if (!l) { closePanel(); return; }
@@ -1447,12 +1554,12 @@ function renderPanel() {
     h += `<p class="note-p full">Distanza dal piano laser alla superficie, come nei riquadri rossi.</p>`;
     h += `<div class="mrow full active" data-row="h"><div class="ax">h</div><div class="refs"><span class="unit">dal piano laser</span></div><span></span><div>${numInput('h', q.v)}</div><span></span></div>`;
     h += keypadHTML();
-    h += `<div class="field full"><label>Colore</label><div class="swatches">${COLORS.map(([k, t]) => `<button type="button" class="swatch${k ? '' : ' auto'}" data-act="hcol" data-v="${k}" aria-pressed="${(q.col || '') === k}" aria-label="${t}" title="${t}"><i style="${k ? `background:var(--c-${k})` : ''}"></i></button>`).join('')}</div><button type="button" class="linkbtn" data-act="hcolall">Usa questo colore per tutti i punti quota</button></div>`;
+    h += `<div class="field full"><label>Colore</label><div class="swatches">${swatchesHTML(q.col, 'hcol')}</div><button type="button" class="linkbtn" data-act="hcolall">Usa questo colore per tutti i punti quota</button></div>`;
     h += confirmBtn('delheight', 'Elimina punto quota');
   } else if (sel.type === 'mark') {
     const mk = M.MK.get(sel.id); if (!mk) { closePanel(); return; }
-    h += head('Evidenziatore', MARK_COL[mk.c]?.[0] || 'Tratto');
-    h += `<div class="field full"><label>Colore</label><div class="swatches">${Object.entries(MARK_COL).map(([k, c]) => `<button type="button" class="mk-sw" data-act="mkcol" data-v="${k}" aria-pressed="${mk.c === k}" aria-label="${c[0]}" title="${c[0]}"><i style="background:${c[1]}"></i></button>`).join('')}</div></div>`;
+    h += head('Evidenziatore', isHex(mk.c) ? 'Colore scelto' : MARK_COL[mk.c]?.[0] || 'Tratto');
+    h += `<div class="field full"><label>Colore</label><div class="swatches">${Object.entries(MARK_COL).map(([k, c]) => `<button type="button" class="mk-sw" data-act="mkcol" data-v="${k}" aria-pressed="${mk.c === k}" aria-label="${c[0]}" title="${c[0]}"><i style="background:${c[1]}"></i></button>`).join('')}<label class="swatch custom" title="Altro colore" aria-pressed="${isHex(mk.c)}"><input type="color" data-colx="mkcol" value="${isHex(mk.c) ? mk.c : '#ffd400'}" aria-label="Altro colore"><i style="${isHex(mk.c) ? `background:${mk.c}` : ''}"></i></label></div></div>`;
     h += `<p class="note-p full">Con Seleziona lo sposti trascinandolo, con Cancella lo togli. Compare nello schizzo, nel disegno in scala e nel PDF, non nel DXF.</p>`;
   } else if (sel.type === 'stair') {
     const st = M.ST.get(sel.id); if (!st) { closePanel(); return; }
@@ -1476,8 +1583,8 @@ function renderPanel() {
     h += `<div class="field full"><label>Tipo</label><div class="toggle"><button type="button" data-act="kind" data-k="muro" aria-pressed="${g.kind === 'muro'}">Muro</button><button type="button" data-act="kind" data-k="linea" aria-pressed="${g.kind === 'linea'}">Linea (gradino, bordo)</button></div></div>`;
     h += `<div class="field full"><label>Stato</label><div class="toggle"><button type="button" data-act="grezzo" data-v="0" aria-pressed="${!g.grezzo}">Finito</button><button type="button" data-act="grezzo" data-v="1" aria-pressed="${!!g.grezzo}">Grezzo (tratteggiato)</button></div></div>`;
     h += `<div class="field full"><label>Tratto</label><div class="toggle">${[['', 'Automatico'], ['cont', 'Continuo'], ['dash', 'Tratteggiato'], ['dashdot', 'Tratto e punto']].map(([k, t]) => `<button type="button" data-act="lt" data-v="${k}" aria-pressed="${(g.lt || '') === k}">${t}</button>`).join('')}</div></div>`;
-    h += `<div class="field full"><label>Spessore</label><div class="toggle">${[['', 'Automatico'], ...Object.entries(LW).map(([k, o]) => [k, o.t])].map(([k, t]) => `<button type="button" data-act="lw" data-v="${k}" aria-pressed="${(g.lw || '') === k}">${t}</button>`).join('')}</div></div>`;
-    h += `<div class="field full"><label>Colore</label><div class="swatches">${COLORS.map(([k, t]) => `<button type="button" class="swatch${k ? '' : ' auto'}" data-act="col" data-v="${k}" aria-pressed="${(g.col || '') === k}" aria-label="${t}" title="${t}"><i style="${k ? `background:var(--c-${k})` : ''}"></i></button>`).join('')}</div></div>`;
+    h += `<div class="field full"><label>Spessore</label><div class="pp-row">${lwOptsHTML(g.lw || '', 'lw', g.kind, g.col, g.lt)}</div></div>`;
+    h += `<div class="field full"><label>Colore</label><div class="swatches">${swatchesHTML(g.col, 'col')}</div></div>`;
     h += `<button type="button" class="btn full" data-act="stylechain">Applica a tutto il muro dritto</button>`;
     h += `<div class="result full"><span>Lunghezza in scala</span><b>${L == null ? 'servono i due estremi misurati' : fmt(L) + ' cm'}</b></div>`;
     h += `<button type="button" class="btn full" data-act="splitseg">Aggiungi un punto a metà</button>`;
@@ -1705,7 +1812,7 @@ function drawAt(sn, w) {
     }
     if (!ui.chain) { ui.chain = pid; ui.chainStart = pid; return; }
     if (ui.chain === pid) { ui.chain = null; ui.chainStart = null; return; }
-    if (!segExists(ui.chain, pid)) S.segs.push(Object.assign({ id: newId('s'), a: ui.chain, b: pid, kind }, ui.drawGrezzo ? { grezzo: true } : {}));
+    if (!segExists(ui.chain, pid)) S.segs.push(Object.assign({ id: newId('s'), a: ui.chain, b: pid, kind }, ui.drawGrezzo ? { grezzo: true } : {}, penSeg(kind)));
     if (pid === ui.chainStart) { ui.chain = null; ui.chainStart = null; toast('Vano chiuso. Ora passa a Misura.'); }
     else ui.chain = pid;
   });
@@ -1734,7 +1841,7 @@ function drawTap(w, hit) {
     else { const pos = ui.chain ? straighten(P(ui.chain), w) : w; pid = addPoint(pos).id; }
     if (!ui.chain) { ui.chain = pid; ui.chainStart = pid; return; }
     if (ui.chain === pid) { ui.chain = null; ui.chainStart = null; return; }
-    if (!segExists(ui.chain, pid)) S.segs.push(Object.assign({ id: newId('s'), a: ui.chain, b: pid, kind }, ui.drawGrezzo ? { grezzo: true } : {}));
+    if (!segExists(ui.chain, pid)) S.segs.push(Object.assign({ id: newId('s'), a: ui.chain, b: pid, kind }, ui.drawGrezzo ? { grezzo: true } : {}, penSeg(kind)));
     if (pid === ui.chainStart) { ui.chain = null; ui.chainStart = null; toast('Vano chiuso. Ora passa a Misura.'); }
     else ui.chain = pid;
   });
@@ -1870,7 +1977,7 @@ function onPanelClick(e) {
     case 'grezzo': mutate(() => { const g = M.G.get(sel.id); if (b.dataset.v === '1') g.grezzo = true; else delete g.grezzo; }); renderPanel(); break;
     case 'lt': mutate(() => { const g = M.G.get(sel.id); if (b.dataset.v) g.lt = b.dataset.v; else delete g.lt; }); renderPanel(); break;
     case 'col': mutate(() => { const g = M.G.get(sel.id); if (b.dataset.v) g.col = b.dataset.v; else delete g.col; }); renderPanel(); break;
-    case 'mkcol': mutate(() => { M.MK.get(sel.id).c = b.dataset.v; }); ui.markCol = b.dataset.v; renderPanel(); break;
+    case 'mkcol': mutate(() => { M.MK.get(sel.id).c = b.dataset.v; }); renderPanel(); break;
     case 'mcol': mutate(() => { if (b.dataset.v) p.mcol = b.dataset.v; else delete p.mcol; }); renderPanel(); break;
     case 'mcolall': mutate(() => { for (const q of S.points) { if (p.mcol) q.mcol = p.mcol; else delete q.mcol; } }); toast('Colore applicato alle misure di tutti i punti'); renderPanel(); break;
     case 'hcol': mutate(() => { const q = M.H.get(sel.id); if (b.dataset.v) q.col = b.dataset.v; else delete q.col; }); renderPanel(); break;
@@ -2022,7 +2129,7 @@ function setupGestures() {
     dragStart: (g, p) => {
       if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(g.sx, g.sy); g.w0 = w; ui.preview = { x0: w.x, y0: w.y, x1: w.x, y1: w.y }; }
-      else if (ui.tool === 'evid') { const a = screenToSk(g.sx, g.sy), b = screenToSk(p.x, p.y); ui.markDraft = { c: ui.markCol || 'giallo', w: MARK_W[ui.markW || 'largo'][1] / ui.sk.k, pts: [a, b] }; renderSketch(); }
+      else if (ui.tool === 'evid') { const a = screenToSk(g.sx, g.sy), b = screenToSk(p.x, p.y); ui.markDraft = { c: pen('evid').c, a: pen('evid').a, w: (MARK_W[pen('evid').w] || MARK_W.l)[1] / ui.sk.k, pts: [a, b] }; renderSketch(); }
       else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : h.type === 'stair' ? M.ST.get(h.id) : h.type === 'mark' ? M.MK.get(h.id) : M.L.get(h.id); g.obj = obj; g.o0 = { x: obj.x, y: obj.y, pos: obj.pos, pts: obj.pts ? obj.pts.map(q => ({ x: q.x, y: q.y })) : null, on: h.type === 'laser' ? S.points.filter(q => q.lx === h.id || q.lx2 === h.id).map(q => ({ q, x: q.x, y: q.y })) : [] }; }
       void p;
     },
@@ -2041,7 +2148,7 @@ function setupGestures() {
       if (ui.tool === 'evid') {
         const d = ui.markDraft; ui.markDraft = null; if (!d) return;
         const pts = simplifyPts(d.pts, 1.2 / ui.sk.k).map(q => ({ x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10 }));
-        mutate(() => { S.marks.push({ id: newId('mk'), c: d.c, w: Math.round(d.w * 100) / 100, pts }); });
+        mutate(() => { S.marks.push({ id: newId('mk'), c: d.c, a: d.a, w: Math.round(d.w * 100) / 100, pts }); });
         return;
       }
       if (ui.tool === 'laser') {
@@ -2067,7 +2174,7 @@ function setupGestures() {
         case 'nota': if (hit?.type === 'label') select('label', hit.id); else addLabel(w); break;
         case 'salita': stairTap(w, x, y, hit); break;
         case 'foro': if (hit?.type === 'point' && P(hit.id)?.hole) select('point', hit.id); else addHole(w); break;
-        case 'evid': if (hit?.type === 'mark') select('mark', hit.id); else { const d = { c: ui.markCol || 'giallo', w: MARK_W[ui.markW || 'largo'][1] / ui.sk.k }; mutate(() => { S.marks.push({ id: newId('mk'), c: d.c, w: Math.round(d.w * 100) / 100, pts: [{ x: w.x, y: w.y }] }); }); } break;
+        case 'evid': if (hit?.type === 'mark') select('mark', hit.id); else { const q = pen('evid'), d = { c: q.c, a: q.a, w: (MARK_W[q.w] || MARK_W.l)[1] / ui.sk.k }; mutate(() => { S.marks.push({ id: newId('mk'), c: d.c, a: d.a, w: Math.round(d.w * 100) / 100, pts: [{ x: w.x, y: w.y }] }); }); } break;
         case 'laser': if (hit?.type === 'laser') select('laser', hit.id); else toast('Trascina con il dito o con la Pencil per tracciare la linea.'); break;
         case 'cancella': if (hit) eraseHit(hit); break;
         default: if (hit) select(hit.type, hit.id); else closePanel();
@@ -2708,7 +2815,6 @@ async function buildPDF() {
   let logo = null; try { logo = await logoPNG(900); } catch (e) { /* senza logo */ }
   const RED = [226, 35, 9], INK = [30, 30, 30], MUTED = [95, 95, 95], RULE = [210, 210, 208];
   const LG = [19, 138, 74], LR = [204, 54, 54], BLUE = [29, 84, 192], ORANGE = [199, 106, 0], HRED = [192, 45, 41];
-  const COLRGB = { grigio: [140, 140, 138], rosso: [196, 43, 28], blu: [29, 84, 192], verde: [19, 138, 74], arancio: [199, 106, 0] };
   const I = S.info || {};
   const pages = [];
   const page = (orientation, title) => {
@@ -2785,11 +2891,11 @@ async function buildPDF() {
     // evidenziatore (trasparente, sotto ai muri)
     if (R.aff && (S.marks || []).length) {
       const sc = affScale();
-      try { doc.setGState(new doc.GState({ opacity: 0.4, 'stroke-opacity': 0.4 })); } catch (_) { /* senza trasparenza */ }
       doc.setLineCap('round'); doc.setLineJoin('round');
       for (const mk of S.marks) {
+        try { const a = mk.a ?? 0.42; doc.setGState(new doc.GState({ opacity: a, 'stroke-opacity': a })); } catch (_) { /* senza trasparenza */ }
         const q = mk.pts.map(v => { const r = R.aff(v.x, v.y); return [X(r.X), Y(r.Y)]; });
-        doc.setDrawColor(...(MARK_COL[mk.c] || MARK_COL.giallo)[2]); doc.setLineWidth(Math.max(0.8, mk.w * sc * s));
+        doc.setDrawColor(...markRGB(mk.c)); doc.setLineWidth(Math.max(0.8, mk.w * sc * s));
         if (q.length === 1) q.push([q[0][0] + 0.01, q[0][1]]);
         doc.lines(q.slice(1).map((v, i) => [v[0] - q[i][0], v[1] - q[i][1]]), q[0][0], q[0][1], [1, 1], 'S', false);
       }
@@ -2801,7 +2907,7 @@ async function buildPDF() {
     for (const g of S.segs) {
       const ra = R.res.get(g.a), rb = R.res.get(g.b); if (!knownXY(ra) || !knownXY(rb)) continue;
       const ok = solidR(ra) && solidR(rb), drawn = onWall(ra) && onWall(rb), lt = segLt(g);
-      doc.setDrawColor(...(g.col ? COLRGB[g.col] : (drawn ? INK : [150, 150, 150])));
+      doc.setDrawColor(...(g.col ? colRGB(g.col) : (drawn ? INK : [150, 150, 150])));
       doc.setLineWidth(g.lw && LW[g.lw] ? LW[g.lw].pdf : g.kind === 'muro' ? 0.6 : 0.3);
       doc.setLineDashPattern(!drawn ? [1.5, 1.2] : lt === 'dash' ? [2.5, 1.5] : lt === 'dashdot' ? [3, 1, 0.5, 1] : [], 0);
       doc.line(X(ra.X), Y(ra.Y), X(rb.X), Y(rb.Y));
@@ -2827,13 +2933,13 @@ async function buildPDF() {
       for (const f of ['mx', 'cx']) {
         const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx || p.lx2) && m.d === 0)) continue;
         const sg = Math.sign(lo - r.X) || 1; if (f === 'mx') sX = sg;
-        const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cx' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(p.mcol ? COLRGB[p.mcol] : l.color === 'r' ? LR : BLUE));
+        const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cx' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(p.mcol ? colRGB(p.mcol) : l.color === 'r' ? LR : BLUE));
         doc.text(t, px + sg * 1.2, py + (f === 'mx' ? -0.7 : 2.4), { align: sg > 0 ? 'left' : 'right' });
       }
       for (const f of ['my', 'cy']) {
         const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx || p.lx2) && m.d === 0)) continue;
         const sg = Math.sign(lo - r.Y) || 1; if (f === 'my') sY = sg;
-        const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cy' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(p.mcol ? COLRGB[p.mcol] : l.color === 'r' ? LR : BLUE));
+        const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cy' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(p.mcol ? colRGB(p.mcol) : l.color === 'r' ? LR : BLUE));
         const w = doc.getTextWidth(t), xx = px + (f === 'my' ? -0.7 : 2.4);
         doc.text(t, xx, sg > 0 ? py - 1.2 : py + 1.2 + w, { angle: 90 });
       }
@@ -2855,7 +2961,7 @@ async function buildPDF() {
       doc.text(pdfSafe(pName(p)), px + (sX ? -sX * 1.2 : 1.2), py + (sY > 0 ? 2.6 : -1.2), { align: sX > 0 ? 'right' : 'left' });
     }
     // punti quota e testi (posizione stimata dallo schizzo)
-    for (const h of S.heights) { const q = R.hpos.get(h.id); if (!q || h.v == null) continue; const HC = h.col ? COLRGB[h.col] : HRED; doc.setDrawColor(...HC); doc.setLineWidth(0.25); doc.rect(X(q.X) - 5, Y(q.Y) - 2.4, 10, 4.8); doc.setFontSize(7); doc.setTextColor(...HC); doc.text(fp(h.v), X(q.X), Y(q.Y) + 1, { align: 'center' }); }
+    for (const h of S.heights) { const q = R.hpos.get(h.id); if (!q || h.v == null) continue; const HC = h.col ? colRGB(h.col) : HRED; doc.setDrawColor(...HC); doc.setLineWidth(0.25); doc.rect(X(q.X) - 5, Y(q.Y) - 2.4, 10, 4.8); doc.setFontSize(7); doc.setTextColor(...HC); doc.text(fp(h.v), X(q.X), Y(q.Y) + 1, { align: 'center' }); }
     for (const t of S.labels) { const q = R.hpos.get(t.id); if (!q || !t.t) continue; doc.setFontSize(7.5); doc.setTextColor(...MUTED); doc.text(pdfSafe(t.t.toUpperCase()), X(q.X), Y(q.Y), { align: 'center' }); }
     const MAG = [194, 24, 142];
     if (R.aff) for (const st of (S.stairs || [])) {
@@ -2996,7 +3102,8 @@ function buildDXF() {
   const H = () => (hnd++).toString(16).toUpperCase();
   const n = v => { const x = Math.round(v * u * 10000) / 10000; return Number.isInteger(x) ? x.toFixed(1) : String(x); };
   const put = arr => { for (let i = 0; i < arr.length; i += 2) out.push(String(arr[i]).padStart(3, ' '), String(arr[i + 1])); };
-  const head = (type, layer, lt, col, tc, lw) => [0, type, 5, H(), 330, DXF_MS, 100, 'AcDbEntity', 8, layer, ...(lt ? [6, lt] : []), ...(col ? [62, col] : []), ...(lw ? [370, lw] : []), ...(tc != null ? [420, tc] : [])];
+  // col: indice AutoCAD, oppure { aci, tc } per un colore scelto con la ruota (colore vero RGB)
+  const head = (type, layer, lt, col, tc, lw) => { const o = col && typeof col === 'object' ? col : null; const ci = o ? o.aci : col, t = o ? o.tc : tc; return [0, type, 5, H(), 330, DXF_MS, 100, 'AcDbEntity', 8, layer, ...(lt ? [6, lt] : []), ...(ci ? [62, ci] : []), ...(lw ? [370, lw] : []), ...(t != null ? [420, t] : [])]; };
   const ex = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
   const up = (x, y) => { ex.x0 = Math.min(ex.x0, x); ex.y0 = Math.min(ex.y0, y); ex.x1 = Math.max(ex.x1, x); ex.y1 = Math.max(ex.y1, y); };
   const clean = s => String(s).replace(/[\r\n]+/g, ' ');
@@ -3046,7 +3153,7 @@ function buildDXF() {
     if (onWall(ra) && onWall(rb)) {
       const layer = g.kind === 'muro' ? (g.grezzo ? 'MURI_GREZZI' : 'MURI') : 'LINEE';
       const lt = g.lt ? { cont: 'CONTINUOUS', dash: 'DASHED', dashdot: 'DASHDOT' }[g.lt] : (g.kind !== 'muro' && g.grezzo ? 'DASHED' : null);
-      const col = g.col ? COLORS.find(c => c[0] === g.col)?.[2] : null;
+      const col = colDXF(g.col);
       line(layer, ra.X, ra.Y, rb.X, rb.Y, lt, col, g.lw && LW[g.lw] ? LW[g.lw].dxf : null);
     } else line('STIMATI', ra.X, ra.Y, rb.X, rb.Y);
     if (ok) {
@@ -3274,9 +3381,42 @@ function boot() {
   $('#dettBody').addEventListener('change', e => { if (e.target.matches('input[type=file][data-did]')) onPhotoFile(e.target); });
   $('#dettBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'pt-input') { e.preventDefault(); const b = document.querySelector('#dettBody [data-ph="oktext"]'); if (b) onPhotoClick(b); } });
   document.querySelectorAll('.tool[data-tool]').forEach(b => b.addEventListener('click', () => {
-    if (ui.stairDraft && ui.stairDraft.length >= 2 && b.dataset.tool !== 'salita') finishStair();
-    ui.tool = b.dataset.tool; ui.chain = null; ui.chainStart = null; ui.stairDraft = null; render();
+    const t = b.dataset.tool;
+    if (t === ui.tool && PEN_TOOLS.has(t)) { ui.penOpen = ui.penOpen === t ? null : t; renderPenPop(); return; }
+    if (ui.stairDraft && ui.stairDraft.length >= 2 && t !== 'salita') finishStair();
+    ui.tool = t; ui.chain = null; ui.chainStart = null; ui.stairDraft = null; ui.penOpen = null; renderPenPop(); render();
   }));
+  // riquadro dello stile
+  const penPop = $('#penPop'); document.body.appendChild(penPop);   // fuori dai riquadri, sopra a tutto
+  penPop.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const t = ui.penOpen, v = b.dataset.v;
+    switch (b.dataset.act) {
+      case 'penclose': ui.penOpen = null; break;
+      case 'penlw': pen(t).lw = v; break;
+      case 'pencol': pen(t).col = v; break;
+      case 'penlt': pen(t).lt = v; break;
+      case 'pengrezzo': ui.drawGrezzo = v === '1'; break;
+      case 'penw': pen('evid').w = v; break;
+      case 'penc': pen('evid').c = v; break;
+      default: return;
+    }
+    saveSettings(); renderPenPop(); renderHint();
+  });
+  penPop.addEventListener('input', e => { if (e.target.id === 'penOp') { pen('evid').a = Math.round(+e.target.value) / 100; saveSettings(); renderHint(); const ps = penPop.querySelectorAll('.pp-opt path'); ps.forEach(q => q.setAttribute('stroke-opacity', Math.min(0.9, pen('evid').a + 0.15))); } });
+  penPop.addEventListener('change', e => { if (e.target.id === 'penOp') renderPenPop(); });
+  const penColor = (e, done) => { const x = e.target.dataset?.penx; if (!x) return; if (x === 'evid') pen('evid').c = e.target.value; else pen(x).col = e.target.value; saveSettings(); renderHint(); if (done) renderPenPop(); };
+  penPop.addEventListener('input', e => penColor(e, false));
+  penPop.addEventListener('change', e => penColor(e, true));
+  // tocco fuori: si chiude (non sul pulsante dello strumento, che lo apre e lo chiude da sé)
+  document.addEventListener('pointerdown', e => {
+    if (!ui.penOpen) return;
+    if (e.target.closest('#penPop') || e.target.closest(`.tool[data-tool="${ui.penOpen}"]`) || e.target.closest('[data-act="penopen"]')) return;
+    ui.penOpen = null; renderPenPop();
+    // come in Freeform: il tocco sul disegno chiude soltanto il riquadro, non disegna
+    if (e.target.closest('#sk')) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+  window.addEventListener('resize', () => { if (ui.penOpen) renderPenPop(); });
   ui.view = settings.view; $('#stage').dataset.view = ui.view;
   document.querySelectorAll('.tool.view').forEach(b => b.addEventListener('click', () => {
     ui.view = b.dataset.view; settings.view = ui.view; saveSettings(); $('#stage').dataset.view = ui.view; ui.sc.auto = true;
@@ -3295,8 +3435,7 @@ function boot() {
   $('#hint').addEventListener('click', e => {
     if (e.target.closest('[data-act="endchain"]')) { ui.chain = null; ui.chainStart = null; render(); }
     if (e.target.closest('[data-act="endstair"]')) finishStair();
-    { const b = e.target.closest('[data-act="markcol"]'); if (b) { ui.markCol = b.dataset.v; renderHint(); } }
-    { const b = e.target.closest('[data-act="markw"]'); if (b) { ui.markW = b.dataset.v; renderHint(); } }
+    if (e.target.closest('[data-act="penopen"]')) { ui.penOpen = ui.penOpen === ui.tool ? null : ui.tool; renderPenPop(); }
     if (e.target.closest('[data-act="cancelstair"]')) { ui.stairDraft = null; render(); }
     const g = e.target.closest('[data-act="drawgrezzo"]');
     if (g) { ui.drawGrezzo = g.dataset.v === '1'; renderHint(); }
@@ -3305,6 +3444,18 @@ function boot() {
   $('#panelBody').addEventListener('input', onPanelInput);
   $('#panelBody').addEventListener('change', e => { if (e.target.id === 'f-mafrom' || /^f-crfrom\d$/.test(e.target.id)) onPanelInput(e); });
   $('#panelBody').addEventListener('focusin', e => { const f = e.target.dataset?.f; if (f) setActiveField(f); });
+  const panelColor = (e, done) => {
+    const act = e.target.dataset?.colx, sel = ui.sel; if (!act || !sel) return; const v = e.target.value;
+    mutate(() => {
+      if (act === 'col') M.G.get(sel.id).col = v;
+      else if (act === 'mcol') P(sel.id).mcol = v;
+      else if (act === 'hcol') M.H.get(sel.id).col = v;
+      else if (act === 'mkcol') M.MK.get(sel.id).c = v;
+    }, 'colx:' + sel.id + ':' + act);
+    if (done) renderPanel();
+  };
+  $('#panelBody').addEventListener('input', e => panelColor(e, false));
+  $('#panelBody').addEventListener('change', e => panelColor(e, true));
   $('#panelBody').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList.contains('num')) { e.preventDefault(); advance(); } });
   $('#importFile').addEventListener('change', e => {
     const f = e.target.files && e.target.files[0]; if (!f) return;
