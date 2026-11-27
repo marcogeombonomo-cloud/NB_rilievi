@@ -1099,12 +1099,24 @@ function swatchesHTML(cur, act) {
 // l'incrocio delle linee laser è il vano (riempimento all'esterno); gli altri anelli sono pilastri o isole
 // (riempimento all'interno). I muri non chiusi lo hanno dalla parte opposta all'incrocio delle linee laser.
 // s = +1 / -1 rispetto alla normale (-dy, dx) del tratto da a verso b, nello schizzo.
-function wallSides() {
+// incrocio delle linee laser principali nello schizzo (o il baricentro dei punti)
+function sketchOrigin() {
+  const V = S.lasers.find(l => l.dir === 'v' && !l.ref), Hl = S.lasers.find(l => l.dir === 'h' && !l.ref);
+  if (V && Hl) return [V.pos, Hl.pos];
+  const ps = S.points.filter(q => !q.hole); return ps.length ? [ps.reduce((a, q) => a + q.x, 0) / ps.length, ps.reduce((a, q) => a + q.y, 0) / ps.length] : [0, 0];
+}
+// lo stesso incrocio nel disegno reale (cm)
+function realOrigin() {
+  const V = S.lasers.find(l => l.dir === 'v' && !l.ref), Hl = S.lasers.find(l => l.dir === 'h' && !l.ref);
+  const x = V && R.off.get(V.id), y = Hl && R.off.get(Hl.id); if (x != null && y != null) return [x, y];
+  const rs = S.points.map(q => R.res.get(q.id)).filter(r => knownXY(r) && !r.estimated); return rs.length ? [rs.reduce((a, r) => a + r.X, 0) / rs.length, rs.reduce((a, r) => a + r.Y, 0) / rs.length] : null;
+}
+// ptOf: coordinate dei punti nel disegno in cui si lavora; O: incrocio delle linee laser nello stesso disegno
+function wallSides(ptOf, O) {
   const out = new Map(), walls = S.segs.filter(g => g.kind === 'muro' && g.fill !== 'n');
   if (!walls.length) return out;
-  const V = S.lasers.find(l => l.dir === 'v' && !l.ref), Hl = S.lasers.find(l => l.dir === 'h' && !l.ref);
-  let O = V && Hl ? { x: V.pos, y: Hl.pos } : null;
-  if (!O) { const ps = S.points.filter(q => !q.hole); O = ps.length ? { x: ps.reduce((a, q) => a + q.x, 0) / ps.length, y: ps.reduce((a, q) => a + q.y, 0) / ps.length } : { x: 0, y: 0 }; }
+  ptOf = ptOf || (id => { const q = P(id); return q ? [q.x, q.y] : null; });
+  O = O ? { x: O[0], y: O[1] } : (() => { const o = sketchOrigin(); return { x: o[0], y: o[1] }; })();
   const all = S.segs.filter(g => g.kind === 'muro'), adj = new Map();
   for (const g of all) for (const id of [g.a, g.b]) { if (!adj.has(id)) adj.set(id, []); adj.get(id).push(g); }
   const seen = new Set(), loopOf = new Map();
@@ -1115,15 +1127,15 @@ function wallSides() {
     comp.forEach(g => seen.add(g.id));
     const nodes = new Set(); comp.forEach(g => { nodes.add(g.a); nodes.add(g.b); });
     if (comp.length < 3 || ![...nodes].every(n => adj.get(n).length === 2)) continue;
-    const poly = []; let cur = comp[0].a, prev = null;
-    for (let i = 0; i < comp.length; i++) { const q = P(cur); poly.push([q.x, q.y]); const nx = adj.get(cur).find(o => o !== prev); prev = nx; cur = nx.a === cur ? nx.b : nx.a; }
-    comp.forEach(g => loopOf.set(g.id, poly));
+    const poly = []; let cur = comp[0].a, prev = null, okP = true;
+    for (let i = 0; i < comp.length; i++) { const q = ptOf(cur); if (!q) { okP = false; break; } poly.push(q); const nx = adj.get(cur).find(o => o !== prev); prev = nx; cur = nx.a === cur ? nx.b : nx.a; }
+    if (okP) comp.forEach(g => loopOf.set(g.id, poly));
   }
   const inside = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, yi] = poly[i], [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   for (const g of walls) {
-    const A = P(g.a), B = P(g.b); if (!A || !B) continue;
-    const dx = B.x - A.x, dy = B.y - A.y, L = Math.hypot(dx, dy); if (!L) continue;
-    const nx = -dy / L, ny = dx / L, mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+    const A = ptOf(g.a), B = ptOf(g.b); if (!A || !B) continue;
+    const dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy); if (!L) continue;
+    const nx = -dy / L, ny = dx / L, mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
     let sd; const poly = loopOf.get(g.id);
     if (poly) { const e = Math.max(0.5, L * 0.01); sd = inside(mx + nx * e, my + ny * e, poly) === inside(O.x, O.y, poly) ? -1 : 1; }
     else sd = (O.x - mx) * nx + (O.y - my) * ny > 0 ? -1 : 1;
@@ -1153,7 +1165,9 @@ function wallBandPolys(sides, ptOf, w) {
         const o = geo.get(others[0]), so = sides.get(others[0]); if (!o || so.both) return plain;
         const L2 = off(o, so.s), cr = L1.u[0] * L2.u[1] - L1.u[1] * L2.u[0]; if (Math.abs(cr) < 0.08) return plain;
         const t = ((L2.p[0] - L1.p[0]) * L2.u[1] - (L2.p[1] - L1.p[1]) * L2.u[0]) / cr, M = [L1.p[0] + t * L1.u[0], L1.p[1] + t * L1.u[1]];
-        return Math.hypot(M[0] - base[0], M[1] - base[1]) > 4 * w ? plain : M;
+        if (Math.hypot(M[0] - base[0], M[1] - base[1]) > 4 * w) return plain;
+        const side1 = (M[0] - base[0]) * L1.n[0] + (M[1] - base[1]) * L1.n[1], side2 = (M[0] - base[0]) * L2.n[0] + (M[1] - base[1]) * L2.n[1];
+        return side1 > 0.01 * w && side2 > 0.01 * w ? M : plain;
       };
       polys.push([q.A, q.B, end(q.g.b, q.B), end(q.g.a, q.A)]);
     }
@@ -1593,8 +1607,9 @@ function renderScale() {
   // evidenziatore (posizione stimata dallo schizzo)
   if (R.aff) { const sc = affScale(); for (const mk of (S.marks || [])) o += markSVG(mk.pts.map(q => { const r = R.warp(q.x, q.y); return scToScreen(r.X, r.Y); }), mk.w * sc * v.k, mk.c, '', mk.a); }
   // riempimento dei muri
-  { const sides = wallSides(); for (const [id] of sides) { const g = M.G.get(id); if (!(onWall(R.res.get(g.a)) && onWall(R.res.get(g.b)))) sides.delete(id); }
-    for (const pg of wallBandPolys(sides, id => { const r = R.res.get(id); return knownXY(r) ? scToScreen(r.X, r.Y) : null; }, clamp(12 * v.k, 4, 16))) o += polySVG(pg); }
+  { const ptS = id => { const r = R.res.get(id); return knownXY(r) ? scToScreen(r.X, r.Y) : null; }, ro = realOrigin();
+    const sides = wallSides(ptS, ro && scToScreen(ro[0], ro[1])); for (const [id] of sides) { const g = M.G.get(id); if (!(onWall(R.res.get(g.a)) && onWall(R.res.get(g.b)))) sides.delete(id); }
+    for (const pg of wallBandPolys(sides, ptS, clamp(12 * v.k, 4, 16))) o += polySVG(pg); }
   // muri, linee, lunghezze
   const solid = r => r && ['ok', 'derived', 'check'].includes(r.st) && !r.estimated;
   for (const g of S.segs) {
@@ -3385,9 +3400,10 @@ async function buildPDF() {
     }
     const solidR = r => r && ['ok', 'derived', 'check'].includes(r.st) && !r.estimated;
     // riempimento dei muri (grigio chiaro, sotto le linee)
-    { const sides = wallSides(); for (const [id] of sides) { const g = M.G.get(id); if (!(onWall(R.res.get(g.a)) && onWall(R.res.get(g.b)))) sides.delete(id); }
+    { const ptP = id => { const r = R.res.get(id); return knownXY(r) && !r.estimated ? [X(r.X), Y(r.Y)] : null; }, ro = realOrigin();
+      const sides = wallSides(ptP, ro && [X(ro[0]), Y(ro[1])]); for (const [id] of sides) { const g = M.G.get(id); if (!(onWall(R.res.get(g.a)) && onWall(R.res.get(g.b)))) sides.delete(id); }
       doc.setFillColor(214, 214, 211);
-      for (const pg of wallBandPolys(sides, id => { const r = R.res.get(id); return knownXY(r) && !r.estimated ? [X(r.X), Y(r.Y)] : null; }, Math.max(1, Math.min(3.5, 12 * s)))) doc.lines(pg.slice(1).map((v, i) => [v[0] - pg[i][0], v[1] - pg[i][1]]), pg[0][0], pg[0][1], [1, 1], 'F', true); }
+      for (const pg of wallBandPolys(sides, ptP, Math.max(1, Math.min(3.5, 12 * s)))) doc.lines(pg.slice(1).map((v, i) => [v[0] - pg[i][0], v[1] - pg[i][1]]), pg[0][0], pg[0][1], [1, 1], 'F', true); }
     // muri e linee
     for (const g of S.segs) {
       const ra = R.res.get(g.a), rb = R.res.get(g.b); if (!knownXY(ra) || !knownXY(rb)) continue;
@@ -3672,8 +3688,7 @@ function buildDXF() {
     else { line(layer, b.minX - pad, o, b.maxX + pad, o); text(layer, b.maxX + pad + 4, o + 3, 12, l.name); }
   }
   // muri, linee, lunghezze (quote H2 dalla parte esterna del muro)
-  const dxfSides = wallSides(), Vb = S.lasers.find(l => l.dir === 'v' && !l.ref), Hb = S.lasers.find(l => l.dir === 'h' && !l.ref);
-  const origin = Vb && Hb && R.off.get(Vb.id) != null && R.off.get(Hb.id) != null ? [R.off.get(Vb.id), R.off.get(Hb.id)] : null;
+  const origin = realOrigin(), dxfSides = wallSides(id => { const r = res.get(id); return knownXY(r) ? [r.X, r.Y] : null; }, origin);
   for (const g of S.segs) {
     const ra = res.get(g.a), rb = res.get(g.b);
     if (!knownXY(ra) || !knownXY(rb)) continue;
@@ -3687,7 +3702,7 @@ function buildDXF() {
     if (ok && !dmCovers(g)) {
       const L = Math.hypot(rb.X - ra.X, rb.Y - ra.Y); if (L < 3) continue;
       // lato esterno: quello del riempimento per i muri; per le linee, lontano dall'incrocio delle linee laser
-      let nx = (rb.Y - ra.Y) / L, ny = -(rb.X - ra.X) / L;   // normale reale che corrisponde a s = +1 nello schizzo
+      const nx = -(rb.Y - ra.Y) / L, ny = (rb.X - ra.X) / L;   // normale (-dy, dx) nel disegno reale, la stessa usata per il lato
       const sd = dxfSides.get(g.id);
       let sg = sd ? sd.s : 1;
       if (!sd && origin) sg = (origin[0] - (ra.X + rb.X) / 2) * nx + (origin[1] - (ra.Y + rb.Y) / 2) * ny > 0 ? -1 : 1;
@@ -4033,7 +4048,7 @@ function boot() {
   // chiede al sistema di non cancellare i rilievi salvati sull'iPad
   try { navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {}); } catch (_) { /* niente */ }
   // per i test e per l'aggiornamento della pagina
-  window.BTS = { buildDXF, buildPDF, setTab, exportJSON: async () => JSON.stringify(await surveyForExport()), state: () => S, result: () => R, load: s => openSurvey(s, true), example: exampleSurvey, view: () => ({ sk: Object.assign({}, ui.sk), tool: ui.tool, sel: ui.sel }) };
+  window.BTS = { buildDXF, buildPDF, setTab, exportJSON: async () => JSON.stringify(await surveyForExport()), state: () => S, result: () => R, load: s => openSurvey(s, true), example: exampleSurvey, wallSides, wallBandPolys, sketchOrigin, realOrigin, view: () => ({ sk: Object.assign({}, ui.sk), tool: ui.tool, sel: ui.sel }) };
 }
 boot();
 })();
