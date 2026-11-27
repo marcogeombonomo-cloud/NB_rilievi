@@ -219,6 +219,9 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 .mrow .ax{grid-row:1 / span 2;font:700 18px var(--font-num);color:var(--ink-2);text-align:center}
 .refs{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
 .qsep{width:6px}
+.mrow.locked{background:var(--chip)}
+.lock-t{font-size:13px;color:var(--ink-2);align-self:center;padding-left:4px}
+.lock-v{font:600 22px var(--font-num);text-align:right;padding:8px 12px;border:1.5px dashed var(--rule);border-radius:var(--r-sm);color:var(--ink-2);min-width:0}
 .ref.q{font:600 12px var(--font-ui)}
 .ref.q.on{border-color:var(--foro);background:var(--foro);color:var(--sheet)}
 .ref{border:1.5px solid var(--rule);background:var(--panel);border-radius:var(--r-sm);padding:3px 8px;font:600 13px var(--font-num);min-height:32px;min-width:38px}
@@ -1045,7 +1048,7 @@ function renderSketch() {
       continue;
     }
     o += p.ref ? `<rect class="pt ref ${r.st}" x="${x - 6}" y="${y - 6}" width="12" height="12" transform="rotate(45 ${x} ${y})"/>` : `<circle class="pt ${r.st}" cx="${x}" cy="${y}" r="6.5"/>`;
-    if (p.lx) o += `<path class="lx-mark" d="M ${x - 10} ${y} H ${x + 10} M ${x} ${y - 10} V ${y + 10}"/>`;
+    if (p.lx || p.lx2) o += `<path class="lx-mark" d="M ${x - 10} ${y} H ${x + 10} M ${x} ${y - 10} V ${y + 10}"/>`;
     if (isErrPoint(p.id)) o += `<circle class="pt-err" cx="${x}" cy="${y}" r="10"/>`;
     const np = numberPos(p, x, y);
     o += `<text class="pt-n" x="${np.x}" y="${np.y}" text-anchor="${np.anchor}">${p.ref ? 'R' + p.n : p.n}</text>`;
@@ -1080,7 +1083,7 @@ function measureLabels(p, x, y) {
   if (lx && ly && lx === offX && ly === offY) offY = -offY;
   const L = 34;
   const xl = (m, chk) => {
-    if ((p.ref || p.lx) && m && m.d === 0) return;
+    if ((p.ref || p.lx || p.lx2) && m && m.d === 0) return;
     const s = lineSide(p, m, 'v', x, y); if (!s) return;
     const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g';
     const oy = (chk ? -offY : offY) * 11;
@@ -1089,7 +1092,7 @@ function measureLabels(p, x, y) {
     o += `<text class="mv ${c}" x="${(x1 + x2) / 2}" y="${oy < 0 ? y1 - 4 : y1 + 15}" text-anchor="middle">${esc(fmtSup(m.d) + (chk ? ' ✓' : ''))}</text>`;
   };
   const yl = (m, chk) => {
-    if ((p.ref || p.lx) && m && m.d === 0) return;
+    if ((p.ref || p.lx || p.lx2) && m && m.d === 0) return;
     const s = lineSide(p, m, 'h', x, y); if (!s) return;
     const l = M.L.get(m.ref), c = l.color === 'r' ? 'r' : 'g';
     const ox = (chk ? -offX : offX) * 11;
@@ -1300,6 +1303,13 @@ function sideLabel(p, f) {
   return s > 0 ? `▲ sopra ${l.name}` : `▼ sotto ${l.name}`;
 }
 function mrow(p, f, axis, title) {
+  const lk = lockLaser(p, f);
+  if (lk) return `<div class="mrow locked" data-row="${f}">
+    <div class="ax">${axis}</div>
+    <div class="refs" style="grid-column:2 / -1"><span class="ref ${lk.color} on">${esc(lk.name)}</span><span class="lock-t">il punto è sulla linea ${esc(lk.name)}</span></div>
+    <div class="lock-v" id="f-${f}-lock">0</div>
+    ${p.ref ? '<span></span>' : `<button type="button" class="side" data-act="unlx" data-f="${f}">Non è sul laser</button>`}
+  </div>`;
   const dir = (f === 'mx' || f === 'cx') ? 'v' : 'h';
   const m = p[f];
   const isChk = f === 'cx' || f === 'cy';
@@ -1350,7 +1360,8 @@ function renderPanel() {
     if (p.hole) h += `<div class="field full"><label for="f-hnote">Che foro è</label><input type="text" id="f-hnote" value="${esc(p.hole.note || '')}" placeholder="Es. rubinetto, presa" autocomplete="off"><div class="hchips">${['Rubinetto', 'Presa', 'Scarico', 'Interruttore'].map(t => `<button type="button" data-act="hnote" data-t="${t}" aria-pressed="${p.hole.note === t}">${t}</button>`).join('')}</div></div>`;
     if (!p.hole) h += `<div class="p-foot full"><button type="button" class="btn" data-act="prev">‹ Precedente</button><button type="button" class="btn primary" data-act="next">Successivo ›</button></div>`;
     h += `<div class="result full" id="ptResult"></div>`;
-    h += `<div class="row-actions full" style="flex-direction:column;align-items:flex-start;gap:0">${p.cx ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cx">+ Verifica X da un’altra linea</button>'}${p.cy ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cy">+ Verifica Y da un’altra linea</button>'}${p.ma || p.hole ? '' : '<button type="button" class="linkbtn" data-act="addalong">+ Distanza lungo il muro da un punto</button>'}${(p.cr || []).length < 2 && !p.ref ? '<button type="button" class="linkbtn" data-act="addcirc">+ Misura inclinata (cerchio)</button>' : ''}</div>`;
+    const nearL = p.hole || p.ref ? [] : S.lasers.filter(l => !onLasers(p).some(o => o.dir === l.dir) && R.off.get(l.id) != null && Math.abs((l.dir === 'v' ? p.x : p.y) - l.pos) * ui.sk.k < 14);
+    h += `<div class="row-actions full" style="flex-direction:column;align-items:flex-start;gap:0">${nearL.map(l => `<button type="button" class="linkbtn" data-act="setlx" data-id="${l.id}">+ Il punto è sulla linea ${esc(l.name)} (distanza 0)</button>`).join('')}${p.cx ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cx">+ Verifica X da un’altra linea</button>'}${p.cy ? '' : '<button type="button" class="linkbtn" data-act="addcheck" data-f="cy">+ Verifica Y da un’altra linea</button>'}${p.ma || p.hole ? '' : '<button type="button" class="linkbtn" data-act="addalong">+ Distanza lungo il muro da un punto</button>'}${(p.cr || []).length < 2 && !p.ref ? '<button type="button" class="linkbtn" data-act="addcirc">+ Misura inclinata (cerchio)</button>' : ''}</div>`;
     h += confirmBtn('delpoint', p.hole ? 'Elimina foro' : 'Elimina punto');
   } else if (sel.type === 'laser') {
     const l = M.L.get(sel.id); if (!l) { closePanel(); return; }
@@ -1444,7 +1455,9 @@ function updatePointLive() {
   if (r.tri) s += `<span>Posizionato con la misura inclinata. Se è dalla parte sbagliata, tocca “altra soluzione”.</span>`;
   if (r.dC && r.dC.length) s += `<span>Verifica con la misura inclinata: ${r.dC.map(c => `da ${pName(c.from)} Δ ${fmt(c.d)}`).join(', ')}</span>`;
   if (p.ref) s += `<span>Sta sulla linea laser: scrivi solo la distanza lungo la linea dall’incrocio.</span>`;
-  if (p.lx && M.L.get(p.lx)) s += `<span>Sta sull’intersezione tra ${M.L.get(p.lx).name} e il muro: la distanza da ${M.L.get(p.lx).name} è 0, scrivi la misura presa lungo la linea.</span>`;
+  { const ons = onLasers(p).filter(l => lockLaser(p, l.dir === 'v' ? 'mx' : 'my'));
+    if (ons.length === 2 && !p.ref) s += `<span>Sta sull’incrocio delle linee ${ons[0].name} e ${ons[1].name}: le due distanze sono 0.</span>`;
+    else if (ons.length === 1 && !p.ref) s += `<span>Sta sulla linea ${ons[0].name}: la distanza da ${ons[0].name} è 0. Scrivi solo l’altra misura, presa lungo la linea.</span>`; }
   if (p.hole) {
     const hs = p.hole, edge = ['mx', 'my'].some(f => p[f] && p[f].d != null && holeQ(p, p[f]) === 'b');
     const miss = hs.s === 'r' ? (hs.w == null || hs.h == null) : hs.d == null;
@@ -1488,6 +1501,7 @@ function commitField(f, raw) {
 }
 function keypress(k) {
   if (k === 'enter') { advance(); return; }
+  if (ui.sel?.type === 'point' && lockLaser(P(ui.sel.id), ui.field)) return;
   const f = ui.field; const inp = f && document.getElementById('f-' + f); if (!inp) return;
   let v = inp.value;
   if (k === 'del') v = v.slice(0, -1);
@@ -1587,10 +1601,21 @@ function splitSegWith(segId, pid) {
   S.segs.push(Object.assign({ id: newId('s'), a: g.a, b: pid, kind: g.kind }, segStyle(g)), Object.assign({ id: newId('s'), a: pid, b: g.b, kind: g.kind }, segStyle(g)));
   rebuildMaps();
 }
+// Un punto messo sulla linea laser ha distanza 0 da quella linea: la misura è fissa e non si scrive.
+// p.lx (e p.lx2 sull'incrocio di due linee) ricordano su quali linee sta il punto.
 function presetLaserZero(p, lid) {
   const l = M.L.get(lid); if (!l || !p) return;
   if (l.dir === 'h') p.my = { ref: l.id, d: 0, flip: false }; else p.mx = { ref: l.id, d: 0, flip: false };
-  p.lx = l.id;
+  const L1 = p.lx && M.L.get(p.lx);
+  if (!L1 || L1.id === l.id || L1.dir === l.dir) p.lx = l.id;
+  else if (!p.lx2 || M.L.get(p.lx2)?.dir === l.dir || !M.L.get(p.lx2)) p.lx2 = l.id;
+}
+const onLasers = p => [p.lx, p.lx2].map(id => id && M.L.get(id)).filter(Boolean);
+// la linea su cui sta il punto per la misura X (mx) o Y (my), se la misura è quella fissa a 0
+function lockLaser(p, f) {
+  if (!p || (f !== 'mx' && f !== 'my')) return null;
+  const dir = f === 'mx' ? 'v' : 'h';
+  return onLasers(p).find(l => l.dir === dir && p[f] && p[f].ref === l.id && p[f].d === 0) || null;
 }
 // crea (o trova) il punto per un aggancio; da chiamare dentro mutate
 function pointFromSnap(sn, w) {
@@ -1609,6 +1634,8 @@ function drawAt(sn, w) {
       let pos = sn && (sn.type === 'laser' || sn.type === 'xlasers') ? { x: sn.x, y: sn.y } : w;
       if (!sn && ui.chain) pos = straighten(P(ui.chain), w);
       pid = addPoint(pos).id;
+      if (sn && sn.type === 'laser') presetLaserZero(P(pid), sn.laserId);
+      if (sn && sn.type === 'xlasers') { presetLaserZero(P(pid), sn.laserId); presetLaserZero(P(pid), sn.laserId2); }
     }
     if (!ui.chain) { ui.chain = pid; ui.chainStart = pid; return; }
     if (ui.chain === pid) { ui.chain = null; ui.chainStart = null; return; }
@@ -1622,7 +1649,7 @@ function measureAt(sn, w, sx, sy) {
   if (sn.type === 'point') { select('point', sn.pointId); return; }
   if (sn.type === 'laser') { addLaserRef(sn.laserId, sn); return; }
   if (sn.type === 'xlasers') {
-    let id; mutate(() => { const q = addPoint({ x: sn.x, y: sn.y }); q.ref = true; q.mx = { ref: sn.laserId2, d: 0, flip: false }; q.my = { ref: sn.laserId, d: 0, flip: false }; renumber(); id = q.id; });
+    let id; mutate(() => { const q = addPoint({ x: sn.x, y: sn.y }); q.ref = true; presetLaserZero(q, sn.laserId2); presetLaserZero(q, sn.laserId); renumber(); id = q.id; });
     select('point', id); toast('Riferimento sull’incrocio delle linee laser (0, 0).'); return;
   }
   let id; mutate(() => { id = pointFromSnap(sn, w); });
@@ -1668,7 +1695,7 @@ function addLaserRef(lid, w) {
   mutate(() => {
     const q = addPoint(l.dir === 'v' ? { x: l.pos, y: w.y } : { x: w.x, y: l.pos });
     q.ref = true; renumber();
-    if (l.dir === 'h') q.my = { ref: l.id, d: 0, flip: false }; else q.mx = { ref: l.id, d: 0, flip: false };
+    presetLaserZero(q, l.id);
     id = q.id;
   });
   select('point', id, { field: l.dir === 'h' ? 'mx' : 'my' });
@@ -1731,6 +1758,16 @@ function onPanelClick(e) {
       renderPanel(); setActiveField(f); break;
     }
     case 'hq': { const f = b.dataset.f; mutate(() => { if (!p[f]) p[f] = { ref: defaultRef(p, f), d: null, flip: false }; p[f].q = b.dataset.q; }); renderPanel(); setActiveField(f); break; }
+    case 'unlx': {
+      const f = b.dataset.f; const l = lockLaser(p, f); if (!l) break;
+      mutate(() => { if (p.lx === l.id) { p.lx = p.lx2 || null; p.lx2 = null; } else p.lx2 = null; if (!p.lx) delete p.lx; if (!p.lx2) delete p.lx2; p[f] = { ref: l.id, d: null, flip: false }; });
+      ui.field = f; renderPanel(); render(); focusField(f); toast(`Il punto non è più sulla linea ${l.name}: scrivi la distanza.`); break;
+    }
+    case 'setlx': {
+      const l = M.L.get(b.dataset.id); if (!l) break;
+      mutate(() => { if (l.dir === 'v') p.x = l.pos; else p.y = l.pos; presetLaserZero(p, l.id); });
+      ui.field = firstEmptyField(p); renderPanel(); render(); break;
+    }
     case 'flip': { const f = b.dataset.f; mutate(() => { if (!p[f]) p[f] = { ref: defaultRef(p, f), d: null, flip: false }; p[f].flip = !p[f].flip; }); updatePointLive(); break; }
     case 'addcheck': { const f = b.dataset.f; mutate(() => { p[f] = { ref: defaultRef(p, f), d: null, flip: false }; }); ui.field = f; renderPanel(); break; }
     case 'rmcheck': { const f = b.dataset.f; mutate(() => { p[f] = null; }); ui.field = 'mx'; renderPanel(); break; }
@@ -1911,14 +1948,14 @@ function setupGestures() {
     dragStart: (g, p) => {
       if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(g.sx, g.sy); g.w0 = w; ui.preview = { x0: w.x, y0: w.y, x1: w.x, y1: w.y }; }
-      else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : h.type === 'stair' ? M.ST.get(h.id) : M.L.get(h.id); g.obj = obj; g.o0 = { x: obj.x, y: obj.y, pos: obj.pos, pts: obj.pts ? obj.pts.map(q => ({ x: q.x, y: q.y })) : null }; }
+      else { pushUndo(); ui.editKey = null; const h = g.hit; const obj = h.type === 'point' ? P(h.id) : h.type === 'height' ? M.H.get(h.id) : h.type === 'label' ? M.T.get(h.id) : h.type === 'stair' ? M.ST.get(h.id) : M.L.get(h.id); g.obj = obj; g.o0 = { x: obj.x, y: obj.y, pos: obj.pos, pts: obj.pts ? obj.pts.map(q => ({ x: q.x, y: q.y })) : null, on: h.type === 'laser' ? S.points.filter(q => q.lx === h.id || q.lx2 === h.id).map(q => ({ q, x: q.x, y: q.y })) : [] }; }
       void p;
     },
     dragMove: (g, p) => {
       if (AIM_TOOLS.has(ui.tool)) { ui.aim = { sx: p.x, sy: p.y, snap: findSnap(p.x, p.y) }; renderSketch(); return; }
       if (ui.tool === 'laser') { const w = screenToSk(p.x, p.y); ui.preview.x1 = w.x; ui.preview.y1 = w.y; renderSketch(); return; }
       const dx = (p.x - g.sx) / ui.sk.k, dy = (p.y - g.sy) / ui.sk.k;
-      if (g.hit.type === 'laser') g.obj.pos = g.obj.dir === 'v' ? g.o0.pos + dx : g.o0.pos + dy;
+      if (g.hit.type === 'laser') { g.obj.pos = g.obj.dir === 'v' ? g.o0.pos + dx : g.o0.pos + dy; for (const a of g.o0.on) { if (g.obj.dir === 'v') a.q.x = a.x + dx; else a.q.y = a.y + dy; } }
       else if (g.hit.type === 'stair') g.obj.pts = g.o0.pts.map(q => ({ x: q.x + dx, y: q.y + dy }));
       else { g.obj.x = g.o0.x + dx; g.obj.y = g.o0.y + dy; }
       recompute(); render();
@@ -1937,7 +1974,7 @@ function setupGestures() {
     dragCancel: g => {
       if (AIM_TOOLS.has(ui.tool)) { ui.aim = null; renderSketch(); return; }
       if (ui.tool === 'laser') { ui.preview = null; renderSketch(); return; }
-      if (g.obj) { if (g.hit.type === 'laser') g.obj.pos = g.o0.pos; else if (g.hit.type === 'stair') g.obj.pts = g.o0.pts; else { g.obj.x = g.o0.x; g.obj.y = g.o0.y; } recompute(); render(); }
+      if (g.obj) { if (g.hit.type === 'laser') { g.obj.pos = g.o0.pos; for (const a of g.o0.on) { a.q.x = a.x; a.q.y = a.y; } } else if (g.hit.type === 'stair') g.obj.pts = g.o0.pts; else { g.obj.x = g.o0.x; g.obj.y = g.o0.y; } recompute(); render(); }
     },
     onTap: (x, y) => {
       const w = screenToSk(x, y); const hit = hitSketch(x, y);
@@ -1993,6 +2030,7 @@ function renumber(s = S) {
 }
 function normalize(s) {
   s.heights = s.heights || []; s.labels = s.labels || []; s.info = s.info || {}; s.details = s.details || []; normStairs(s);
+  for (const p of (s.points || [])) if (p.ref) for (const f of ['mx', 'my']) if (p[f] && p[f].d === 0 && p[f].ref && p.lx !== p[f].ref && p.lx2 !== p[f].ref) { if (!p.lx) p.lx = p[f].ref; else p.lx2 = p[f].ref; }
   s.id = s.id || uid(); s.seq = s.seq || 1000; s.pn = s.pn || ((s.points || []).length + 1);
   renumber(s);
   return s;
@@ -2688,13 +2726,13 @@ async function buildPDF() {
       doc.setFillColor(...(p.ref ? LG : BLUE)); doc.circle(px, py, 0.6, 'F');
       let sX = 0, sY = 0;
       for (const f of ['mx', 'cx']) {
-        const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx) && m.d === 0)) continue;
+        const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx || p.lx2) && m.d === 0)) continue;
         const sg = Math.sign(lo - r.X) || 1; if (f === 'mx') sX = sg;
         const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cx' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
         doc.text(t, px + sg * 1.2, py + (f === 'mx' ? -0.7 : 2.4), { align: sg > 0 ? 'left' : 'right' });
       }
       for (const f of ['my', 'cy']) {
-        const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx) && m.d === 0)) continue;
+        const m = p[f], l = m && M.L.get(m.ref), lo = l && R.off.get(l.id); if (!l || m.d == null || lo == null || ((p.ref || p.lx || p.lx2) && m.d === 0)) continue;
         const sg = Math.sign(lo - r.Y) || 1; if (f === 'my') sY = sg;
         const t = pdfSafe(fp(m.d) + (p.hole ? (holeQ(p, m) === 'b' ? ' al bordo' : ' al centro') : '') + (f === 'cy' ? ' (v)' : '')); doc.setFontSize(QF); doc.setTextColor(...(l.color === 'r' ? LR : BLUE));
         const w = doc.getTextWidth(t), xx = px + (f === 'my' ? -0.7 : 2.4);
