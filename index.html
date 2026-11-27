@@ -608,15 +608,21 @@ function solve() {
       adj.get(a).push({ to: b, kind: g.kind });
     }
   }
+  // tratti allineati nello schizzo: b sta in mezzo tra a e c senza fare angolo (entro 30°)
+  const straightAt = (a, b, c) => {
+    const ux = b.x - a.x, uy = b.y - a.y, vx = c.x - b.x, vy = c.y - b.y, lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
+    return lu > 0 && lv > 0 && (ux * vx + uy * vy) / (lu * lv) >= Math.cos(Math.PI / 6);
+  };
   const walk = (startId, first) => {
     let prev = startId, cur = first.to, len = dist(M.P.get(prev), M.P.get(cur)), guard = 0;
     while (guard++ < 1000) {
       const r = res.get(cur);
-      if (r && r.direct) return { id: cur, len };
+      if (r && (r.direct || r.aligned)) return { id: cur, len };
       const nb = (adj.get(cur) || []).filter(e => e.kind === first.kind);
       if (nb.length !== 2) return null;
       const nx = nb[0].to === prev ? nb[1] : nb[0];
       if (nx.to === prev || nx.to === startId) return null;
+      if (!straightAt(M.P.get(prev), M.P.get(cur), M.P.get(nx.to))) return null;   // il muro gira: non è lo stesso tratto
       len += dist(M.P.get(cur), M.P.get(nx.to)); prev = cur; cur = nx.to;
     }
     return null;
@@ -626,6 +632,7 @@ function solve() {
     for (const kind of ['muro', 'linea']) {
       const nb = all.filter(e => e.kind === kind);
       if (nb.length !== 2) continue;
+      if (!straightAt(M.P.get(nb[0].to), p, M.P.get(nb[1].to))) continue;   // è un angolo, non un punto in mezzo al muro
       const a = walk(p.id, nb[0]), b = walk(p.id, nb[1]);
       if (a && b && a.id !== b.id) return { a, b };
     }
@@ -724,6 +731,34 @@ function solve() {
       r.X = RF.X + sgn * p.ma.d * ux / ul; r.Y = RF.Y + sgn * p.ma.d * uy / ul; r.st = 'derived'; r.host = host;
     } else if (host) placeOnHost(p, r, host);
   }
+  // Piano cucina, laser sul fianco: un angolo misurato solo in X prende la Y dal punto vicino
+  // se il tratto che li unisce è disegnato parallelo alla linea laser (orizzontale per la Y, verticale per la X).
+  const solidXY = q => q && q.X != null && q.Y != null && !q.estimated && ['ok', 'derived', 'check'].includes(q.st);
+  const TAN = Math.tan(10 * Math.PI / 180);
+  const alignPass = () => {
+    let changed = true, guard = 0;
+    while (changed && guard++ < 100) {
+      changed = false;
+      for (const p of S.points) {
+        const r = res.get(p.id); if (r.direct || r.aligned || r.host || r.tri || r.circDone) continue;
+        const needY = r.X != null && r.Y == null, needX = r.Y != null && r.X == null;
+        if (!needX && !needY) continue;
+        for (const e of (adj.get(p.id) || [])) {
+          const q = M.P.get(e.to), rq = res.get(e.to); if (!q || !solidXY(rq)) continue;
+          const dx = Math.abs(q.x - p.x), dy = Math.abs(q.y - p.y);
+          if (needY && dx > 0 && dy <= TAN * dx) { r.Y = rq.Y; r.st = 'derived'; r.aligned = { from: q.id, axis: 'Y' }; changed = true; break; }
+          if (needX && dy > 0 && dx <= TAN * dy) { r.X = rq.X; r.st = 'derived'; r.aligned = { from: q.id, axis: 'X' }; changed = true; break; }
+        }
+      }
+    }
+  };
+  alignPass();
+  // i punti in mezzo ai muri che finiscono su un angolo appena ricavato
+  for (const p of S.points) {
+    const r = res.get(p.id); if (r.direct || r.aligned || r.host || r.circDone || hasCirc(p) || (p.ma && p.ma.d != null)) continue;
+    const host = hostOf(p); if (host) placeOnHost(p, r, host);
+  }
+  alignPass();
   circPass(true);
   for (const p of S.points) { const r = res.get(p.id); if (hasCirc(p) && !r.circDone && !r.direct) { const host = hostOf(p); if (host) placeOnHost(p, r, host); } }
   // trasformazione affine schizzo -> scala per ciò che non è misurato
@@ -1400,10 +1435,11 @@ function confirmBtn(act, label) {
 function updatePointLive() {
   if (ui.sel?.type !== 'point') return;
   const p = P(ui.sel.id); const r = R.res.get(p.id); const el = $('#ptResult'); if (!el) return;
-  const stTxt = r.tri ? 'Misura inclinata' : { ok: 'Misurato', derived: 'Ricavato dal muro', check: 'Controllo dritto del muro', partial: 'Manca una misura', none: 'Da misurare', est: 'Posizione stimata' }[r.st];
+  const stTxt = r.tri ? 'Misura inclinata' : r.aligned ? 'Ricavato dal tratto parallelo' : { ok: 'Misurato', derived: 'Ricavato dal muro', check: 'Controllo dritto del muro', partial: 'Manca una misura', none: 'Da misurare', est: 'Posizione stimata' }[r.st];
   let s = `<div class="status-line"><span class="chip ${r.st === 'ok' || r.st === 'derived' ? 'ok' : (r.st === 'partial' ? 'warn' : '')}">${stTxt}</span></div>`;
   if (knownXY(r) && !r.estimated) s += `<span>Coordinate dal punto 0 (incrocio laser)</span><b>X ${fmt(r.X)} · Y ${fmt(r.Y)}</b>`;
   if (r.st === 'derived' && r.host) s += `<span>Sta sul tratto tra i punti ${P(r.host.a.id).n} e ${P(r.host.b.id).n}: basta una misura.</span>`;
+  if (r.aligned && P(r.aligned.from)) s += `<span>${r.aligned.axis} uguale al punto ${P(r.aligned.from).n}: il tratto tra i due punti è disegnato parallelo alla linea laser. Se non lo è, misura anche la ${r.aligned.axis}.</span>`;
   if (r.st === 'check') s += `<span>Fuori dritto rispetto ai punti ${P(r.host.a.id).n}–${P(r.host.b.id).n}: <b>${fmt(Math.abs(r.dev))} cm</b></span>`;
   if (r.tri) s += `<span>Posizionato con la misura inclinata. Se è dalla parte sbagliata, tocca “altra soluzione”.</span>`;
   if (r.dC && r.dC.length) s += `<span>Verifica con la misura inclinata: ${r.dC.map(c => `da ${pName(c.from)} Δ ${fmt(c.d)}`).join(', ')}</span>`;
@@ -1416,7 +1452,7 @@ function updatePointLive() {
     else if (edge) s += `<span>Misura al ${hs.s === 'r' ? 'lato' : 'quadrante'}: il centro è a ${hs.s === 'r' ? 'metà lato' : 'metà diametro'} più in là.</span>`;
   }
   if (r.st === 'partial' && p.hole) s += `<span>Serve anche l’altra distanza dalle linee laser.</span>`;
-  else if (r.st === 'partial' && !r.host && !p.ref) s += `<span>Serve anche l’altra distanza, oppure una misura inclinata, oppure mettilo su un muro con gli estremi misurati.</span>`;
+  else if (r.st === 'partial' && !r.host && !p.ref) s += `<span>Serve anche l’altra distanza. In alternativa: una misura inclinata, un tratto parallelo alla linea laser verso un punto che ha l’altra misura, oppure mettilo su un muro con gli estremi misurati.</span>`;
   el.innerHTML = s;
   for (const f of ['cx', 'cy']) {
     const d = $('#d-' + f); if (!d) continue;
