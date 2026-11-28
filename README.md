@@ -5,3 +5,5 @@ disegno in scala che si costruisce mentre si misura, schede Dati e Dettagli, esp
 
 Versione 1.9.2. Si installa sull'iPad da Safari: Condividi, poi "Aggiungi alla schermata Home".
 Funziona anche senza rete. I rilievi restano sull'iPad: usa "Esporta" per tenerne una copia.
+
+© Bagnara True Stones. Tutti i diritti riservati.
